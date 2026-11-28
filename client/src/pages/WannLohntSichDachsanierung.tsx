@@ -420,7 +420,7 @@ export default function WannLohntSichDachsanierung() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400 shrink-0"
+              className="bg-blue-700 text-white border-blue-700 shrink-0"
               data-testid="button-foerderung-mehr"
             >
               <a href="/foerderung">Mehr zur Förderung 2026</a>

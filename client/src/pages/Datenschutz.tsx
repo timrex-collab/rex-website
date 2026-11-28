@@ -29,7 +29,7 @@ export default function Datenschutz() {
 
       <div className="py-16 md:py-20 lg:py-24 bg-background">
         <div className="max-w-4xl mx-auto px-4 md:px-6 lg:px-8">
-          <h1 className="text-4xl md:text-5xl font-bold mb-12">Datenschutzerklärung</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-12 break-words hyphens-auto">Datenschutzerklärung</h1>
 
           <div className="prose prose-lg max-w-none space-y-8">
             <section>
@@ -301,8 +301,7 @@ export default function Datenschutz() {
               <h3 className="text-xl font-semibold mb-3 mt-6">Links zu anderen Anbietern</h3>
               <p>
                 Unsere Website enthält einfache Links zu anderen Anbietern, etwa zu unserem Eintrag
-                bei Google Maps, zu unserem Bewertungsprofil bei ProvenExpert und zu unseren Seiten
-                bei Facebook und Instagram. Beim Aufruf unserer Website werden über diese Links keine
+                bei Google Maps und zu unseren Seiten bei Facebook und Instagram. Beim Aufruf unserer Website werden über diese Links keine
                 Daten an die Anbieter übertragen. Erst wenn Sie einen Link anklicken, öffnet sich die
                 Seite des Anbieters; dort gilt dessen Datenschutzerklärung.
               </p>

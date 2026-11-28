@@ -429,7 +429,7 @@ export default function DachwartungBochum() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400"
+              className="bg-blue-700 text-white border-blue-700"
               data-testid="button-wartungsvertrag-anfragen"
             >
               <a href="/kontakt">Wartungsvertrag anfragen</a>

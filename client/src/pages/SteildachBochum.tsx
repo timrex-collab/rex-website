@@ -449,7 +449,7 @@ export default function SteildachBochum() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400 shrink-0"
+              className="bg-blue-700 text-white border-blue-700 shrink-0"
               data-testid="button-tipp-beratung"
             >
               <a href="/kontakt">Kostenloses Beratungsgespräch anfragen</a>
@@ -542,7 +542,7 @@ export default function SteildachBochum() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400"
+              className="bg-blue-700 text-white border-blue-700"
               data-testid="button-foerderung-anfragen"
             >
               <a href="/kontakt">Förderung anfragen</a>

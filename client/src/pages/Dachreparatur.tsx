@@ -424,7 +424,7 @@ export default function Dachreparatur() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400"
+              className="bg-blue-700 text-white border-blue-700"
               data-testid="button-versicherung-anfragen"
             >
               <a href="/sturmschaden-dach-bochum">Zur Sturmschaden-Seite →</a>
