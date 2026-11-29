@@ -460,7 +460,7 @@ export default function FlachdachBochum() {
               Nachhaltigkeit. Rex Bedachungs GmbH realisiert Gründächer in Bochum und dem gesamten Ruhrgebiet –
               fachgerecht, termingerecht und mit vollständiger Förderberatung.
             </p>
-            <Button asChild size="lg" className="bg-emerald-400 text-white border-emerald-400">
+            <Button asChild size="lg" className="bg-white text-emerald-800 border-white h-auto min-h-10 py-2 whitespace-normal text-center">
               <Link href="/gruendach-dachbegrunung-bochum">
                 Gründach &amp; Dachbegrünung – der vollständige Ratgeber
               </Link>
@@ -540,7 +540,7 @@ export default function FlachdachBochum() {
             </p>
             <Button
               size="lg"
-              className="bg-blue-400 text-white border-blue-400"
+              className="bg-blue-700 text-white border-blue-700"
               onClick={() => setLocation("/kontakt")}
               data-testid="button-foerderung-anfragen"
             >

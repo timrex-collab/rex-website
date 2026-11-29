@@ -398,7 +398,7 @@ export default function BauklempnereiBochum() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400 shrink-0"
+              className="bg-blue-700 text-white border-blue-700 shrink-0"
               data-testid="button-werkstatt-anfragen"
             >
               <a href="/kontakt">Jetzt Aufmaß anfragen</a>
@@ -520,7 +520,7 @@ export default function BauklempnereiBochum() {
             <p className="text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto">
               Verstopfte Dachrinnen leiten Regenwasser unkontrolliert ab und schädigen Fassade und Fundament – oft unbemerkt über Jahre. Wir reinigen, reparieren und erneuern alle Rinnensysteme in Bochum: Zink, Aluminium, Kupfer, alle Fallrohre, Laubschutz auf Wunsch.
             </p>
-            <Button asChild size="lg" className="bg-blue-400 text-white border-blue-400 pulse-ring cta-pulse">
+            <Button asChild size="lg" className="bg-blue-700 text-white border-blue-700 pulse-ring cta-pulse">
               <a href="/dachrinne-bochum">Zur Dachrinnen-Seite →</a>
             </Button>
           </div>

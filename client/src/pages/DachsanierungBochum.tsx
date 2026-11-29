@@ -734,7 +734,7 @@ export default function DachsanierungBochum() {
               Dachsanierung in Bochum – Jetzt kostenlos beraten lassen
             </h2>
             <div className="flex flex-wrap justify-center gap-3 mb-6">
-              <Button asChild size="lg" className="pulse-ring cta-pulse bg-blue-400 text-white border-blue-400" data-testid="button-cta-beratung">
+              <Button asChild size="lg" className="pulse-ring cta-pulse bg-blue-700 text-white border-blue-700" data-testid="button-cta-beratung">
                 <a href="/kontakt">Kostenlose Beratung anfragen</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-white/10 border-white/40 text-white" data-testid="button-cta-anrufen">
