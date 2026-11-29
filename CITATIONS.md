@@ -68,7 +68,7 @@ Legende Status: ⬜ offen · 🔄 in Arbeit · ✅ erledigt (eingetragen + NAP g
 | Branchenbuch-Deutschland | ⬜ | |
 | firmenwissen / Northdata | ⬜ | Auto-generiert aus Handelsregister → NAP/Geschäftsführer prüfen |
 | Stadt Bochum / Ruhrgebiet-Verzeichnisse | ⬜ | |
-| ProvenExpert | ✅ | Profil vorhanden (4,48★, 13 Bewertungen), als Citation zählend |
+| ProvenExpert | ✅ | Profil vorhanden, als Citation zählend (Stand 12.10.2026: 5,00 bei 1 Bewertung; die frühere Angabe 4,48★/13 Bewertungen ist nicht mehr belegt). Seit PR #128 (29.11.2026) nicht mehr von der Website verlinkt |
 
 ---
 

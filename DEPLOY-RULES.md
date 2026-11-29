@@ -653,6 +653,34 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > Offen: B10 aus der Förderprüfung; Herkunft „4,48 ★“; Ziel für `/notruf/`; Liste der Seitenressourcen
 > (GSC); PageSpeed Insights `/referenzen`; Search Console „Verbesserungen“ für S5a/S5b; `.well-known`-Regel;
 > Express-Dev-Server.
+>
+> **Stand 29.11.2026 (nach PR #128, S3a Kontrast und Startseite):**
+> - **#128:** Zehn Buttons `bg-blue-400` → `bg-blue-700` (weiße Schrift 2,54 → 6,70 : 1) auf acht Seiten;
+>   Gründach-Button auf `/flachdach-bochum` weiß mit `text-emerald-800` (1,92 → 7,68 : 1) und mit Umbruch.
+>   Damit ist ein älterer Fehler behoben: Der Button war auf dem Handy 442 px breit, die Seite bei 390 px
+>   100 px zu breit. Startseite: H1 „rund ums Dach“. Die Kennzahl „4,48 ★ ProvenExpert“ ist ersetzt durch
+>   „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ (Screenshot Tim, 28.11.2026), reiner Text, kein
+>   `AggregateRating`. Im Bewertungsbereich stehen „Auszüge aus unseren Google-Bewertungen“ und der Hinweis
+>   zu Herkunft und Prüfung (§ 5b Abs. 3 UWG); der ProvenExpert-Link ist entfernt. `/datenschutz`:
+>   ProvenExpert gestrichen, H1 bei 390 px ohne Überlauf. `sitemap.xml`: `/` auf 29.11.2026 und die sieben
+>   S5b-Seiten auf 27.11.2026 (Korrektur aus #126); IndexNow #97 hat 8 URLs gemeldet, HTTP 200.
+> - **Prüfung:** Squash-Commit `35ad288` hat denselben Dateibaum wie der geprüfte Commit `163c51b`. Die
+>   Sichtprüfung im Browser lief vor dem Merge auf dem lokalen Produktionsbuild. Die Claude-Umgebung erreicht
+>   `*.netlify.app` und die Live-Domain nicht. Live geprüft hat der Prerender-Check #42: sechs Kern-URLs im
+>   ersten Versuch bestanden.
+> - **Codex-Gegenlesung** des Bewertungshinweises und der Streichung in der Datenschutzerklärung: Bestätigung
+>   durch Tim offen.
+> - **Pflege der Google-Zahl:** siehe §14 (vierteljährliche Erinnerung, erstmals 02.01.2027).
+> - **Doku-PR vor dem 01.12. mergen:** Ab dem ersten Build im Dezember ändert `__BUILD_DATE__` die Dateien in
+>   `dist/public`. Ein reiner Doku-Merge am 01.12. würde deshalb als Deploy zählen und das Fenster für das
+>   Inhaltspaket um 48 h verschieben.
+> **Nächstes 48-h-Fenster:** ab **Di 01.12.2026 10:24 MEZ** (48 h nach `published_at` von #128).
+> **Als Nächstes vorgesehen:** erster Merge im Dezember ein Inhaltspaket, S6 (interne Links; Freigabe der
+> Linkvorschläge E5 durch Tim); danach S3b (Kontrast im Preisrechner, nur Klassen, Logik unverändert);
+> Förder-Deploy spätestens 29.12.2026; danach Weiterleitungen + S8 (Stufe C); S5c/S5d.
+> Offen: B10 aus der Förderprüfung; Ziel für `/notruf/`; Liste der Seitenressourcen (GSC); Ergebnis der
+> Soft-404-Überprüfung `/dachreparatur-bochum`; PageSpeed Insights `/referenzen`; Search Console
+> „Verbesserungen“ für S5a/S5b; `.well-known`-Regel; Express-Dev-Server.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -729,6 +757,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **S5a Schema** | Fünf Seiten (`Dachreparatur`, `DachwartungBochum`, `BauklempnereiBochum`, `GruendachBochum`, `SturmschadenDach`): alle JSON-LD-Blöcke zu einem `@graph` mit `#webpage`, `#breadcrumb`, `#service`, `#faq`, `#article` (Sturmschaden zusätzlich `#howto`, E4); doppelte Services zusammengeführt, `provider` nur als Verweis; `dateModified` aus E2 in WebPage und Article, `datePublished` nur wo belegt (Gründach); Gründach `dateModified` 01.03. → 23.09. und Host www. `OrganizationSchema.tsx`: `sameAs` + Wikidata Q138609267. `sitemap.xml`: fünf `lastmod` auf 22.11.2026. `WIKIDATA.md`: QID und Nacharbeiten. Sichtbarer Inhalt unverändert (Vorher/Nachher-Vergleich der gerenderten JSON-LD) | ✅ live (PR #121, gemergt 22.11.2026 20:29:25 MEZ per Squash, `9e787f3`; Stufe B, 8 Dateien; Gate eingehalten: **50 h 46 min** nach #120 (#122 war reine Doku); Netlify `6b034297…`, `commit_ref 9e787f3`, `published_at 20:30:12 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 769/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #91: 5 URLs, HTTP 200; Checks-Lauf #137 grün; Prerender-Check #39 grün) — **Merge durch Tim** |
 | **S4 Vorschaubilder** | Sechs neue WebP-Vorschaubilder (800 px, Qualität 80, Geotag der Firmenadresse wie im Original) für `gruendach-extensiv-sedum-…`, `fensterbank-zinkblech-…`, `velux-dachfenster-doppelanlage-…`, `dacheindeckung-tonziegel-velux-…`, `velux-dachfenster-3er-…`, `tondach-dachziegel-bochum-typ4` (zusammen 1.744 KB → 304 KB). `References.tsx`: Feld `thumb`, Kachel und Lightbox-Miniaturen laden `thumb ?? src`, Lightbox das Original. Originale unverändert (auch auf anderen Seiten und in `llms.txt`). Kein `lastmod` | ✅ live (PR #124, gemergt 24.11.2026 21:53:47 MEZ per Squash, `01abdee`; Stufe B, 7 Dateien; Gate eingehalten: **49 h 23 min** nach #121 (#123 war reine Doku); Netlify `6b05f95d…`, `commit_ref 01abdee`, `published_at 21:54:36 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 777/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #93: nichts zu melden; Checks-Lauf #142 grün; Prerender-Check #40 grün) — **Merge durch Tim** |
 | **S5b Schema** | Sieben Seiten (`DachrinnenBochum`, `BitumenVsPvc`, `AufsparrendaemmungBochum`, `DachgaubeBochum`, `SteildachFoerderungBochum`, `SteildachUndichtBochum`, `DachPhotovoltaikBochum`): je ein `@graph` mit `#webpage`, `#breadcrumb`, `#service`, `#faq`, `#article` (PV zusätzlich `#howto`, E4); Werte per Skript aus dem bisher ausgelieferten Schema übernommen, `provider` nur als Verweis; `dateModified` aus E2 in WebPage und Article, `datePublished` wo vorhanden (17.03.2026). `sitemap.xml`: sieben `lastmod` auf 26.11.2026 (Merge erst 27.11., Korrektur mit dem nächsten Sitemap-Paket). Sichtbarer Inhalt unverändert (Vorher/Nachher-Vergleich der gerenderten JSON-LD) | ✅ live (PR #126, gemergt 27.11.2026 07:21:56 MEZ per Squash, `1810309`; Stufe B, 8 Dateien; Gate eingehalten: **57 h 27 min** nach #124 (#125 war reine Doku); Netlify `6b092187…`, `commit_ref 1810309`, `published_at 07:22:37 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 779/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #95: 7 URLs, HTTP 200; Checks-Lauf #146 grün; Prerender-Check #41 grün) — **Merge durch Tim** |
+| **S3a Kontrast und Startseite** | Zehn Buttons `bg-blue-400` → `bg-blue-700` (6,70 : 1) auf acht Seiten; Gründach-Button auf `/flachdach-bochum` weiß mit `text-emerald-800` (7,68 : 1), mit Umbruch (behebt 100 px seitlichen Überlauf bei 390 px). `Home.tsx`: H1 „rund ums Dach“; Kennzahl „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ statt „4,48 ★ ProvenExpert“ (kein `AggregateRating`); Bewertungsbereich „Auszüge aus unseren Google-Bewertungen“ mit Hinweis nach § 5b Abs. 3 UWG; ProvenExpert-Link entfernt. `Datenschutz.tsx`: ProvenExpert gestrichen, H1 bei 390 px ohne Überlauf. `sitemap.xml`: `/` auf 29.11.2026, die sieben S5b-Seiten auf 27.11.2026 | ✅ live (PR #128, gemergt 29.11.2026 10:22:58 MEZ per Squash, `35ad288`, Dateibaum identisch mit dem geprüften `163c51b`; Stufe A, 11 Dateien; Gate eingehalten: **51 h 0 min** nach #126 (#127 war reine Doku); Netlify `6b0beef5…`, `commit_ref 35ad288`, `published_at 10:23:38 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 781/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #97: 8 URLs, HTTP 200; Checks-Lauf #150 grün; Prerender-Check #42 grün, sechs Kern-URLs im ersten Versuch) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
@@ -923,7 +952,8 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | Google Search Console | URL-Prefix `https://www.rex-bedachung.de/` |
 | Bing Webmaster Tools | CNAME verifiziert; Sitemap eingereicht (Success, 30 URLs, 26.06.2026) |
 | Rich Results Test | Schema-Verifikation |
-| ProvenExpert | Review-Widget und Rich Snippet seit B1 entfernt (PR #99, 15.10.2026); nur noch Profil-Link auf der Startseite, kein Fremdskript. Kennzahl „4,48 ★“ auf der Startseite: Herkunft offen (Profil am 12.10.2026: 5,00 bei 1 Bewertung; früherer Stand hier: 4,48★, 13 Bewertungen) |
+| ProvenExpert | Review-Widget und Rich Snippet seit B1 entfernt (PR #99, 15.10.2026); Profil-Link, Kennzahl „4,48 ★“ und Erwähnung in der Datenschutzerklärung seit S3a entfernt (PR #128, 29.11.2026). Die Website verweist nicht mehr auf ProvenExpert; das Profil besteht weiter (12.10.2026: 5,00 bei 1 Bewertung) |
+| Google-Bewertung (Startseite) | Kennzahl „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ seit PR #128, Quelle Google-Unternehmensprofil (Screenshot Tim, 28.11.2026). Von Hand gepflegt, reiner Text, **kein `AggregateRating`**. Vierteljährliche Erinnerung (geplante Aufgabe in der Claude-Master-Sitzung, 2.1./2.4./2.7./2.10., 10:23 MEZ, erstmals 02.01.2027): Tim schickt einen Screenshot, bei Abweichung ein kleiner Text-PR mit neuem `lastmod` für `/` |
 | IndexNow | Key-Datei + Submit-Skript; **automatisiert** via GitHub Action `.github/workflows/indexnow.yml` (Push auf `main`, nur URLs mit geändertem `lastmod`), Fallback mit allen URLs `npm run indexnow:submit` |
 | `rex-bedachungen.de` | 301-Redirect via `.htaccess` (separate Infra) |
 
