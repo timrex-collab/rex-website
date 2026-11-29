@@ -62,7 +62,7 @@ Status: ⬜ offen · 🔄 in Arbeit · ✅ erledigt (Link live)
 
 | Ziel | Status | Notiz |
 |---|---|---|
-| ProvenExpert | ✅ | Profil vorhanden (4,48★) — Verweis/Widget bereits eingebunden |
+| ProvenExpert | ✅ | Profil vorhanden. Widget seit PR #99 (15.10.2026) und Profil-Link seit PR #128 (29.11.2026) entfernt; die Website verweist nicht mehr auf ProvenExpert (Startseite zeigt die Google-Bewertung) |
 | Houzz | ⬜ | Projektprofil mit Website-Link (auch Citation) |
 
 ---
