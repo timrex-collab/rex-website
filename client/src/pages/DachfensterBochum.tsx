@@ -355,7 +355,7 @@ export default function DachfensterBochum() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400"
+              className="bg-blue-700 text-white border-blue-700"
               data-testid="button-preisrechner"
             >
               <a href="/velux-preisrechner-bochum">Jetzt Preis berechnen →</a>

@@ -125,6 +125,12 @@ die Ausnahme.
 1. **Deployfenster-Check:** ≥ 48 h seit dem letzten Merge auf `main`.
 2. **Feature-Branch auf `main` ausrichten** (`git fetch origin main` + ff/reset), damit der PR-Diff exakt die geplanten Änderungen zeigt.
 3. **Diff prüfen** (`git show --stat HEAD` / PR-`get_files`) → exakt die geplanten Dateien, nichts sonst. Kein `attached_assets`.
+3a. **Sitemap-`lastmod` mitziehen (seit S2, 11/2026):** Ändert ein PR Inhalt, Titel/Description, Schema oder
+   Links einer Seite aus `client/public/sitemap.xml` (beim Preisrechner auch sichtbares Verhalten von Komponente
+   oder Rechenlogik), bekommt diese URL als `lastmod` den geplanten Merge-Tag; verschiebt sich der Merge, wird
+   das Datum vor dem Merge angepasst. Nicht zählen: seitenweite Navigation/Footer, das Prüfdatum im
+   `ExpertenBlock`, interne Umbauten ohne sichtbare Änderung. `sitemap.xml` zählt dabei als Datei für die
+   Stufen-Obergrenze. Die IndexNow-Action meldet nach dem Merge genau diese URLs.
 4. **PR öffnen, Netlify-Preview abwarten.** Claude verifiziert den Preview-/Post-Merge-Stand über den Netlify-Connector (kein curl).
 5. **Merge ausschließlich durch Tim.** Kein Direct-Push auf `main`, kein Auto-Merge.
 
@@ -560,6 +566,151 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > Aktualisierung keine Förderbeträge mehr und rote CI ab 01.01.2027) als eigenes Paket nach Quellenprüfung.
 > Offen: Link-Test WhatsApp/Mail (Tim); Satz „ab ca. 1.800 € netto“ (Entscheidung Tim); `.well-known`-Regel
 > (zurückgestellt); S2; H1-Überlauf `/datenschutz` bei 390 px; Express-Dev-Server.
+>
+> **Stand 20.11.2026 (nach PR #120, S2 Sitemap-Daten):**
+> - **#120:** `lastmod` in `sitemap.xml` nach der freigegebenen Datumstabelle (E2, Tim 17.11.2026,
+>   Startseite 15.10.2026), 29 von 30 Werten geändert, `/referenzen` bleibt 14.07.2026. IndexNow meldet
+>   seit diesem Deploy nur URLs mit geändertem `lastmod` (§5 Schritt 3a, §10); erster Lauf #89:
+>   29 URLs, HTTP 200. Netlify meldete „All files already uploaded“ (die Preview hatte `sitemap.xml`
+>   schon hochgeladen); zählt als Produktionsdeploy, weil sich `dist/public` ändert.
+> - **Entscheidungen Tim (17.11.2026):** E2 Datumstabelle freigegeben; E4 HowTo-Schema bleibt und kommt mit
+>   S5 in den Graph; Satz „ab ca. 1.800 € netto“ auf `/velux-preisrechner-bochum` bleibt vorerst
+>   unverändert; Förder-Wiedervorlage: Vorgehen F1–F4 freigegeben (Branch
+>   `claude/foerder-wiedervorlage-2026-12`, Teil 2 der Quellenprüfung 01.–05.12.2026, Erinnerung 01.12.).
+> - **Erledigt durch Tim (17.11.2026):** Rechner-Link per WhatsApp und Mail auf dem Handy geprüft;
+>   Live-Connector in ChatGPT aktualisiert; Preview-Connectoren zu #116 und #118 gelöscht.
+> - **Wikidata:** Item [Q138609267](https://www.wikidata.org/wiki/Q138609267) am 17.11.2026 von Tim
+>   angelegt; `sameAs` und Nacharbeiten siehe `WIKIDATA.md` und PR #121.
+> **Nächstes 48-h-Fenster:** ab **22.11.2026 17:43 MEZ** (48 h nach `published_at` von #120).
+> **Als Nächstes vorgesehen:** S5a (PR #121: ein Schema-Graph auf fünf Seiten, Wikidata-`sameAs`,
+> Stufe B, 8 Dateien). Danach S4, S5b, S3; am 01.12. ein Inhaltspaket (der erste Build im Dezember
+> zählt ohnehin); Förder-Deploy spätestens 29.12.2026.
+> Offen: B10 aus der Förderprüfung (Richtliniendatum 17.07. oder 17.08.2026 auf `/foerderung` und in
+> `llms*.txt`, Klärung zuerst in Teil 2); Herkunft der Kennzahl „4,48 ★“ auf der Startseite;
+> `.well-known`-Regel (zurückgestellt); H1-Überlauf `/datenschutz` bei 390 px; Express-Dev-Server.
+>
+> **Stand 22.11.2026 (nach PR #121, S5a Schema):**
+> - **#121:** Fünf Seiten (Dachreparatur, Dachwartung, Bauklempnerei, Gründach, Sturmschaden) mit je einem
+>   `@graph` nach §7 (WebPage, BreadcrumbList, Service, FAQPage, Article, bei Sturmschaden HowTo); doppelte
+>   Service-Einträge zusammengeführt; `dateModified` aus der Datumstabelle E2; Gründach-Datum (März → 23.09.)
+>   und Host (www) korrigiert; `sameAs` im Organisationsschema um Wikidata Q138609267 ergänzt. IndexNow #91:
+>   5 URLs, HTTP 200. Vor dem Merge kam ein Doku-Commit einer anderen Sitzung auf den Branch (`WIKIDATA.md`,
+>   Nacharbeiten am Item am 20.11. geprüft); der Code ist identisch mit dem geprüften Stand.
+> - **#122 (Doku, 20.11.2026):** erster IndexNow-Lauf ohne Meldung (#90: „Keine geänderten Seiten — nichts
+>   zu melden“). Das neue Verhalten aus S2 greift.
+> - **Wikidata:** am Item offen nur noch die englische Beschreibung (kleinschreiben) und die Sichtkontrolle
+>   der Fahnen-Symbole (`WIKIDATA.md` §4).
+> **Nächstes 48-h-Fenster:** ab **24.11.2026 20:31 MEZ** (48 h nach `published_at` von #121).
+> **Als Nächstes vorgesehen:** S4 (Vorschaubilder `/referenzen`, keine Entscheidung nötig) oder S5b
+> (weitere Schema-Seiten, darunter `DachPhotovoltaikBochum`), danach S3; der erste Merge im Dezember wird ein
+> Inhaltspaket; Förder-Deploy spätestens 29.12.2026.
+> Offen: wie Stand 20.11.2026; dazu nach 1–2 Wochen Search Console „Verbesserungen“ für die fünf S5a-Seiten
+> (Tim).
+>
+> **Stand 24.11.2026 (nach PR #124, S4 Vorschaubilder):**
+> - **#124:** Sechs 800-px-Vorschaubilder (`-800w.webp`) für die größten Fotos auf `/referenzen`; Kacheln
+>   und Lightbox-Miniaturen laden die Vorschau, die Lightbox weiter das Original. Lokal gemessen:
+>   geladene Bilddaten 3.097 KB → 1.804 KB (−42 %). Die Originale tragen ein GPS-Geotag mit der
+>   **Firmenadresse** (kein Kundenobjekt); es bleibt in den Vorschauen erhalten. Korrektur zum SEO-Plan:
+>   Die WebP-Dateien sind nicht frei von Geotags. Kein neues `lastmod` (keine Inhalts-, Schema- oder
+>   Linkänderung), IndexNow #93 deshalb „nichts zu melden“. Vorschau von Tim abgenommen.
+> - Lighthouse lief nicht (Werkzeug aus der Claude-Umgebung nicht nachladbar); Live-Messung mit PageSpeed
+>   Insights mobil für `/referenzen` durch Tim offen.
+> **Nächstes 48-h-Fenster:** ab **26.11.2026 21:55 MEZ** (48 h nach `published_at` von #124).
+> **Als Nächstes vorgesehen:** S5b (weitere Schema-Seiten, darunter `DachPhotovoltaikBochum`), danach S3; der
+> erste Merge im Dezember wird ein Inhaltspaket; Förder-Deploy spätestens 29.12.2026.
+> Offen: wie Stand 22.11.2026.
+>
+> **Stand 27.11.2026 (nach PR #126, S5b Schema):**
+> - **#126:** Sieben Seiten (Dachrinne, Bitumen vs. PVC, Aufsparrendämmung, Dachgaube, Steildach-Förderung,
+>   Steildach undicht, Dach & Photovoltaik) mit je einem `@graph` nach §7; Werte unverändert aus dem bisher
+>   ausgelieferten Schema übernommen; `dateModified` aus E2. IndexNow #95: 7 URLs, HTTP 200.
+>   **Merge nach Mitternacht (27.11., 07:21 MEZ):** `lastmod` der sieben URLs steht auf 26.11.2026, einen Tag
+>   vor dem tatsächlichen Deploy. Kein eigener Deploy dafür; das nächste Paket, das `sitemap.xml` ohnehin
+>   ändert, setzt die sieben Werte auf 27.11.2026.
+> - **GSC-Befunde (26.11.2026, Screenshots Tim):**
+>   - *Soft 404* `/dachreparatur-bochum` (Crawl 17.11., Tag der Deploys #118/#119): URL-Prüfung zeigt
+>     „Seite ist indexiert“, Live-Test vom 26.11. bestanden, Überprüfung im Bericht am 26.11. gestartet.
+>     Vermutete Ursache: beim Rendern durch Google nicht geladene Programmdateien (Ersatzanzeige der
+>     `ChunkErrorBoundary`, vgl. `PRERENDER-CHECK.md` §9), **nicht belegt**. In der indexierten Version „5/19
+>     Seitenressourcen nicht geladen“; die Liste liefert Tim nach. Bewertung: beobachten; ein Robustheitspaket
+>     nur, wenn dort Programmdateien mit 404 stehen.
+>   - *Durch „noindex“ ausgeschlossen:* `/index.html`, `/impressum.html`, `/notruf/`,
+>     `/leistungen/daecher/flachdach/` (Altadressen ohne Weiterleitung → 404-Seite mit `noindex`). Geplant:
+>     301 in `netlify.toml` (`/` bzw. `/impressum` bzw. Ziel offen, Entscheidung Tim bzw. `/flachdach-bochum`),
+>     zusammen mit S8 als ein Stufe-C-Deploy nach dem Förder-Deploy. Keine Notdienst-Seite.
+>   - *Durch robots.txt blockiert:* `/datenschutz`, `/impressum`, gewollt. *Alternative Seite mit richtigem
+>     kanonischen Tag:* `/leistungen/` → `/leistungen`, korrekt.
+>   - *Bild-Metadaten* `#primaryimage`: „Ungültiger Objekttyp für creator“ (optional; Verweis auf den
+>     `RoofingContractor`) → Korrektur in `OrganizationSchema.tsx` mit S5c. `license`/`acquireLicensePage`
+>     nicht relevant.
+> - **Wikidata abgeschlossen:** englische Beschreibung korrigiert, keine Konsistenzhinweise mehr (Sichtkontrolle
+>   Tim 25.11.); `WIKIDATA.md` mit den Commits der anderen Sitzung (Branch `claude/elegant-edison-hokkaq`).
+> **Nächstes 48-h-Fenster:** ab **29.11.2026 07:23 MEZ** (48 h nach `published_at` von #126).
+> **Als Nächstes vorgesehen:** S3 (Kontrast, H1 „ums“, `/datenschutz` bei 390 px, „4,48 ★“; Freigaben Tim
+> offen), dabei die sieben `lastmod` auf 27.11.; erster Merge im Dezember ein Inhaltspaket (S6); Förder-Deploy
+> spätestens 29.12.2026; danach Weiterleitungen + S8 (Stufe C); S5c/S5d.
+> Offen: B10 aus der Förderprüfung; Herkunft „4,48 ★“; Ziel für `/notruf/`; Liste der Seitenressourcen
+> (GSC); PageSpeed Insights `/referenzen`; Search Console „Verbesserungen“ für S5a/S5b; `.well-known`-Regel;
+> Express-Dev-Server.
+>
+> **Stand 29.11.2026 (nach PR #128, S3a Kontrast und Startseite):**
+> - **#128:** Zehn Buttons `bg-blue-400` → `bg-blue-700` (weiße Schrift 2,54 → 6,70 : 1) auf acht Seiten;
+>   Gründach-Button auf `/flachdach-bochum` weiß mit `text-emerald-800` (1,92 → 7,68 : 1) und mit Umbruch.
+>   Damit ist ein älterer Fehler behoben: Der Button war auf dem Handy 442 px breit, die Seite bei 390 px
+>   100 px zu breit. Startseite: H1 „rund ums Dach“. Die Kennzahl „4,48 ★ ProvenExpert“ ist ersetzt durch
+>   „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ (Screenshot Tim, 28.11.2026), reiner Text, kein
+>   `AggregateRating`. Im Bewertungsbereich stehen „Auszüge aus unseren Google-Bewertungen“ und der Hinweis
+>   zu Herkunft und Prüfung (§ 5b Abs. 3 UWG); der ProvenExpert-Link ist entfernt. `/datenschutz`:
+>   ProvenExpert gestrichen, H1 bei 390 px ohne Überlauf. `sitemap.xml`: `/` auf 29.11.2026 und die sieben
+>   S5b-Seiten auf 27.11.2026 (Korrektur aus #126); IndexNow #97 hat 8 URLs gemeldet, HTTP 200.
+> - **Prüfung:** Squash-Commit `35ad288` hat denselben Dateibaum wie der geprüfte Commit `163c51b`. Die
+>   Sichtprüfung im Browser lief vor dem Merge auf dem lokalen Produktionsbuild. Die Claude-Umgebung erreicht
+>   `*.netlify.app` und die Live-Domain nicht. Live geprüft hat der Prerender-Check #42: sechs Kern-URLs im
+>   ersten Versuch bestanden.
+> - **Codex-Gegenlesung** des Bewertungshinweises und der Streichung in der Datenschutzerklärung: Bestätigung
+>   durch Tim offen.
+> - **Pflege der Google-Zahl:** siehe §14 (vierteljährliche Erinnerung, erstmals 02.01.2027).
+> - **Doku-PR vor dem 01.12. mergen:** Ab dem ersten Build im Dezember ändert `__BUILD_DATE__` die Dateien in
+>   `dist/public`. Ein reiner Doku-Merge am 01.12. würde deshalb als Deploy zählen und das Fenster für das
+>   Inhaltspaket um 48 h verschieben.
+> **Nächstes 48-h-Fenster:** ab **Di 01.12.2026 10:24 MEZ** (48 h nach `published_at` von #128).
+> **Als Nächstes vorgesehen:** erster Merge im Dezember ein Inhaltspaket, S6 (interne Links; Freigabe der
+> Linkvorschläge E5 durch Tim); danach S3b (Kontrast im Preisrechner, nur Klassen, Logik unverändert);
+> Förder-Deploy spätestens 29.12.2026; danach Weiterleitungen + S8 (Stufe C); S5c/S5d.
+> Offen: B10 aus der Förderprüfung; Ziel für `/notruf/`; Liste der Seitenressourcen (GSC); Ergebnis der
+> Soft-404-Überprüfung `/dachreparatur-bochum`; PageSpeed Insights `/referenzen`; Search Console
+> „Verbesserungen“ für S5a/S5b; `.well-known`-Regel; Express-Dev-Server.
+>
+> **Stand 01.12.2026 (nach PR #130, S6 Interne Verlinkung):**
+> - **#130:** 19 kontextuelle Links nach den von Tim am 01.12.2026 freigegebenen Vorschlägen (E5, einschließlich
+>   A4 und R2). Gezählt sind die Quellseiten, die aus dem Seiteninhalt (ohne Menü und Footer) auf die Zielseite
+>   verlinken, gemessen am lokalen Build vorher und nachher:
+>   - VELUX-Austausch 4 → 8
+>   - VELUX-Rollläden 3 → 5
+>   - Steildach-Förderung 3 → 6
+>   - Steildach undicht 4 → 7
+>   - Bitumen oder PVC 4 → 8
+>   - `/leistungen` 2 → 5
+>
+>   Quellseiten: Startseite, `/leistungen`, `/faq`, `/dachsanierung-bochum`, `/wann-lohnt-sich-dachsanierung`,
+>   `/dachreparatur-bochum`. Kein vorhandener Link ist entfallen. Das JSON-LD der sechs Seiten ist vorher und
+>   nachher identisch; `dateModified` bleibt auf Wunsch Tims unverändert (nur Verweise, keine inhaltliche
+>   Überarbeitung). IndexNow #99 hat 6 URLs gemeldet, HTTP 200.
+> - **FAQ-Fix (Befund vom 01.12.2026):** Auf `/faq` standen die 48 Antworten nur nach dem Aufklappen im HTML
+>   (Radix `AccordionContent` ohne `forceMount`). Crawler und Prerender sahen nur die Fragen, obwohl 15 Antworten
+>   im FAQ-Schema stehen. Jetzt stehen sie immer im HTML und sind zugeklappt per CSS ausgeblendet. Neues
+>   optionales Feld `link`/`linkText` für einen Verweis unter der Antwort, nicht im Schema-Text. Die anderen
+>   Seiten nutzen eigene Akkordeons mit Inhalt im HTML und waren nicht betroffen.
+> - **Muster für spätere Pakete:** `ServiceCard` nimmt jetzt `ReactNode` für `description` und `benefits`.
+>   JSX-Leerzeichen `{" "}` vor und nach Links prüfen; beim Erstellen fehlten sie zunächst auf zwei Seiten und
+>   wurden vor dem Commit korrigiert (Textprüfung rund um jeden neuen Link).
+> **Nächstes 48-h-Fenster:** ab **Do 03.12.2026 13:54 MEZ** (48 h nach `published_at` von #130).
+> **Als Nächstes vorgesehen:** S3b (Kontrast im Preisrechner, nur Klassen, Logik unverändert); Förder-Deploy
+> spätestens 29.12.2026 (nach B10 und Codex Teil 2); danach Weiterleitungen + S8 (Stufe C); S5c/S5d.
+> Weitere schwach verlinkte Seiten (je 3 Quellseiten im Inhalt): Gründach, Sturmschaden, Entscheidungshilfe
+> „Wann lohnt sich“, Preisrechner, Referenzen; `/lexikon` 1, `/faq` 2. Kandidat für ein späteres S6b.
+> Offen: wie Stand 29.11.2026; dazu Bestätigung der Codex-Gegenlesung zu #128 (Tim).
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -632,6 +783,12 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **P4b Deploy 1** | `netlify/functions/mcp.mts`: lesender MCP-Endpunkt `/mcp` (Optionen, Typenschild-Zuordnung, Kostenschätzung mit `calculatorUrl`), nur Live-Domain und Previews, 64-KB-Grenze, Rate-Limit 60/60 s je IP; `scripts/mcp-check.ts` (18 Prüfungen) und CI-Schritt; SDK 1.32.1 und `@netlify/blobs` 11.1.7 | ✅ live (PR #115, gemergt 11.11.2026 21:32:45 MEZ per Squash; Stufe C, 5 Dateien; Gate eingehalten: rund 7 Tage nach #111; Netlify `6af4d0f0…`, `commit_ref 18f0c38`, `published_at 21:33:31 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 760/0, „All files already uploaded“ (Paketänderung, daher Produktionsdeploy), Rate-Limit-Regel aktiv; CI auf dem PR grün) — **Merge durch Tim** |
 | **P4b Deploy 2** | `prepare`/`submit` mit Bindung an die bestätigte Zusammenfassung (SHA-256), atomarer Reservierung und Zuständen, Tageskontingent 50 über atomare Plätze, Versand an Netlify Forms; `client/src/lib/velux/inquiry.ts` (neu, `konfiguration` aus dem Rechner verschoben); Datenschutzabschnitt „Anfragen über ChatGPT (Rex-Plugin)“; `mcp-check` 51 Prüfungen | ✅ live (PR #116, gemergt 14.11.2026 00:03:56 MEZ per Squash; Stufe C, 5 Dateien; Gate eingehalten: **50 h 31 min** nach Deploy 1; Netlify `6af7975e…`, `commit_ref 0ae9271`, `published_at 00:04:39 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 762/0, 66 neue Dateien, Rate-Limit-Regel aktiv, Formularfelder unverändert; Codex-Gegenlesung umgesetzt; Preview-Test Tim bestanden; CI auf dem PR grün) — **Merge durch Tim** |
 | **Korrekturpaket MCP** | `netlify/functions/mcp.mts`: Annotationen `readOnlyHint`/`destructiveHint`/`openWorldHint` für alle fünf Tools, `submit` destruktiv; `prepare` ohne Speicherzugriff, Aufräumen nur bei `submit`. `scripts/mcp-check.ts`: 59 Prüfungen. `Datenschutz.tsx`: Anker `#chatgpt-plugin`, Rückfluss an ChatGPT/OpenAI, Löschzeitpunkt. `MCP.md` | ✅ live (PR #118, gemergt 17.11.2026 per Squash, `59cf4f2`; Stufe C, 4 Dateien; Gate eingehalten: **87 h 53 min** nach #116 bzw. 87 h 33 min nach #117; Netlify `6afc6b1c…`, `commit_ref 59cf4f2`, `published_at 15:58:17 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 765/0, 66 neue Dateien, 31 Redirect-Regeln, Rate-Limit-Regel aktiv (60/60, `sliding_window`), Formularfelder unverändert; Checks-Lauf #127, Prerender-Check #37 und IndexNow #87 grün; Codex-Gegenlesung umgesetzt; Preview-Test Tim bestanden, TEST-Eintrag gelöscht; `tools/list` live noch durch Tim per „Tools aktualisieren“ zu bestätigen) — **Merge durch Tim** |
+| **S2 Sitemap-Daten** | `client/public/sitemap.xml`: `lastmod` je URL auf den Tag der letzten inhaltlichen Änderung (Datumstabelle E2 aus `SEO-UMSETZUNGSPLAN-2026-10`, Startseite 15.10.2026), 29 von 30 Werten geändert. `scripts/indexnow-submit.mjs` mit `--changed-since <git-ref>`; `indexnow.yml` übergibt `github.event.before` (Checkout mit voller Historie): gemeldet werden nur URLs mit geändertem `lastmod`, `workflow_dispatch` und `npm run indexnow:submit` melden alle. Neu: §5 Schritt 3a | ✅ live (PR #120, gemergt 20.11.2026 17:41:57 MEZ per Squash, `13edc49`; Stufe B, 4 Dateien; Gate eingehalten: **73 h 43 min** nach #118; Netlify `6b007858…`, `commit_ref 13edc49`, `published_at 17:42:45 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 767/0, 31 Redirect-Regeln, „All files already uploaded“ (von der Preview); IndexNow #89: 29 URLs, HTTP 200; Checks-Lauf #132 grün; Prerender-Check #38 grün) — **Merge durch Tim** |
+| **S5a Schema** | Fünf Seiten (`Dachreparatur`, `DachwartungBochum`, `BauklempnereiBochum`, `GruendachBochum`, `SturmschadenDach`): alle JSON-LD-Blöcke zu einem `@graph` mit `#webpage`, `#breadcrumb`, `#service`, `#faq`, `#article` (Sturmschaden zusätzlich `#howto`, E4); doppelte Services zusammengeführt, `provider` nur als Verweis; `dateModified` aus E2 in WebPage und Article, `datePublished` nur wo belegt (Gründach); Gründach `dateModified` 01.03. → 23.09. und Host www. `OrganizationSchema.tsx`: `sameAs` + Wikidata Q138609267. `sitemap.xml`: fünf `lastmod` auf 22.11.2026. `WIKIDATA.md`: QID und Nacharbeiten. Sichtbarer Inhalt unverändert (Vorher/Nachher-Vergleich der gerenderten JSON-LD) | ✅ live (PR #121, gemergt 22.11.2026 20:29:25 MEZ per Squash, `9e787f3`; Stufe B, 8 Dateien; Gate eingehalten: **50 h 46 min** nach #120 (#122 war reine Doku); Netlify `6b034297…`, `commit_ref 9e787f3`, `published_at 20:30:12 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 769/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #91: 5 URLs, HTTP 200; Checks-Lauf #137 grün; Prerender-Check #39 grün) — **Merge durch Tim** |
+| **S4 Vorschaubilder** | Sechs neue WebP-Vorschaubilder (800 px, Qualität 80, Geotag der Firmenadresse wie im Original) für `gruendach-extensiv-sedum-…`, `fensterbank-zinkblech-…`, `velux-dachfenster-doppelanlage-…`, `dacheindeckung-tonziegel-velux-…`, `velux-dachfenster-3er-…`, `tondach-dachziegel-bochum-typ4` (zusammen 1.744 KB → 304 KB). `References.tsx`: Feld `thumb`, Kachel und Lightbox-Miniaturen laden `thumb ?? src`, Lightbox das Original. Originale unverändert (auch auf anderen Seiten und in `llms.txt`). Kein `lastmod` | ✅ live (PR #124, gemergt 24.11.2026 21:53:47 MEZ per Squash, `01abdee`; Stufe B, 7 Dateien; Gate eingehalten: **49 h 23 min** nach #121 (#123 war reine Doku); Netlify `6b05f95d…`, `commit_ref 01abdee`, `published_at 21:54:36 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 777/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #93: nichts zu melden; Checks-Lauf #142 grün; Prerender-Check #40 grün) — **Merge durch Tim** |
+| **S5b Schema** | Sieben Seiten (`DachrinnenBochum`, `BitumenVsPvc`, `AufsparrendaemmungBochum`, `DachgaubeBochum`, `SteildachFoerderungBochum`, `SteildachUndichtBochum`, `DachPhotovoltaikBochum`): je ein `@graph` mit `#webpage`, `#breadcrumb`, `#service`, `#faq`, `#article` (PV zusätzlich `#howto`, E4); Werte per Skript aus dem bisher ausgelieferten Schema übernommen, `provider` nur als Verweis; `dateModified` aus E2 in WebPage und Article, `datePublished` wo vorhanden (17.03.2026). `sitemap.xml`: sieben `lastmod` auf 26.11.2026 (Merge erst 27.11., Korrektur mit dem nächsten Sitemap-Paket). Sichtbarer Inhalt unverändert (Vorher/Nachher-Vergleich der gerenderten JSON-LD) | ✅ live (PR #126, gemergt 27.11.2026 07:21:56 MEZ per Squash, `1810309`; Stufe B, 8 Dateien; Gate eingehalten: **57 h 27 min** nach #124 (#125 war reine Doku); Netlify `6b092187…`, `commit_ref 1810309`, `published_at 07:22:37 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 779/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #95: 7 URLs, HTTP 200; Checks-Lauf #146 grün; Prerender-Check #41 grün) — **Merge durch Tim** |
+| **S3a Kontrast und Startseite** | Zehn Buttons `bg-blue-400` → `bg-blue-700` (6,70 : 1) auf acht Seiten; Gründach-Button auf `/flachdach-bochum` weiß mit `text-emerald-800` (7,68 : 1), mit Umbruch (behebt 100 px seitlichen Überlauf bei 390 px). `Home.tsx`: H1 „rund ums Dach“; Kennzahl „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ statt „4,48 ★ ProvenExpert“ (kein `AggregateRating`); Bewertungsbereich „Auszüge aus unseren Google-Bewertungen“ mit Hinweis nach § 5b Abs. 3 UWG; ProvenExpert-Link entfernt. `Datenschutz.tsx`: ProvenExpert gestrichen, H1 bei 390 px ohne Überlauf. `sitemap.xml`: `/` auf 29.11.2026, die sieben S5b-Seiten auf 27.11.2026 | ✅ live (PR #128, gemergt 29.11.2026 10:22:58 MEZ per Squash, `35ad288`, Dateibaum identisch mit dem geprüften `163c51b`; Stufe A, 11 Dateien; Gate eingehalten: **51 h 0 min** nach #126 (#127 war reine Doku); Netlify `6b0beef5…`, `commit_ref 35ad288`, `published_at 10:23:38 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 781/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #97: 8 URLs, HTTP 200; Checks-Lauf #150 grün; Prerender-Check #42 grün, sechs Kern-URLs im ersten Versuch) — **Merge durch Tim** |
+| **S6 Interne Verlinkung** | 19 kontextuelle Links nach Freigabe E5 (Tim, 01.12.2026). Quellseiten im Inhalt: VELUX-Austausch 4 → 8, VELUX-Rollläden 3 → 5, Steildach-Förderung 3 → 6, Steildach undicht 4 → 7, Bitumen oder PVC 4 → 8, `/leistungen` 2 → 5. `FAQ.tsx`: Antworten mit `forceMount` immer im HTML (vorher für Crawler unsichtbar), Verweise unter vier Antworten, Link auf `/leistungen`. `DachsanierungBochum`, `WannLohntSichDachsanierung`, `Dachreparatur`: Verweise in Karten, Einleitungen, FAQ. `ServiceCard` mit `ReactNode`; Startseite und `/leistungen`: Austausch und Rollläden in der Dachfenster-Karte. `sitemap.xml`: sechs `lastmod` auf 01.12.2026; `dateModified` unverändert | ✅ live (PR #130, gemergt 01.12.2026 13:52:32 MEZ per Squash, `fe8af04`, `client/` identisch mit dem geprüften `7e0a395`; Stufe A, 8 Dateien; Gate eingehalten: **51 h 28 min** nach #128 (#129 war reine Doku); Netlify `6b0ec313…`, `commit_ref fe8af04`, `published_at 13:53:19 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 783/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #99: 6 URLs, HTTP 200; Checks-Lauf #155 grün; Prerender-Check #43 grün im ersten Versuch) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
@@ -773,12 +930,15 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 
 > **Post-Deploy-Schritt (IndexNow) — automatisiert seit 07/2026:** Die GitHub
 > Action `.github/workflows/indexnow.yml` läuft bei jedem Push/Merge auf `main`
-> und meldet die 30 indexierbaren Sitemap-URLs via `scripts/indexnow-submit.mjs`
-> an IndexNow. Der Merge bleibt der **einzige Auslöser** — die Merge-only-Disziplin
-> bleibt gewahrt (nur die Handarbeit entfällt). Kein Secret nötig (Key ist
-> öffentlich), kein npm-Install nötig (nur Node-Boardmittel). Manueller Fallback:
-> „Run workflow" in der Actions-UI (`workflow_dispatch`) oder lokal
-> `npm run indexnow:submit`.
+> und meldet via `scripts/indexnow-submit.mjs --changed-since <Stand vor dem Push>`
+> **nur die Sitemap-URLs, deren `lastmod` sich geändert hat** (seit S2, 11/2026;
+> vorher bei jedem Push alle 30 URLs, auch bei Doku-PRs). Ohne geänderte Seite
+> sendet die Action nichts und bleibt grün. Ist der alte Stand nicht lesbar,
+> meldet sie alle URLs. Voraussetzung ist Schritt 3a in §5. Der Merge bleibt der
+> **einzige Auslöser** — die Merge-only-Disziplin bleibt gewahrt. Kein Secret
+> nötig (Key ist öffentlich), kein npm-Install nötig (nur Node-Boardmittel und
+> `git`). Manueller Fallback mit allen URLs: „Run workflow" in der Actions-UI
+> (`workflow_dispatch`) oder lokal `npm run indexnow:submit`.
 
 ### Separat live: VELUX Preisrechner Modell B (06/2026 ✅) — siehe Uw-/g-Tabelle Abschnitt 6.
 
@@ -786,7 +946,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 
 ## 11. GEO / Off-Site-Arbeit (in Arbeit)
 - **Bing Webmaster Tools:** CNAME verifiziert. Sitemap `…/sitemap.xml` eingereicht (26.06.2026, Status **Success**, 30 URLs erkannt, erster Crawl 27.06.). Hinweis: veralteter `firma.rex-bedachung.de/sitemap.xml`-Eintrag (301→www, redundant — zählt dieselben 30 URLs doppelt) kann im Bing-Dashboard entfernt werden.
-- **IndexNow:** Key-Datei + Submit-Skript `scripts/indexnow-submit.mjs` (D-IndexNow). **Automatisiert seit 07/2026** über die GitHub Action `.github/workflows/indexnow.yml` (Trigger: Push/Merge auf `main`; `workflow_dispatch` für manuellen Lauf). Lokaler Fallback: `npm run indexnow:submit`.
+- **IndexNow:** Key-Datei + Submit-Skript `scripts/indexnow-submit.mjs` (D-IndexNow). **Automatisiert seit 07/2026** über die GitHub Action `.github/workflows/indexnow.yml` (Trigger: Push/Merge auf `main`; `workflow_dispatch` für manuellen Lauf). Seit S2 (11/2026) meldet die Action nur URLs mit geändertem `lastmod`, wie von Bing empfohlen. Lokaler Fallback (alle URLs): `npm run indexnow:submit`.
 - ✅ **robots.txt** (gesperrt, Stufe C): keine offenen Punkte. `Disallow: /impressum` ist live seit 27.05.2026 (Commit `ead75b0`); die KI-Crawler-Allow-Liste ist bereits breit (GPTBot, ClaudeBot, Claude-Web, Google-Extended, PerplexityBot, anthropic-ai, OAI-SearchBot). Eine Erweiterung um neuere 2026er-Agents (ChatGPT-User, Applebot-Extended, Meta-ExternalAgent, CCBot …) wäre reines Signaling — `User-agent: *` setzt bereits `Allow: /` — und ist bewusst zurückgestellt.
 
 ---
@@ -823,8 +983,9 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | Google Search Console | URL-Prefix `https://www.rex-bedachung.de/` |
 | Bing Webmaster Tools | CNAME verifiziert; Sitemap eingereicht (Success, 30 URLs, 26.06.2026) |
 | Rich Results Test | Schema-Verifikation |
-| ProvenExpert | Review-Widget und Rich Snippet seit B1 entfernt (PR #99, 15.10.2026); nur noch Profil-Link auf der Startseite, kein Fremdskript. Kennzahl „4,48 ★“ auf der Startseite: Herkunft offen (Profil am 12.10.2026: 5,00 bei 1 Bewertung; früherer Stand hier: 4,48★, 13 Bewertungen) |
-| IndexNow | Key-Datei + Submit-Skript; **automatisiert** via GitHub Action `.github/workflows/indexnow.yml` (Push auf `main`), Fallback `npm run indexnow:submit` |
+| ProvenExpert | Review-Widget und Rich Snippet seit B1 entfernt (PR #99, 15.10.2026); Profil-Link, Kennzahl „4,48 ★“ und Erwähnung in der Datenschutzerklärung seit S3a entfernt (PR #128, 29.11.2026). Die Website verweist nicht mehr auf ProvenExpert; das Profil besteht weiter (12.10.2026: 5,00 bei 1 Bewertung) |
+| Google-Bewertung (Startseite) | Kennzahl „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ seit PR #128, Quelle Google-Unternehmensprofil (Screenshot Tim, 28.11.2026). Von Hand gepflegt, reiner Text, **kein `AggregateRating`**. Vierteljährliche Erinnerung (geplante Aufgabe in der Claude-Master-Sitzung, 2.1./2.4./2.7./2.10., 10:23 MEZ, erstmals 02.01.2027): Tim schickt einen Screenshot, bei Abweichung ein kleiner Text-PR mit neuem `lastmod` für `/` |
+| IndexNow | Key-Datei + Submit-Skript; **automatisiert** via GitHub Action `.github/workflows/indexnow.yml` (Push auf `main`, nur URLs mit geändertem `lastmod`), Fallback mit allen URLs `npm run indexnow:submit` |
 | `rex-bedachungen.de` | 301-Redirect via `.htaccess` (separate Infra) |
 
 ### Sicherungs-Mechanismus (löst die frühere „Replit kann nicht pushen"-Bremse ab)

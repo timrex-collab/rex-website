@@ -120,37 +120,76 @@ const faqItems = [
   },
 ];
 
-const faqSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqItems.map((item) => ({
-    "@type": "Question",
-    "name": item.question,
-    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
-  })),
-});
+const PAGE_URL = "https://www.rex-bedachung.de/dachreparatur-bochum";
+const PAGE_IMAGE = "https://www.rex-bedachung.de/images/dachreparatur-bochum-rex-bedachung.webp";
+// Letzte inhaltliche Änderung laut freigegebener Datumstabelle (E2, SEO-Plan) – nie das Builddatum.
+const DATE_MODIFIED = "2026-09-01";
 
 const schemaJson = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Dachreparatur Bochum – Schnelle Hilfe bei Dachschäden",
-  "provider": {
-    "@type": "RoofingContractor",
-    "@id": "https://www.rex-bedachung.de/#organization",
-  },
-  "areaServed": [
-    { "@type": "City", "name": "Bochum" },
-    { "@type": "City", "name": "Herne" },
-    { "@type": "City", "name": "Castrop-Rauxel" },
-    { "@type": "City", "name": "Witten" },
-    { "@type": "City", "name": "Hattingen" },
-    { "@type": "City", "name": "Gelsenkirchen" }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      "url": PAGE_URL,
+      "name": "Dachreparatur Bochum – Dach undicht? Wir helfen",
+      "isPartOf": { "@id": "https://www.rex-bedachung.de/#website" },
+      "about": { "@id": "https://www.rex-bedachung.de/#organization" },
+      "breadcrumb": { "@id": `${PAGE_URL}#breadcrumb` },
+      "mainEntity": { "@id": `${PAGE_URL}#service` },
+      "primaryImageOfPage": PAGE_IMAGE,
+      "dateModified": DATE_MODIFIED,
+      "inLanguage": "de-DE",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.rex-bedachung.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Dachreparatur Bochum", "item": PAGE_URL },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      "name": "Dachreparatur Bochum – Schnelle Hilfe bei Dachschäden",
+      "serviceType": "Dachreparatur",
+      "description": "Dachreparatur in Bochum – Sturmschäden, undichte Dächer, Ziegel, Dachrinnen und Kaminanschlüsse. Kurzfristiger Einsatz, Versicherungsabwicklung inklusive.",
+      "provider": { "@id": "https://www.rex-bedachung.de/#organization" },
+      "areaServed": [
+        { "@type": "City", "name": "Bochum" },
+        { "@type": "City", "name": "Herne" },
+        { "@type": "City", "name": "Castrop-Rauxel" },
+        { "@type": "City", "name": "Witten" },
+        { "@type": "City", "name": "Hattingen" },
+        { "@type": "City", "name": "Gelsenkirchen" }
+      ],
+      "offers": {
+        "@type": "Offer",
+        "availability": "https://schema.org/InStock",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      "mainEntity": faqItems.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+      })),
+    },
+    {
+      "@type": "Article",
+      "@id": `${PAGE_URL}#article`,
+      "headline": "Dachreparatur Bochum – Schnelle Hilfe bei undichtem Dach",
+      "author": { "@id": "https://www.rex-bedachung.de/#author" },
+      "publisher": { "@id": "https://www.rex-bedachung.de/#organization" },
+      "mainEntityOfPage": { "@id": `${PAGE_URL}#webpage` },
+      "image": PAGE_IMAGE,
+      "dateModified": DATE_MODIFIED,
+      "url": PAGE_URL,
+    },
   ],
-  "description": "Dachreparatur in Bochum – Sturmschäden, undichte Dächer, Ziegel, Dachrinnen und Kaminanschlüsse. Kurzfristiger Einsatz, Versicherungsabwicklung inklusive.",
-  "offers": {
-    "@type": "Offer",
-    "availability": "https://schema.org/InStock",
-  },
 });
 
 export default function Dachreparatur() {
@@ -177,42 +216,6 @@ export default function Dachreparatur() {
         <meta name="twitter:image" content="https://www.rex-bedachung.de/images/dachreparatur-bochum-rex-bedachung.webp" />
         <link rel="canonical" href="https://www.rex-bedachung.de/dachreparatur-bochum" />
         <script type="application/ld+json">{schemaJson}</script>
-        <script type="application/ld+json">{`{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.rex-bedachung.de/"},
-    {"@type":"ListItem","position":2,"name":"Dachreparatur Bochum","item":"https://www.rex-bedachung.de/dachreparatur-bochum"}
-  ]
-}`}</script>
-        <script type="application/ld+json">{`{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Dachreparatur Bochum",
-  "description": "Schnelle Dachreparatur bei Sturmschäden, Undichtigkeiten und akuten Dachproblemen in Bochum.",
-  "provider": {
-    "@type": "RoofingContractor",
-    "@id": "https://www.rex-bedachung.de/#organization"
-  },
-  "areaServed": [
-    { "@type": "City", "name": "Bochum" },
-    { "@type": "City", "name": "Herne" },
-    { "@type": "City", "name": "Castrop-Rauxel" },
-    { "@type": "City", "name": "Witten" },
-    { "@type": "City", "name": "Hattingen" },
-    { "@type": "City", "name": "Gelsenkirchen" }
-  ],
-  "serviceType": "Dachreparatur"
-}`}</script>
-        <script type="application/ld+json">{faqSchema}</script>
-        <script type="application/ld+json">{`{
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Dachreparatur Bochum – Schnelle Hilfe bei undichtem Dach",
-  "author": { "@id": "https://www.rex-bedachung.de/#author" },
-  "publisher": { "@id": "https://www.rex-bedachung.de/#organization" },
-  "url": "https://www.rex-bedachung.de/dachreparatur-bochum"
-}`}</script>
       </Helmet>
       <OrganizationSchema />
       <AuthorSchema />
@@ -277,6 +280,11 @@ export default function Dachreparatur() {
             Wenn das Dach undicht ist oder ein Sturm Schäden hinterlassen hat, zählt jede Stunde. Rex Bedachungs GmbH
             repariert Schäden an Steildächern, Flachdächern und Dachfenstern – schnell, sauber und mit transparenter
             Kostenaufstellung vor Beginn der Arbeiten. Wir helfen auch bei der Abwicklung mit Ihrer Versicherung.
+            Lohnt sich die Reparatur eines alten Dachfensters nicht mehr, tauschen wir es aus – mehr dazu unter{" "}
+            <a href="/velux-dachfenster-austausch-bochum" className="text-primary hover:underline" data-testid="link-velux-austausch">
+              VELUX-Dachfenster austauschen
+            </a>
+            .
           </p>
           <p className="text-sm text-slate-600 mt-4">Bei Dachschäden in Bochum und dem Ruhrgebiet bewertet die Rex Bedachungs GmbH den Schaden vor Ort und gibt ein transparentes Angebot – ohne Notdienstpauschalen, ohne versteckte Kosten.</p>
         </div>
@@ -304,6 +312,7 @@ export default function Dachreparatur() {
               {
                 titel: "Flachdach undicht",
                 text: "Blasen, Risse oder Nahtschäden in der Abdichtung – wir reparieren EPDM, Bitumen und Folienabdichtungen.",
+                link: { href: "/bitumen-vs-pvc-flachdach-bochum", label: "Welche Abdichtung bei der Erneuerung passt" },
               },
               {
                 titel: "Kaminanschluss undicht",
@@ -331,6 +340,11 @@ export default function Dachreparatur() {
                 <div>
                   <p className="font-semibold text-foreground text-sm">{item.titel}</p>
                   <p className="text-muted-foreground text-sm mt-1">{item.text}</p>
+                  {item.link && (
+                    <a href={item.link.href} className="inline-block text-primary text-sm font-medium mt-2 hover:underline" data-testid={`link-schadensbild-${i}`}>
+                      {item.link.label} →
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
@@ -421,7 +435,7 @@ export default function Dachreparatur() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400"
+              className="bg-blue-700 text-white border-blue-700"
               data-testid="button-versicherung-anfragen"
             >
               <a href="/sturmschaden-dach-bochum">Zur Sturmschaden-Seite →</a>
@@ -607,6 +621,10 @@ export default function Dachreparatur() {
             <a href="/dachrinne-bochum" className="block p-5 bg-white rounded-xl border border-gray-200 hover:border-primary hover:shadow-md transition-all">
               <div className="font-semibold text-gray-900 mb-1">Dachrinne Bochum</div>
               <div className="text-sm text-gray-500">Undichte oder verstopfte Dachrinne? Reinigung, Reparatur und Erneuerung.</div>
+            </a>
+            <a href="/leistungen" className="block p-5 bg-white rounded-xl border border-gray-200 hover:border-primary hover:shadow-md transition-all">
+              <div className="font-semibold text-gray-900 mb-1">Alle Leistungen im Überblick</div>
+              <div className="text-sm text-gray-500">Steildach, Flachdach, Dachfenster, Klempnerarbeiten und Wartung.</div>
             </a>
           </div>
         </div>

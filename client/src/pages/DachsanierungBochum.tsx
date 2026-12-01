@@ -47,6 +47,7 @@ const warnsignale = [
     icon: <AlertTriangle className="w-7 h-7 text-amber-500" />,
     title: "Wiederkehrende Undichtigkeiten",
     text: "Wenn Reparaturen sich häufen und die gleichen Stellen immer wieder Probleme machen, ist die Substanz erschöpft.",
+    link: { href: "/steildach-undicht-bochum", label: "Akutes Leck? Steildach undicht – was tun" },
     testId: "card-undicht",
   },
   {
@@ -93,7 +94,15 @@ const leistungen = [
   {
     icon: <Layers className="w-8 h-8 text-primary" />,
     title: "Flachdachsanierung",
-    text: "Abdichtung mit Bitumen oder PVC, Gefälledämmung, Entwässerung erneuern.",
+    text: (
+      <>
+        Abdichtung mit{" "}
+        <a href="/bitumen-vs-pvc-flachdach-bochum" className="text-primary hover:underline" data-testid="link-bitumen-pvc-flachdach">
+          Bitumen oder PVC
+        </a>
+        , Gefälledämmung, Entwässerung erneuern.
+      </>
+    ),
     link: "/flachdach-bochum",
     testId: "card-flachdach",
   },
@@ -194,6 +203,8 @@ const faqItems = [
   {
     question: "Muss die Neueindeckung bei einer geförderten Sanierung selbst bezahlt werden?",
     answer: "Nicht zwingend. Die Neueindeckung kann als Umfeldmaßnahme förderrelevant sein, wenn sie für die energetische Dämmmaßnahme notwendig ist – etwa bei einer Aufsparrendämmung. Welche Kosten anerkannt werden, prüft der Energieeffizienz-Experte für die Technische Projektbeschreibung.",
+    link: "/steildach-foerderung-bochum",
+    linkText: "Steildach-Förderung in Bochum",
   },
   {
     question: "Welchen U-Wert muss die Dämmung für die Förderung erreichen?",
@@ -373,6 +384,11 @@ export default function DachsanierungBochum() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground text-sm leading-relaxed">{w.text}</p>
+                  {w.link && (
+                    <a href={w.link.href} className="text-primary text-sm font-medium inline-flex items-center gap-1 mt-3" data-testid={`link-${w.testId}`}>
+                      {w.link.label} <ArrowRight className="w-3 h-3" />
+                    </a>
+                  )}
                 </CardContent>
               </Card>
             ))}
@@ -456,6 +472,8 @@ export default function DachsanierungBochum() {
           </h2>
           <p className="text-muted-foreground text-center mb-10 max-w-3xl mx-auto leading-relaxed" data-testid="text-leistungen-intro">
             Rex Bedachungs GmbH bietet in Bochum die Dachsanierung als Komplettleistung an: alle Gewerke aus einer Hand, ein Ansprechpartner, ein Angebot.
+            Alle Einzelleistungen zeigt unsere{" "}
+            <a href="/leistungen" className="text-primary hover:underline" data-testid="link-leistungen-uebersicht">Leistungsübersicht</a>.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {leistungen.map((l) => (
@@ -734,7 +752,7 @@ export default function DachsanierungBochum() {
               Dachsanierung in Bochum – Jetzt kostenlos beraten lassen
             </h2>
             <div className="flex flex-wrap justify-center gap-3 mb-6">
-              <Button asChild size="lg" className="pulse-ring cta-pulse bg-blue-400 text-white border-blue-400" data-testid="button-cta-beratung">
+              <Button asChild size="lg" className="pulse-ring cta-pulse bg-blue-700 text-white border-blue-700" data-testid="button-cta-beratung">
                 <a href="/kontakt">Kostenlose Beratung anfragen</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="bg-white/10 border-white/40 text-white" data-testid="button-cta-anrufen">

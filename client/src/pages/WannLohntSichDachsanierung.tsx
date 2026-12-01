@@ -304,7 +304,11 @@ export default function WannLohntSichDachsanierung() {
             <a href="/dachsanierung-bochum" className="text-primary hover:underline">Hub-Seite zur Dachsanierung in Bochum</a>{" "}
             sowie zu spezifischen Steildach- und Flachdach-Themen unter{" "}
             <a href="/steildach-bochum" className="text-primary hover:underline">Steildach Bochum</a> und{" "}
-            <a href="/flachdach-bochum" className="text-primary hover:underline">Flachdach Bochum</a>.
+            <a href="/flachdach-bochum" className="text-primary hover:underline">Flachdach Bochum</a>. Akute Lecks am
+            Steildach behandelt unser Ratgeber{" "}
+            <a href="/steildach-undicht-bochum" className="text-primary hover:underline" data-testid="link-steildach-undicht">Steildach undicht</a>,
+            die Wahl der Flachdachabdichtung der Vergleich{" "}
+            <a href="/bitumen-vs-pvc-flachdach-bochum" className="text-primary hover:underline" data-testid="link-bitumen-pvc">Bitumen oder PVC</a>.
           </p>
         </div>
       </section>
@@ -362,6 +366,11 @@ export default function WannLohntSichDachsanierung() {
               Basiszuschuss bei 15 Prozent. Ein individueller Sanierungsfahrplan hebt die Obergrenze der förderrelevanten Kosten für die
               erste Wohneinheit von 30.000 auf 60.000 Euro; die zusätzlichen 5 Prozentpunkte gibt es nur auf den Anteil über 30.000 Euro. Fachplanung und Baubegleitung werden separat
               betrachtet. Entscheidend sind Dämmstandard, technischer Zustand und Antragstellung vor Maßnahmenbeginn.
+              Was das für ein Steildach konkret bedeutet, erklärt unsere Seite zur{" "}
+              <a href="/steildach-foerderung-bochum" className="text-primary hover:underline" data-testid="link-steildach-foerderung">
+                Steildach-Förderung in Bochum
+              </a>
+              .
             </p>
           </div>
 
@@ -420,7 +429,7 @@ export default function WannLohntSichDachsanierung() {
             <Button
               asChild
               size="lg"
-              className="bg-blue-400 text-white border-blue-400 shrink-0"
+              className="bg-blue-700 text-white border-blue-700 shrink-0"
               data-testid="button-foerderung-mehr"
             >
               <a href="/foerderung">Mehr zur Förderung 2026</a>

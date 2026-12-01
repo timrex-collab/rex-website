@@ -13,6 +13,9 @@ type FaqEntry = {
   answer: string;
   /** true = Eintrag wird ins FAQPage-Schema aufgenommen (DEPLOY-RULES §7). */
   schema?: boolean;
+  /** Optionaler Verweis unter der Antwort (nicht im Schema-Text). */
+  link?: string;
+  linkText?: string;
 };
 type FaqCategory = { category: string; questions: FaqEntry[] };
 
@@ -53,6 +56,8 @@ export default function FAQ() {
             "Gibt es Fördermöglichkeiten oder Zuschüsse für Dachsanierungen?",
           answer:
             "Ja, eine Dachsanierung wird über die Bundesförderung für effiziente Gebäude (BEG) gefördert.\n\nDas Bundesamt für Wirtschaft und Ausfuhrkontrolle (BAFA) bietet Zuschüsse für Einzelmaßnahmen (BEG EM):\n\n• Grundförderung: 15 % der förderrelevanten Kosten (max. 30.000 € für die erste Wohneinheit)\n• Mit individuellem Sanierungsfahrplan (iSFP) steigt die Obergrenze auf 60.000 € für die erste Wohneinheit\n• Der iSFP-Bonus von 5 Prozentpunkten greift seit 21.07.2026 nur auf den Anteil über 30.000 €\n• Maximaler Zuschuss: 4.500 € ohne iSFP, 10.500 € mit iSFP – für die erste Wohneinheit und Jahr; ab der zweiten Wohneinheit gelten niedrigere Grenzen\n\nAlternativ: Sanierung auf Effizienzhaus-Niveau (BEG WG) über die KfW mit zinsvergünstigten Krediten und Tilgungszuschüssen.\n\nWichtig:\n• Technische Mindestanforderungen müssen eingehalten werden (z.B. U-Wert 0,14 für das Dach)\n• Antrag muss vor Beginn der Maßnahme gestellt werden; vorher nur einen Vertrag mit Förderbedingung unterschreiben",
+          link: "/steildach-foerderung-bochum",
+          linkText: "Förderung fürs Steildach: BAFA und KfW erklärt",
         },
       ],
     },
@@ -98,6 +103,8 @@ export default function FAQ() {
           question: "Wie lange hält ein Flachdach im Durchschnitt?",
           answer:
             "Ein professionell abgedichtetes Flachdach hält je nach verwendeter Abdichtung und Pflege etwa 20 bis 40 Jahre. Wichtig ist eine regelmäßige Wartung: Durch Inspektionen und rechtzeitige Reparaturen kann die Lebensdauer deutlich verlängert werden. Umgekehrt können stehendes Wasser, extreme Witterung oder mangelnde Pflege die Haltbarkeit verkürzen – daher achten wir auf eine einwandfreie Ausführung und bieten auf Wunsch auch Wartungsverträge an.",
+          link: "/bitumen-vs-pvc-flachdach-bochum",
+          linkText: "Bitumen oder PVC: Abdichtungen im Vergleich",
         },
         {
           question: "Welche typischen Schäden treten bei Flachdächern auf?",
@@ -142,6 +149,8 @@ export default function FAQ() {
             "Was soll ich tun, wenn mein Dach undicht ist oder einen Schaden hat?",
           answer:
             "Bewahren Sie Ruhe, aber handeln Sie zeitnah. Kontaktieren Sie uns anschließend umgehend – wir kümmern uns so schnell wie möglich um die Reparatur. Wir tun unser Bestes, um dringende Lecks so zeitnah wie möglich während unserer Arbeitszeit zu beheben.",
+          link: "/steildach-undicht-bochum",
+          linkText: "Steildach undicht: Ursachen und Soforthilfe",
         },
         {
           question:
@@ -184,6 +193,8 @@ export default function FAQ() {
             "Kann ein altes Dachfenster durch ein modernes VELUX-Fenster ersetzt werden?",
           answer:
             "Ja, das ist problemlos möglich. Wir tauschen regelmäßig alte Dachfenster (auch von anderen Marken) gegen neue VELUX-Fenster aus. Moderne VELUX-Modelle bieten zahlreiche Vorteile: sie sind deutlich besser isoliert (weniger Wärmeverlust), oft größer oder mit mehr Lichteinfall und auf Wunsch mit Zusatzausstattungen wie automatischer Steuerung erhältlich. Der Austausch wird von uns sauber und zügig durchgeführt, inklusive aller Innenverkleidungen, Anschlüsse und Entsorgung des Altfensters – Ihr Dach ist danach wieder dicht und technisch auf dem neuesten Stand.",
+          link: "/velux-dachfenster-austausch-bochum",
+          linkText: "Mehr zum Austausch alter VELUX-Fenster",
         },
       ],
     },
@@ -440,11 +451,22 @@ export default function FAQ() {
                           {item.question}
                         </span>
                       </AccordionTrigger>
+                      {/* forceMount: Antworten stehen auch zugeklappt im HTML (Crawler, Prerender); ausgeblendet per CSS. */}
                       <AccordionContent
-                        className="text-muted-foreground pb-4 leading-relaxed"
+                        forceMount
+                        className="text-muted-foreground pb-4 leading-relaxed [[data-state=closed]>&]:hidden"
                         data-testid={`accordion-content-${categoryIndex}-${index}`}
                       >
                         {item.answer}
+                        {item.link && (
+                          <a
+                            href={item.link}
+                            className="block mt-2 text-primary font-medium hover:underline"
+                            data-testid={`link-faq-${categoryIndex}-${index}`}
+                          >
+                            {item.linkText} →
+                          </a>
+                        )}
                       </AccordionContent>
                     </AccordionItem>
                   ))}
@@ -460,7 +482,12 @@ export default function FAQ() {
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
               Kein Problem! Kontaktieren Sie uns gerne direkt – wir beantworten
               Ihre Fragen persönlich und erstellen Ihnen ein individuelles
-              Angebot für Ihr Dachprojekt.
+              Angebot für Ihr Dachprojekt. Einen Überblick über alle Arbeiten
+              finden Sie unter{" "}
+              <a href="/leistungen" className="text-primary hover:underline" data-testid="link-leistungen-faq">
+                Unsere Leistungen
+              </a>
+              .
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center flex-wrap">
               <a

@@ -65,7 +65,15 @@ export default function Home() {
     },
     {
       title: "Dachfenster – VELUX & Roto Fachbetrieb",
-      description: "Als autorisierter VELUX-Partner und Roto-Spezialist übernehmen wir Neueinbau, Austausch und Reparatur von Dachfenstern – schnell, sauber und auf Wunsch mit BAFA/KfW-Förderung.",
+      description: (
+        <>
+          Als autorisierter VELUX-Partner und Roto-Spezialist übernehmen wir Neueinbau,{" "}
+          <Link href="/velux-dachfenster-austausch-bochum" className="text-primary hover:underline" data-testid="link-home-velux-austausch">
+            Austausch
+          </Link>{" "}
+          und Reparatur von Dachfenstern – schnell, sauber und auf Wunsch mit BAFA/KfW-Förderung.
+        </>
+      ),
       imageUrl: dachfensterImage,
       imageUrlFallback: dachfensterImageFallback,
       imageAlt: "VELUX Dachfenster Bochum – Rex Bedachungs GmbH",
@@ -73,7 +81,9 @@ export default function Home() {
       benefits: [
         "VELUX Spezialist",
         "Fachgerechter Einbau",
-        "Rollläden und Verdunkelung",
+        <Link href="/velux-dachfenster-rolllaeden-bochum" className="text-primary hover:underline" data-testid="link-home-velux-rolllaeden">
+          Rollläden und Verdunkelung
+        </Link>,
       ],
       ctaLabel: "Mehr zu Dachfenstern",
     },
@@ -150,7 +160,7 @@ export default function Home() {
 </Helmet>
       <OrganizationSchema />
       <Hero
-        title="Dachdecker Bochum – Ihr Partner rund um's Dach"
+        title="Dachdecker Bochum – Ihr Partner rund ums Dach"
         subtitle="Rex Bedachungs GmbH"
         description="Rex Bedachungs GmbH ist Ihr Dachdecker-Meisterbetrieb in Bochum – autorisierter VELUX-Partner, spezialisiert auf energetische Dachsanierung nach GModG, 15 % BAFA-Grundförderung möglich, Flachdachabdichtung, Steildach, Reparaturen und Bauklempnerei."
         imageUrl={heroImage}
@@ -176,8 +186,9 @@ export default function Home() {
               <p className="text-sm opacity-80 mt-1">Autorisierter VELUX-Partner</p>
             </div>
             <div>
-              <p className="text-2xl md:text-3xl font-bold">4,48 ★</p>
-              <p className="text-sm opacity-80 mt-1">ProvenExpert Bewertung</p>
+              {/* Zahlen aus dem Google-Unternehmensprofil, von Hand gepflegt (Stand siehe Text); kein AggregateRating-Schema */}
+              <p className="text-2xl md:text-3xl font-bold">4,6 ★</p>
+              <p className="text-sm opacity-80 mt-1">18 Google-Bewertungen, Stand 11/2026</p>
             </div>
           </div>
         </div>
@@ -271,7 +282,7 @@ export default function Home() {
             Was unsere Kunden sagen
           </h2>
           <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-            Echte Bewertungen von Hausbesitzern aus Bochum und dem Ruhrgebiet
+            Auszüge aus unseren Google-Bewertungen
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
@@ -315,24 +326,19 @@ export default function Home() {
             </div>
 
           </div>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+          <p className="mt-8 text-center text-sm text-muted-foreground max-w-2xl mx-auto" data-testid="text-reviews-source">
+            Die Bewertungen stammen aus unserem Google-Unternehmensprofil. Wir prüfen sie nicht selbst darauf,
+            ob die Verfasser bei uns Kunde waren.
+          </p>
+          <div className="mt-4 flex justify-center">
             <a
               href="https://www.google.com/maps/place/Rex+Bedachungs+GmbH/@51.4623584,7.2428438,519m/data=!3m2!1e3!4b1!4m6!3m5!1s0x47b8e00fdd91a96d:0xb0e424e0f275f1b6!8m2!3d51.4623584!4d7.2428438!16s%2Fg%2F1tfqkgvg"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
+              data-testid="link-google-reviews"
             >
               Alle Bewertungen auf Google ansehen →
-            </a>
-            {/* Reiner Link statt ProSeal-Widget: kein Fremdskript, keine Datenübertragung beim Seitenaufruf */}
-            <a
-              href="https://www.provenexpert.com/rex-bedachung/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-primary font-medium hover:underline"
-              data-testid="link-provenexpert-profile"
-            >
-              Bewertungen auf ProvenExpert ansehen →
             </a>
           </div>
         </div>
