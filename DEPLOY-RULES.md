@@ -681,6 +681,36 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > Offen: B10 aus der Förderprüfung; Ziel für `/notruf/`; Liste der Seitenressourcen (GSC); Ergebnis der
 > Soft-404-Überprüfung `/dachreparatur-bochum`; PageSpeed Insights `/referenzen`; Search Console
 > „Verbesserungen“ für S5a/S5b; `.well-known`-Regel; Express-Dev-Server.
+>
+> **Stand 01.12.2026 (nach PR #130, S6 Interne Verlinkung):**
+> - **#130:** 19 kontextuelle Links nach den von Tim am 01.12.2026 freigegebenen Vorschlägen (E5, einschließlich
+>   A4 und R2). Gezählt sind die Quellseiten, die aus dem Seiteninhalt (ohne Menü und Footer) auf die Zielseite
+>   verlinken, gemessen am lokalen Build vorher und nachher:
+>   - VELUX-Austausch 4 → 8
+>   - VELUX-Rollläden 3 → 5
+>   - Steildach-Förderung 3 → 6
+>   - Steildach undicht 4 → 7
+>   - Bitumen oder PVC 4 → 8
+>   - `/leistungen` 2 → 5
+>
+>   Quellseiten: Startseite, `/leistungen`, `/faq`, `/dachsanierung-bochum`, `/wann-lohnt-sich-dachsanierung`,
+>   `/dachreparatur-bochum`. Kein vorhandener Link ist entfallen. Das JSON-LD der sechs Seiten ist vorher und
+>   nachher identisch; `dateModified` bleibt auf Wunsch Tims unverändert (nur Verweise, keine inhaltliche
+>   Überarbeitung). IndexNow #99 hat 6 URLs gemeldet, HTTP 200.
+> - **FAQ-Fix (Befund vom 01.12.2026):** Auf `/faq` standen die 48 Antworten nur nach dem Aufklappen im HTML
+>   (Radix `AccordionContent` ohne `forceMount`). Crawler und Prerender sahen nur die Fragen, obwohl 15 Antworten
+>   im FAQ-Schema stehen. Jetzt stehen sie immer im HTML und sind zugeklappt per CSS ausgeblendet. Neues
+>   optionales Feld `link`/`linkText` für einen Verweis unter der Antwort, nicht im Schema-Text. Die anderen
+>   Seiten nutzen eigene Akkordeons mit Inhalt im HTML und waren nicht betroffen.
+> - **Muster für spätere Pakete:** `ServiceCard` nimmt jetzt `ReactNode` für `description` und `benefits`.
+>   JSX-Leerzeichen `{" "}` vor und nach Links prüfen; beim Erstellen fehlten sie zunächst auf zwei Seiten und
+>   wurden vor dem Commit korrigiert (Textprüfung rund um jeden neuen Link).
+> **Nächstes 48-h-Fenster:** ab **Do 03.12.2026 13:54 MEZ** (48 h nach `published_at` von #130).
+> **Als Nächstes vorgesehen:** S3b (Kontrast im Preisrechner, nur Klassen, Logik unverändert); Förder-Deploy
+> spätestens 29.12.2026 (nach B10 und Codex Teil 2); danach Weiterleitungen + S8 (Stufe C); S5c/S5d.
+> Weitere schwach verlinkte Seiten (je 3 Quellseiten im Inhalt): Gründach, Sturmschaden, Entscheidungshilfe
+> „Wann lohnt sich“, Preisrechner, Referenzen; `/lexikon` 1, `/faq` 2. Kandidat für ein späteres S6b.
+> Offen: wie Stand 29.11.2026; dazu Bestätigung der Codex-Gegenlesung zu #128 (Tim).
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -758,6 +788,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **S4 Vorschaubilder** | Sechs neue WebP-Vorschaubilder (800 px, Qualität 80, Geotag der Firmenadresse wie im Original) für `gruendach-extensiv-sedum-…`, `fensterbank-zinkblech-…`, `velux-dachfenster-doppelanlage-…`, `dacheindeckung-tonziegel-velux-…`, `velux-dachfenster-3er-…`, `tondach-dachziegel-bochum-typ4` (zusammen 1.744 KB → 304 KB). `References.tsx`: Feld `thumb`, Kachel und Lightbox-Miniaturen laden `thumb ?? src`, Lightbox das Original. Originale unverändert (auch auf anderen Seiten und in `llms.txt`). Kein `lastmod` | ✅ live (PR #124, gemergt 24.11.2026 21:53:47 MEZ per Squash, `01abdee`; Stufe B, 7 Dateien; Gate eingehalten: **49 h 23 min** nach #121 (#123 war reine Doku); Netlify `6b05f95d…`, `commit_ref 01abdee`, `published_at 21:54:36 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 777/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #93: nichts zu melden; Checks-Lauf #142 grün; Prerender-Check #40 grün) — **Merge durch Tim** |
 | **S5b Schema** | Sieben Seiten (`DachrinnenBochum`, `BitumenVsPvc`, `AufsparrendaemmungBochum`, `DachgaubeBochum`, `SteildachFoerderungBochum`, `SteildachUndichtBochum`, `DachPhotovoltaikBochum`): je ein `@graph` mit `#webpage`, `#breadcrumb`, `#service`, `#faq`, `#article` (PV zusätzlich `#howto`, E4); Werte per Skript aus dem bisher ausgelieferten Schema übernommen, `provider` nur als Verweis; `dateModified` aus E2 in WebPage und Article, `datePublished` wo vorhanden (17.03.2026). `sitemap.xml`: sieben `lastmod` auf 26.11.2026 (Merge erst 27.11., Korrektur mit dem nächsten Sitemap-Paket). Sichtbarer Inhalt unverändert (Vorher/Nachher-Vergleich der gerenderten JSON-LD) | ✅ live (PR #126, gemergt 27.11.2026 07:21:56 MEZ per Squash, `1810309`; Stufe B, 8 Dateien; Gate eingehalten: **57 h 27 min** nach #124 (#125 war reine Doku); Netlify `6b092187…`, `commit_ref 1810309`, `published_at 07:22:37 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 779/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #95: 7 URLs, HTTP 200; Checks-Lauf #146 grün; Prerender-Check #41 grün) — **Merge durch Tim** |
 | **S3a Kontrast und Startseite** | Zehn Buttons `bg-blue-400` → `bg-blue-700` (6,70 : 1) auf acht Seiten; Gründach-Button auf `/flachdach-bochum` weiß mit `text-emerald-800` (7,68 : 1), mit Umbruch (behebt 100 px seitlichen Überlauf bei 390 px). `Home.tsx`: H1 „rund ums Dach“; Kennzahl „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ statt „4,48 ★ ProvenExpert“ (kein `AggregateRating`); Bewertungsbereich „Auszüge aus unseren Google-Bewertungen“ mit Hinweis nach § 5b Abs. 3 UWG; ProvenExpert-Link entfernt. `Datenschutz.tsx`: ProvenExpert gestrichen, H1 bei 390 px ohne Überlauf. `sitemap.xml`: `/` auf 29.11.2026, die sieben S5b-Seiten auf 27.11.2026 | ✅ live (PR #128, gemergt 29.11.2026 10:22:58 MEZ per Squash, `35ad288`, Dateibaum identisch mit dem geprüften `163c51b`; Stufe A, 11 Dateien; Gate eingehalten: **51 h 0 min** nach #126 (#127 war reine Doku); Netlify `6b0beef5…`, `commit_ref 35ad288`, `published_at 10:23:38 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 781/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #97: 8 URLs, HTTP 200; Checks-Lauf #150 grün; Prerender-Check #42 grün, sechs Kern-URLs im ersten Versuch) — **Merge durch Tim** |
+| **S6 Interne Verlinkung** | 19 kontextuelle Links nach Freigabe E5 (Tim, 01.12.2026). Quellseiten im Inhalt: VELUX-Austausch 4 → 8, VELUX-Rollläden 3 → 5, Steildach-Förderung 3 → 6, Steildach undicht 4 → 7, Bitumen oder PVC 4 → 8, `/leistungen` 2 → 5. `FAQ.tsx`: Antworten mit `forceMount` immer im HTML (vorher für Crawler unsichtbar), Verweise unter vier Antworten, Link auf `/leistungen`. `DachsanierungBochum`, `WannLohntSichDachsanierung`, `Dachreparatur`: Verweise in Karten, Einleitungen, FAQ. `ServiceCard` mit `ReactNode`; Startseite und `/leistungen`: Austausch und Rollläden in der Dachfenster-Karte. `sitemap.xml`: sechs `lastmod` auf 01.12.2026; `dateModified` unverändert | ✅ live (PR #130, gemergt 01.12.2026 13:52:32 MEZ per Squash, `fe8af04`, `client/` identisch mit dem geprüften `7e0a395`; Stufe A, 8 Dateien; Gate eingehalten: **51 h 28 min** nach #128 (#129 war reine Doku); Netlify `6b0ec313…`, `commit_ref fe8af04`, `published_at 13:53:19 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 783/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #99: 6 URLs, HTTP 200; Checks-Lauf #155 grün; Prerender-Check #43 grün im ersten Versuch) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
