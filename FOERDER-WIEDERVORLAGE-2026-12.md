@@ -148,3 +148,92 @@ oder Satz heißt: Die Frist wird nicht verlängert, der Punkt wird geklärt.
 | F2 | Neue Prüffrist `validThrough` | Claude und Codex: **31.03.2027**, erst nach abgeschlossener Prüfung eintragen; `lastReviewedAt` = tatsächliches Prüfdatum |
 | F3 | `llms*.txt` im selben Paket aktualisieren | Claude und Codex: ja; Prüfstand nur für tatsächlich geprüfte Inhalte. Richtliniendatum erst nach Klärung von B10 (Claude) |
 | F4 | Prüfzeitraum | Claude und Codex: Teil 2 am 01.–05.12.2026, vor dem Deploy erneut auf neue Regelungen prüfen; 29.12.2026 als späteste Grenze, möglichst früher |
+
+## 8. Befund 01.12.2026 (Teil 2 der Quellenprüfung, Claude)
+
+**Kurzfassung:** Die Prüffristen lassen sich heute **nicht** verlängern. Es fehlt eine selbst gelesene
+Primärquelle, B10 ist weiter offen, und bei §35c steht eine Gesetzesänderung zum 01.01.2027 im Raum (S7).
+Am Code ist heute keine Änderung nötig. Ein Fristpaket ist vorbereitet, siehe 8.4.
+
+### 8.1 Rahmen und Quellenlage
+
+- Branch mit `origin/main` (Stand #131) zusammengeführt, ohne Konflikt (`e954e35`). Gegenüber main
+  unterscheidet er sich weiter nur in dieser Datei und in `scripts/velux-estimate-check.ts`.
+- **Keine amtliche Seite selbst gelesen.** Aus dieser Umgebung waren am 01.12.2026 nicht erreichbar:
+  - `bundesanzeiger.de` und `bafa.de`: `getaddrinfo ENOTFOUND`
+  - `bundesanzeiger.de` und `energiewechsel.de` per curl: Proxy, `CONNECT 403`
+  - `kfw.de`, `gesetze-im-internet.de` und `dserver.bundestag.de` wurden danach nicht mehr versucht.
+- Alle Angaben unten beruhen deshalb auf **Suchtreffern mit amtlicher URL** (Snippet, Abruf 01.12.2026).
+  Nach der Regel in Abschnitt 3 sind sie Hinweise, **keine Quellenprüfung**. Ein „bestätigt“ heißt hier:
+  Der Snippet stimmt mit dem Code überein.
+
+### 8.2 Ergebnis je Punkt
+
+| Nr. | Ergebnis | Grundlage (Snippet, amtliche URL, 01.12.2026) |
+|---|---|---|
+| B1 | bestätigt (Snippet) | BMWE-FAQ BEG: „15 % Grundförderung plus ggf. 5 % Bonus für … iSFP“ – https://www.energiewechsel.de/KAENEF/Redaktion/DE/FAQ/FAQ-Uebersicht/BEG/faq-bundesfoerderung-fuer-effiziente-gebaeude.html |
+| B2 | bestätigt (Snippet), 30.000 € / 60.000 € 1. WE | BEG-FAQ vom 14.08.2026, Nr. 2.3 – https://www.energiewechsel.de/KAENEF/Redaktion/DE/FAQ/FAQ-Uebersicht/BEG/Downloads/beg-faq-260814.pdf |
+| B3 | bestätigt (Snippet): Bonus erst ab 30.000 €, nur auf den Anteil darüber (Beispiel 30.500 € → 500 €) | ebenda |
+| B4 | bestätigt (Snippet): Bauantrag/Bauanzeige bei Antragstellung mind. 5 Jahre zurück | Richtlinientext nur als Kopie der Ingenieurkammer gesehen, **keine Primärquelle**; Nummer nicht gesehen |
+| B5 | bestätigt (Snippet): Dachflächenfenster Uw ≤ 1,0 (Wohngebäude) | TMA in https://www.energiewechsel.de/KAENEF/Redaktion/DE/PDF-Anlagen/BEG/beg-richtlinien-juli-2026/20260720-beg-einzelmassnahmen.pdf |
+| B6 | bestätigt (Snippet): Vertrag mit aufschiebender/auflösender Bedingung (FAQ 1.12), Energieeffizienz-Experte bei Gebäudehülle zwingend. „Vor Vorhabenbeginn“ nur auf einer IHK-Seite gefunden | BEG-FAQ 14.08.2026 (s. B2) |
+| B7 | bestätigt (Snippet): 50 %, bis 5.000 € bei EFH/ZFH (Nr. 5.5); kein wörtliches Zitat | energiewechsel-Richtlinie (s. B5) |
+| B8 | bestätigt (Snippet): bis 120.000 € je WE; KfW-Merkblatt Stand 09/2026 | https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005135_M_358_359.pdf |
+| B9 | **inhaltlich bestätigt, Begriff veraltet.** Laut BAFA-Infoblatt förderfähige Kosten, **Version 11.1 (11/2026)**: Innenliegender Sonnenschutz ist nicht förderfähig. Außenliegender Sonnenschutz nach DIN 4108-2 Tab. 7 Z. 3.1–3.3 ist förderfähig; beim Einbau an getauschten Fenstern entfällt der Nachweis zum sommerlichen Wärmeschutz. Der Rechner rechnet Außenrollläden ein und Innenrollos nicht, das passt. Den Begriff „Umfeldmaßnahme“ (in `funding.ts`: Annahmen und Kommentar) kennt die Fassung 11.1 laut Snippet nicht mehr. Hinweis: Im Repo wird bisher Version 11.0 zitiert (DEPLOY-RULES). | https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_infoblatt_foerderfaehige_kosten_neu.pdf |
+| B10 | **unklar, aber eingegrenzt.** Laut Snippets gibt es beide Fassungen: die Richtlinie „vom 17. Juli 2026“ (energiewechsel-PDF vom 20.07.2026, gültig ab 21.07.2026) **und** die Fundstelle **BAnz AT 27.08.2026 B1** mit „Vom 17. August 2026“, die die Fassung vom 21.12.2023 ersetzt. Ein KfW-Snippet nennt „vom 17. August 2026, veröffentlicht am 27. August 2026“, andere KfW-Seiten nennen 17.07.2026. Am wahrscheinlichsten ist die amtliche Bekanntmachung vom 17.08.2026 einer vorab veröffentlichten Fassung vom 17.07.2026. Ob sie inhaltlich abweicht, ist **nicht geprüft**. Zusätzlich gibt es einen Treffer „BAnz AT 02.09.2026 B1“ (BMWE-Förderrichtlinie) **ohne erkennbaren Inhalt**, ebenfalls zu prüfen. **Folge:** Die Angabe „17.08.2026 (BAnz AT 27.08.2026 B1)“ auf der Website ist nach jetzigem Stand nicht widerlegt. Keine Änderung. Der Code-Kommentar in `funding.ts` Z. 10 („Richtlinie BEG EM 17.07.2026“) ist nur intern. | https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf ; https://bundesanzeiger.de/pub/publication/2DkSD6LOeBNhWFZgnoU/content/2DkSD6LOeBNhWFZgnoU/BAnz%20AT%2002.09.2026%20B1.pdf |
+| B11 | **keine amtliche Meldung** über einen Antragsstopp oder Kürzungen bei BEG EM für EFH ab 01.01.2027 gefunden. Amtlich ist nur der WPB-Bonus für Dämmung ab voraussichtlich Q1 2027 angekündigt, nicht für Fenster. Laut BMWE-FAQ vom 04.11.2026 sinken die Höchstgrenzen schrittweise nur bei Mehrfamilienhäusern. Haushaltszahlen nur aus Ratgebern | https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle.html ; BMWE-FAQ (s. B1) |
+| B12 | EBW-Richtlinie endet am **31.12.2026**: bestätigt (Snippet). Anschlussregelung: **nicht gefunden**. Gültigkeit bestehender iSFP (15 Jahre): nur bei Ratgebern, **unklar**. `FUNDING_NOTES.isfp` sagt dazu nichts. Die Seitentexte zur EBW-Förderung (50 %, 650/850 €, z. B. `Foerderung.tsx` Z. 103/554) werden ab 01.01.2027 aber womöglich falsch | EBW-Richtlinie BAnz AT 21.06.2023 B1: „… endet zum 31. Dezember 2026“ |
+| S1–S5 | geltendes Recht laut Snippet unverändert: über 10 Jahre, Höchstbetrag 40.000 € (7/7/6 % nicht wörtlich gesehen) | https://www.gesetze-im-internet.de/estg/__35c.html |
+| S6 | bestätigt (Snippet): Abschluss vor dem 01.01.2030 | https://www.gesetze-im-internet.de/estg/__52.html |
+| S7 | **geändert in Aussicht, noch nicht verkündet.** Der Bundestag hat das **Jahressteuergesetz 2026** am 12.11.2026 beschlossen (Beschlussempfehlung Drs. 21/9139 vom 11.11.2026). Bundesrat voraussichtlich am **18.12.2026**. Laut **Presse**: §35c ab 2027 nur noch 3 × 5 % = 15 %, höchstens 30.000 €, kein Bonus mehr, wenn der Vorzustand die Mindestanforderungen schon erfüllt. **Den Wortlaut und die Übergangsregel** (für welche Maßnahmen das gilt) **nicht gelesen.** | https://dserver.bundestag.de/btd/21/091/2109139.pdf (nicht abgerufen) |
+
+### 8.3 Folgen für F2 (neue Prüffrist)
+
+- **BEG (`RULES.beg`):**
+  - Nichts deutet auf geänderte Werte hin.
+  - Eine Verlängerung auf 31.03.2027 ist fachlich naheliegend. Sie ist aber erst zulässig, wenn **B10 und
+    die BEG-Werte an der Primärquelle gelesen** sind, also im BAnz-PDF oder auf energiewechsel.de.
+- **§35c (`RULES.tax35c`):**
+  - **Nicht verlängern.** Wird das JStG 2026 wie berichtet verkündet, sind 20 % und 40.000 € für neue
+    Maßnahmen ab 2027 falsch.
+  - Der vorhandene Ablaufschutz greift dann ab 01.01.2027 richtig: Der Rechner zeigt keinen §35c-Betrag
+    mehr, BEG bleibt sichtbar.
+  - **Nebenwirkung:** Ab 01.01.2027 bricht `estimate:check` ab (`velux-estimate-check.ts` Z. 283,
+    „validThrough abgelaufen“). Die CI wäre dann für jeden PR rot, bis das Fall-B-Paket live ist.
+    Dafür ist eine Entscheidung von Tim nötig (F5).
+- **B12 / EBW:** Klärung vor Jahresende, unabhängig vom Rechner. Betroffen sind Seitentexte zur geförderten
+  iSFP-Erstellung, nicht `lib/velux`.
+
+### 8.4 Vorschläge für Code-Pakete (nicht umgesetzt)
+
+| Paket | Inhalt | Dateien | Stufe |
+|---|---|---|---|
+| **P-BEG** (Fall A nur für BEG) nach Primärlesung | `funding.ts`: `RULES.beg.lastReviewedAt` auf das Prüfdatum, `validThrough` 2027-03-31; Kommentar Z. 10 auf die belegte Fassung. `velux-estimate-check.ts` (schon auf dem Branch). `DEPLOY-RULES.md` §10. `llms.txt`/`llms-full.txt`: Stand nur für geprüfte Angaben | 3, mit `llms*.txt` 5 | B |
+| **P-35c** (Fall B) nach Verkündung des JStG 2026 im BGBl | Neue Werte in `funding.ts` (`TAX35C`, `RULES.tax35c` mit neuer `rulesVersion`, `effectiveFrom`), Hinweistexte in `content.ts`, Goldwerte in `estimate:check`/`mcp-check`, §35c-Seitentexte (u. a. `VeluxPreisrechnerBochum.tsx`, `DachfensterBochum.tsx`, `llms*.txt`) und Muster in `foerder:check`. Regel für Altfälle (vor 2027 begonnen) laut Übergangsvorschrift | voraussichtlich 8–10, also über der Grenze von Stufe B. Aufteilen in Logik (Stufe C, ≤ 5) und Texte (Stufe B, ≤ 8) | C + B |
+| **P-EBW** nach Klärung der Anschlussregelung | Texte zur iSFP-Erstellung (50 %, 650/850 €) auf `/foerderung` und gegebenenfalls `WannLohntSichDachsanierung` | 1–3 | A/B |
+| optional | Begriff „Umfeldmaßnahme“ in `funding.ts` (Annahmen, Kommentar) an Infoblatt 11.1 anpassen; kein Betrag ändert sich | 1–2 | B (Förderinhalt) |
+
+### 8.5 Tests 01.12.2026 (Stand `e954e35`)
+
+- `npm run estimate:check`: bestanden, zwei erwartete Warnungen „Förderprüfung fällig … in 30 Tagen“ (BEG, §35c)
+- `npm run foerder:check`: 99 Dateien, 0 Verstöße
+- `npm run check` (`tsc`): ohne Fehler
+- `npx tsx scripts/mcp-check.ts`: bestanden
+
+### 8.6 Offene Fragen an Tim
+
+- **F5 (§35c ab 01.01.2027):** Was soll gelten, bis P-35c live ist?
+  - a) Frist bleibt 31.12.2026, der Rechner unterdrückt §35c ab Neujahr, und `estimate:check` wird so
+    angepasst, dass ein abgelaufenes Regelwerk nur warnt statt abzubrechen (1 Datei, Stufe B).
+  - b) Kurzfristige Verlängerung auf z. B. 31.01.2027 mit dem alten Wert. **Nicht empfohlen**, weil sie ohne
+    Quelle wäre.
+  - **Empfehlung Claude: a)**
+- **Quellenzugang:** Für die Primärlesung müssen die Hosts `www.bundesanzeiger.de`, `bundesanzeiger.de`,
+  `www.bafa.de`, `www.energiewechsel.de`, `www.kfw.de`, `www.gesetze-im-internet.de`,
+  `dserver.bundestag.de` und `www.recht.bund.de` in den Netzwerkeinstellungen der Umgebung freigegeben
+  werden. Alternativ liest Tim oder Codex mit: BAnz AT 27.08.2026 B1, BAnz AT 02.09.2026 B1, Drs. 21/9139
+  und nach dem 18.12. das BGBl.
+- **Termin:**
+  - Bundesrat am 18.12.2026 abwarten.
+  - P-BEG kann nach der Primärlesung unabhängig davon vor dem 29.12. live gehen.
+  - P-35c folgt erst nach Verkündung.
