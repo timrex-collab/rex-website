@@ -260,3 +260,76 @@ Am Code ist heute keine Änderung nötig. Ein Fristpaket ist vorbereitet, siehe 
   `scripts/velux-reference-date.ts`). Kein Einfluss auf `dist/public`.
 - **Einordnung:** Das Paket ist kein eigener Produktionsdeploy. Es soll mit P-BEG zusammen gehen oder vor dem
   01.01.2027 als Tooling-PR gemergt werden. Die Entscheidung liegt bei Tim.
+
+## 9. Primärlesung 01.12.2026 (nach Freigabe des Quellenzugangs durch Tim)
+
+Dieser Abschnitt **ersetzt die Snippet-Bewertungen aus 8.2**, soweit hier eine Primärquelle genannt ist.
+
+### 9.1 Erreichbarkeit
+
+- **Erreichbar:** `bundesanzeiger.de`, `bafa.de`, `energiewechsel.de`, `kfw.de`, `dserver.bundestag.de`.
+- **`gesetze-im-internet.de`:** nur über HTTP/1.1 und nur zeitweise. § 35c wurde gelesen, bei § 52 brach
+  die Verbindung dreimal ab (Proxy: „tunnel closed mid exchange“).
+- **`recht.bund.de`:** wechselhaft erreichbar, für diese Prüfung nicht benötigt.
+
+### 9.2 Gelesene Primärquellen (Abruf jeweils 01.12.2026)
+
+| Kürzel | Quelle |
+|---|---|
+| **RL** | BMWE, Förderrichtlinie BEG EM „Vom 17. August 2026“, **BAnz AT 27.08.2026 B1**, 34 S. – https://www.bundesanzeiger.de/pub/publication/jLXvW09kHTQoDINAdoC/content/jLXvW09kHTQoDINAdoC/BAnz%20AT%2027.08.2026%20B1.pdf |
+| **WG** | BAnz AT 02.09.2026 B1: Förderrichtlinie **BEG WG** (Wohngebäude), ebenfalls vom 17.08.2026. Für den Rechner nicht einschlägig |
+| **IB** | BAFA/KfW, Infoblatt förderfähige Maßnahmen und Leistungen – Sanieren, **Version 11.1, in Kraft seit 01.11.2026** (11.0 seit 16.09.2026) – https://www.bafa.de/SharedDocs/Downloads/DE/Energie/beg_infoblatt_foerderfaehige_kosten_neu.pdf |
+| **KfW** | Merkblatt 358/359, Stand 09/2026 – https://www.kfw.de/PDF/Download-Center/F%C3%B6rderprogramme-(Inlandsf%C3%B6rderung)/PDF-Dokumente/6000005135_M_358_359.pdf |
+| **BAFA** | Seite Gebäudehülle – https://www.bafa.de/DE/Energie/Effiziente_Gebaeude/Sanierung_Wohngebaeude/Gebaeudehuelle/gebaeudehuelle.html |
+| **EBW** | Richtlinie Energieberatung für Wohngebäude, BAnz AT 21.06.2023 B1 |
+| **Drs** | BT-Drs. 21/9139 vom 11.11.2026, Beschlussempfehlung Finanzausschuss zum JStG 2026, **Vorabfassung** – https://dserver.bundestag.de/btd/21/091/2109139.pdf |
+| **EStG** | § 35c EStG, geltende Fassung – https://www.gesetze-im-internet.de/estg/__35c.html |
+
+### 9.3 Ergebnis je Punkt
+
+| Nr. | Ergebnis | Fundstelle |
+|---|---|---|
+| **B10** | **Geklärt.** Die Website ist **richtig**. Die amtliche Richtlinie trägt das Datum **17.08.2026**, wurde am 27.08.2026 im BAnz veröffentlicht, gilt **mit Wirkung vom 21.07.2026** und endet am **31.12.2030**. Sie ersetzt die Fassung vom 21.12.2023. Das KfW-Merkblatt 358/359 (Stand 09/2026) nennt ebenfalls „vom 17. August 2026, veröffentlicht am 27. August 2026“. „17.07.2026“ ist die vorab veröffentlichte Fassung; das Bundestags-Dokument Drs. 21/9139 zitiert sie noch so. **Keine Änderung** an `Foerderung.tsx` oder `llms*.txt`. Einzige Abweichung: der interne Kommentar in `funding.ts` Z. 10 („Richtlinie BEG EM 17.07.2026“) | RL S. 1 und Nr. 10; KfW Z. 24 |
+| B1 | bestätigt: Gebäudehülle 15 % | RL Nr. 8.4.1 (Tabelle) |
+| B2 | bestätigt: 30.000 € für die 1. WE, mit iSFP-Bonus 60.000 € | RL Nr. 8.3.1 a |
+| B3 | bestätigt: +5 Prozentpunkte nur auf die Ausgaben über der Höchstgrenze ohne iSFP; Mindestinvestition 30.000 € brutto | RL Nr. 8.4.2 |
+| B4 | bestätigt: Bauantrag/Bauanzeige bei Antragstellung mindestens fünf Jahre zurück | RL Nr. 3 a |
+| B5 | bestätigt: Dachflächenfenster U ≤ 1,0 (Wohngebäude) | RL Anlage TMA, Tabelle Fenster |
+| B6 | bestätigt: Antrag vor Vorhabenbeginn; Liefer- oder Leistungsvertrag mit auflösender oder aufschiebender Bedingung; Energieeffizienz-Experte Pflicht bei Nr. 5.1 (Gebäudehülle) und beim iSFP-Bonus | RL Nr. 9.2.1 und 9.3 |
+| B7 | bestätigt: Fördersatz 50 %; förderfähig höchstens 5.000 € bei EFH/ZFH | RL Nr. 8.4.7, 8.3.1 b |
+| B8 | bestätigt: bis 120.000 € je WE | KfW Merkblatt |
+| **B9** | **inhaltlich bestätigt, Begriff im Code ungenau.** Rollläden und andere außenliegende Sonnenschutzvorrichtungen sind eine **förderfähige Leistung der Einzelmaßnahme Fenster** (IB Nr. 2.4). Beim Fenstertausch entfällt der Nachweis zum sommerlichen Wärmeschutz. Innenliegende Rollos, Jalousien und Plissees sind **nicht förderfähig** (IB Nr. 9.1). Der Rechner rechnet richtig. Nur die Formulierung „Außenrollläden nur als Umfeldmaßnahme“ in `funding.ts` (Annahmen und Kommentar) stimmt nicht: Umfeldmaßnahmen meint in IB Nr. 8 die Baunebenkosten | IB Nr. 2.4, 2.5, 8, 9.1 |
+| B11 | **kein Antragsstopp, keine Kürzung** für die Gebäudehülle von EFH auf der BAFA-Seite. Angekündigt ist der WPB-Bonus „ab voraussichtlich Q1 2027“ **nur für Dämmmaßnahmen** (Nr. 5.1 a), nicht für Fenster (5.1 b); das deckt sich mit der Website. Haushalt 2027 nicht amtlich gelesen | BAFA; RL Nr. 8.4.3 |
+| **B12** | EBW-Richtlinie endet am **31.12.2026**: bestätigt. Eine Anschlussregelung wurde nicht gefunden. **Ein bestehender iSFP bleibt nutzbar:** Der Bonus gilt für Maßnahmen, die „innerhalb eines Zeitraums von maximal 15 Jahren nach Erstellung des iSFP“ umgesetzt werden. Voraussetzung ist ein im Programm EBW **geförderter** iSFP. `FUNDING_NOTES.isfp` ist damit unberührt. **Offen bleibt** nur, ob die iSFP-Erstellung ab 2027 noch gefördert wird; das betrifft Seitentexte (50 %, 650/850 €) | EBW Schlussbestimmung; RL Nr. 8.4.2 |
+| S1–S5 | **geltendes Recht bestätigt:** 7 % (max. 14.000 €), 7 % (max. 14.000 €), 6 % (max. 12.000 €); Gebäude älter als zehn Jahre (Beginn der Herstellung); zu eigenen Wohnzwecken | EStG § 35c Abs. 1 |
+| S4 neu | ESanMV Anlage 4 n. F. (Drs.): Dachflächenfenster **weiter 1,0** | Drs., Art. ESanMV, Anlage 4 Nr. 4.5 |
+| S6 | nicht erneut gelesen: § 52 war nicht abrufbar | – |
+| **S7** | **Änderung beschlossen, noch nicht in Kraft.** Nach dem Finanzausschuss (Drs. 21/9139) gilt in § 35c Abs. 1 n. F.: im Abschlussjahr und den zwei Folgejahren **je 5 %, höchstens je 10.000 €**, also 15 % und höchstens 30.000 €. Berücksichtigt werden Aufwendungen bis 150.000 €. Neu ist auch: keine Ermäßigung, wenn der Vorzustand die Mindestanforderungen schon erfüllte (Abs. 3 Satz 2 n. F.). Inkrafttreten am **01.01.2027**. Die ESanMV n. F. gilt für **Maßnahmen, die nach dem 31.12.2026 begonnen** wurden. Eine ausdrückliche Anwendungsregel für § 35c selbst habe ich in der Drucksache nicht gefunden. Offen: Bundesrat (laut Presse 18.12.2026), Verkündung im BGBl und die lektorierte Fassung | Drs. S. 102 f., Begründung S. 143 f., Art. 35 Abs. 5 |
+
+### 9.4 Folgen und angepasste Paketvorschläge (nicht umgesetzt)
+
+- **F2, BEG:** Jetzt **belegt verlängerbar**. Alle Rechenwerte und Voraussetzungen des Rechners stimmen mit der
+  Richtlinie vom 17.08.2026 überein.
+  - **P-BEG**, Stufe B, Umsetzung nur nach Freigabe durch Tim:
+    - `funding.ts`: `RULES.beg.lastReviewedAt` → `2026-12-01`, `validThrough` → `2027-03-31` (F2);
+      `rulesVersion` und `effectiveFrom` bleiben.
+    - Kommentar Z. 10 → „Richtlinie BEG EM vom 17.08.2026 (BAnz AT 27.08.2026 B1), Infoblatt 11.1“.
+    - Optional: „Umfeldmaßnahme“ → „förderfähige Leistung der Einzelmaßnahme Fenster (Infoblatt 11.1
+      Nr. 2.4)“. Das ändert einen sichtbaren Annahmetext, aber keinen Betrag.
+    - Dazu `DEPLOY-RULES.md` §10.
+    - Optional `llms*.txt`: „Stand: September 2026“ → „Stand: Dezember 2026 (geprüft)“, nur bei den
+      BEG-Angaben.
+  - **Umfang:** zusammen mit den drei F5-a-Skripten 5 Dateien, mit `llms*.txt` 7.
+- **F2, §35c:** **Nicht verlängern.** Mit dem JStG 2026 sind 20 % und 40.000 € für ab 2027 begonnene
+  Maßnahmen voraussichtlich falsch. Nach F5 a) unterdrückt der Rechner den Betrag ab 01.01.2027; die CI
+  bleibt grün. **P-35c** erst nach Verkündung im BGBl:
+  - neue `TAX35C`-Werte (Sätze 0,05/0,05/0,05, Jahreshöchstbeträge 10.000 €, Basis 150.000 €)
+  - `rulesVersion` und `effectiveFrom` 2027-01-01
+  - Texte zum neuen Ausschlussgrund „Vorzustand erfüllt bereits die Mindestanforderungen“
+  - Goldwerte (421 € in `mcp-check` und `estimate:check`)
+  - Seitentexte, `llms*.txt` und Muster in `foerder:check`
+  - Stufe und Dateizahl wie in 8.4
+- **P-EBW:** unverändert offen, bis die Anschlussregelung zur Energieberatung feststeht.
+- **Mehrere Seitentexte zu §35c** nennen 20 % und 40.000 € ohne Datum. Sie werden mit der Verkündung des
+  JStG 2026 für Neufälle ab 2027 falsch und gehören in P-35c. Zu prüfen ist das mit `foerder:check`.
+  Betroffen sind unter anderem `VeluxPreisrechnerBochum.tsx` Z. 279 und `DachfensterBochum.tsx`.
