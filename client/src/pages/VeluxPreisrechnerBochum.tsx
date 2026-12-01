@@ -217,7 +217,7 @@ export default function VeluxPreisrechnerBochum() {
             <h2 className="text-xl font-bold text-slate-900 mb-4">VELUX Verglasungen im Überblick</h2>
             <p className="text-slate-600 text-sm mb-6">Nicht jede VELUX-Verglasung ist förderrelevant. Die BEG-Förderung erfordert Uw ≤ 1,0 W/(m²K).</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div className="border border-slate-200 rounded-xl p-4 opacity-70">
+              <div className="border border-slate-200 rounded-xl p-4 bg-slate-50">
                 <span className="inline-block text-[10px] font-medium px-2 py-0.5 rounded bg-red-50 text-red-700 mb-2">Nicht förderrelevant</span>
                 <p className="font-semibold text-sm text-slate-900">THERMO</p>
                 <p className="text-xs text-slate-500">Verglasung -70</p>
@@ -239,7 +239,7 @@ export default function VeluxPreisrechnerBochum() {
                 <p className="text-xs text-slate-500 mt-1">Dreifachverglasung mit verbessertem sommerlichem Hitzeschutz (g-Wert 0,44). Gleicher Uw-Wert wie ENERGIE, weniger Aufheizung im Sommer.</p>
               </div>
             </div>
-            <p className="text-xs text-slate-400 mt-4">Quelle: VELUX Technische Werte, CE-Kennzeichnung gem. EN 14351-1. Der Preisrechner oben kalkuliert mit drei Verglasungsstufen (THERMO / ENERGIE / ENERGIE PLUS). Preisindikation auf Basis der hinterlegten Verglasung — verbindliche Modell- und Preisprüfung erfolgt beim Vor-Ort-Termin.</p>
+            <p className="text-xs text-slate-500 mt-4">Quelle: VELUX Technische Werte, CE-Kennzeichnung gem. EN 14351-1. Der Preisrechner oben kalkuliert mit drei Verglasungsstufen (THERMO / ENERGIE / ENERGIE PLUS). Preisindikation auf Basis der hinterlegten Verglasung — verbindliche Modell- und Preisprüfung erfolgt beim Vor-Ort-Termin.</p>
           </section>
 
           {/* Direktantwort */}
