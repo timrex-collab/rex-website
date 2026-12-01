@@ -65,7 +65,15 @@ export default function Home() {
     },
     {
       title: "Dachfenster – VELUX & Roto Fachbetrieb",
-      description: "Als autorisierter VELUX-Partner und Roto-Spezialist übernehmen wir Neueinbau, Austausch und Reparatur von Dachfenstern – schnell, sauber und auf Wunsch mit BAFA/KfW-Förderung.",
+      description: (
+        <>
+          Als autorisierter VELUX-Partner und Roto-Spezialist übernehmen wir Neueinbau,{" "}
+          <Link href="/velux-dachfenster-austausch-bochum" className="text-primary hover:underline" data-testid="link-home-velux-austausch">
+            Austausch
+          </Link>{" "}
+          und Reparatur von Dachfenstern – schnell, sauber und auf Wunsch mit BAFA/KfW-Förderung.
+        </>
+      ),
       imageUrl: dachfensterImage,
       imageUrlFallback: dachfensterImageFallback,
       imageAlt: "VELUX Dachfenster Bochum – Rex Bedachungs GmbH",
@@ -73,7 +81,9 @@ export default function Home() {
       benefits: [
         "VELUX Spezialist",
         "Fachgerechter Einbau",
-        "Rollläden und Verdunkelung",
+        <Link href="/velux-dachfenster-rolllaeden-bochum" className="text-primary hover:underline" data-testid="link-home-velux-rolllaeden">
+          Rollläden und Verdunkelung
+        </Link>,
       ],
       ctaLabel: "Mehr zu Dachfenstern",
     },

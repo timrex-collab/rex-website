@@ -280,6 +280,11 @@ export default function Dachreparatur() {
             Wenn das Dach undicht ist oder ein Sturm Schäden hinterlassen hat, zählt jede Stunde. Rex Bedachungs GmbH
             repariert Schäden an Steildächern, Flachdächern und Dachfenstern – schnell, sauber und mit transparenter
             Kostenaufstellung vor Beginn der Arbeiten. Wir helfen auch bei der Abwicklung mit Ihrer Versicherung.
+            Lohnt sich die Reparatur eines alten Dachfensters nicht mehr, tauschen wir es aus – mehr dazu unter{" "}
+            <a href="/velux-dachfenster-austausch-bochum" className="text-primary hover:underline" data-testid="link-velux-austausch">
+              VELUX-Dachfenster austauschen
+            </a>
+            .
           </p>
           <p className="text-sm text-slate-600 mt-4">Bei Dachschäden in Bochum und dem Ruhrgebiet bewertet die Rex Bedachungs GmbH den Schaden vor Ort und gibt ein transparentes Angebot – ohne Notdienstpauschalen, ohne versteckte Kosten.</p>
         </div>
@@ -307,6 +312,7 @@ export default function Dachreparatur() {
               {
                 titel: "Flachdach undicht",
                 text: "Blasen, Risse oder Nahtschäden in der Abdichtung – wir reparieren EPDM, Bitumen und Folienabdichtungen.",
+                link: { href: "/bitumen-vs-pvc-flachdach-bochum", label: "Welche Abdichtung bei der Erneuerung passt" },
               },
               {
                 titel: "Kaminanschluss undicht",
@@ -334,6 +340,11 @@ export default function Dachreparatur() {
                 <div>
                   <p className="font-semibold text-foreground text-sm">{item.titel}</p>
                   <p className="text-muted-foreground text-sm mt-1">{item.text}</p>
+                  {item.link && (
+                    <a href={item.link.href} className="inline-block text-primary text-sm font-medium mt-2 hover:underline" data-testid={`link-schadensbild-${i}`}>
+                      {item.link.label} →
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
@@ -610,6 +621,10 @@ export default function Dachreparatur() {
             <a href="/dachrinne-bochum" className="block p-5 bg-white rounded-xl border border-gray-200 hover:border-primary hover:shadow-md transition-all">
               <div className="font-semibold text-gray-900 mb-1">Dachrinne Bochum</div>
               <div className="text-sm text-gray-500">Undichte oder verstopfte Dachrinne? Reinigung, Reparatur und Erneuerung.</div>
+            </a>
+            <a href="/leistungen" className="block p-5 bg-white rounded-xl border border-gray-200 hover:border-primary hover:shadow-md transition-all">
+              <div className="font-semibold text-gray-900 mb-1">Alle Leistungen im Überblick</div>
+              <div className="text-sm text-gray-500">Steildach, Flachdach, Dachfenster, Klempnerarbeiten und Wartung.</div>
             </a>
           </div>
         </div>

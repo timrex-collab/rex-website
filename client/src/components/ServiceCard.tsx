@@ -3,15 +3,17 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import Picture from "@/components/Picture";
+import type { ReactNode } from "react";
 
 interface ServiceCardProps {
   title: string;
-  description: string;
+  /** Text oder JSX mit kontextuellen Links (S6). */
+  description: ReactNode;
   imageUrl: string;
   imageUrlFallback?: string;
   imageAlt: string;
   href: string;
-  benefits: string[];
+  benefits: ReactNode[];
   ctaLabel?: string;
 }
 

@@ -70,7 +70,15 @@ export default function Services() {
     },
     {
       title: "Dachfenster",
-      description: "Einbau und Austausch von Dachfenstern und Dachflächenfenstern für mehr Licht und Wohnkomfort unter dem Dach.",
+      description: (
+        <>
+          Einbau und{" "}
+          <Link href="/velux-dachfenster-austausch-bochum" className="text-primary hover:underline" data-testid="link-leistungen-velux-austausch">
+            Austausch von Dachfenstern
+          </Link>{" "}
+          und Dachflächenfenstern für mehr Licht und Wohnkomfort unter dem Dach.
+        </>
+      ),
       imageUrl: dachfensterImage,
       imageAlt: "VELUX Dachfenster Bochum – Rex Bedachungs GmbH",
       href: "/dachfenster-bochum",
@@ -78,6 +86,9 @@ export default function Services() {
         "Markenqualität",
         "Fachgerechter Einbau",
         "Energieeffizient",
+        <Link href="/velux-dachfenster-rolllaeden-bochum" className="text-primary hover:underline" data-testid="link-leistungen-velux-rolllaeden">
+          Rollläden und Hitzeschutz
+        </Link>,
       ],
     },
     {
