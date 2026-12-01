@@ -105,7 +105,13 @@ export default function OrganizationSchema() {
         "caption": "Steildach-Eindeckung durch die Rex Bedachungs GmbH in Bochum",
         "creditText": "Rex Bedachungs GmbH",
         "copyrightNotice": "© Rex Bedachungs GmbH",
-        "creator": { "@id": "https://www.rex-bedachung.de/#organization" },
+        // Google-Bildmetadaten erwarten für creator den Typ Person oder Organization; der Verweis auf
+        // #organization (RoofingContractor) meldet die Search Console als ungültigen Objekttyp.
+        "creator": {
+          "@type": "Organization",
+          "name": "Rex Bedachungs GmbH",
+          "url": "https://www.rex-bedachung.de"
+        },
         "contentLocation": {
           "@type": "Place",
           "name": "Bochum, Nordrhein-Westfalen",
