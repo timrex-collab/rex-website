@@ -333,3 +333,26 @@ Dieser Abschnitt **ersetzt die Snippet-Bewertungen aus 8.2**, soweit hier eine P
 - **Mehrere Seitentexte zu §35c** nennen 20 % und 40.000 € ohne Datum. Sie werden mit der Verkündung des
   JStG 2026 für Neufälle ab 2027 falsch und gehören in P-35c. Zu prüfen ist das mit `foerder:check`.
   Betroffen sind unter anderem `VeluxPreisrechnerBochum.tsx` Z. 279 und `DachfensterBochum.tsx`.
+
+## 10. Umsetzung P-BEG mit F5-a-Skripten (Freigabe Tim 01.12.2026)
+
+| Datei | Änderung |
+|---|---|
+| `client/src/lib/velux/funding.ts` | `RULES.beg`: `lastReviewedAt` 2026-12-01, `validThrough` 2027-03-31. `rulesVersion` und `effectiveFrom` bleiben, damit auch die Rechenversion der MCP-Anfragen gleich bleibt. Kopfkommentar mit belegter Fassung (17.08.2026, BAnz AT 27.08.2026 B1, Infoblatt 11.1). **`RULES.tax35c` unverändert** (Frist 2026-12-31, siehe 9.4) |
+| `scripts/velux-estimate-check.ts` | Ablauftest je Regelwerk; Ablauf warnt statt abzubrechen (F5 a); Goldwerte am Prüf-Stichtag |
+| `scripts/mcp-check.ts` | Goldwerte am Prüf-Stichtag |
+| `scripts/velux-reference-date.ts` | neu, Prüf-Stichtag für die Skripte |
+| `client/public/llms.txt`, `llms-full.txt` | nur die Stand-Zeile der Förderabschnitte: „Stand: Dezember 2026 (BEG EM und §35c in der geltenden Fassung am 01.12.2026 an den amtlichen Quellen geprüft)“. Kopfzeilen und Schlusshinweise („Stand September 2026“) gelten für die ganze Datei und bleiben |
+| `FOERDER-WIEDERVORLAGE-2026-12.md` | diese Datei (Root-Doku, vorsorglich mitgezählt) |
+
+- **Umfang:** 7 Dateien, **Stufe B** (Förderinhalt). Nicht enthalten:
+  - der Begriff „Umfeldmaßnahme“ (sichtbarer Annahmetext, eigene Entscheidung)
+  - der Deploy-Log in `DEPLOY-RULES.md` (folgt als Doku-PR nach dem Merge)
+- **Sichtbare Wirkung:** Im Rechner steht beim BAFA-Zuschuss „geprüft am 01.12.2026“. Kein Betrag ändert sich.
+  Ab 01.01.2027 entfällt nur der §35c-Betrag.
+- **Prüfungen am 01.12.2026:** `estimate:check`, `mcp-check`, `foerder:check` (99/0), `faq:check`, `tsc` und
+  `vite build` sind grün. Im Build steht `2027-03-31`, die Stand-Zeile ist in `dist/public/llms*.txt`.
+- **Gate:** Jüngster Produktionsdeploy ist #131 (Doku), Netlify `6b0ec4ab…`, `published_at` 01.12.2026
+  13:59:55 MEZ. Merge also **frühestens Do 03.12.2026 13:59 MEZ**. Im Deploy-Log steht 13:54, gemessen an
+  #130; maßgeblich ist der spätere Wert.
+- **Spätestens bis 29.12.2026 live**, sonst entfallen ab 01.01.2027 auch die BEG-Beträge.
