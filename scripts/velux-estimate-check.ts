@@ -41,6 +41,10 @@ import {
   evaluateBeg, evaluateTax35c, evaluateFunding, RULES,
   type BegScenario, type FundingAnswers, type FundingEvaluation, type TaxScenario,
 } from "../client/src/lib/velux/funding";
+import { pinFundingReferenceDate } from "./velux-reference-date";
+
+// Vor allen Rechnungen: nach Ablauf einer Prüffrist Goldwerte am letzten gültigen Tag rechnen (F5 a).
+const { realToday } = pinFundingReferenceDate();
 
 interface Golden {
   name: string;
@@ -280,9 +284,12 @@ console.log("Förder-Grenzwerte");
   for (const k of ["beg", "tax35c"] as const) {
     const m = RULES[k];
     if (!(m.rulesVersion && m.effectiveFrom && m.lastReviewedAt && m.validThrough)) fail(`RULES.${k}: Metadaten unvollständig`);
-    if (m.validThrough < new Date().toISOString().slice(0, 10)) fail(`RULES.${k}: validThrough ${m.validThrough} abgelaufen – Regelwerk erneut prüfen und Datum nachziehen`);
+    // Abgelaufene Prüffrist: nur warnen, nicht abbrechen (Entscheidung Tim 01.12.2026, F5 a).
+    // evaluateFunding unterdrückt den Betrag dann selbst; eine rote CI würde jeden PR blockieren,
+    // solange neue Werte (z. B. §35c nach JStG 2026) noch nicht belegt und umgesetzt sind.
+    if (m.validThrough < realToday) console.log(`::warning title=Förderprüfung überfällig::RULES.${k}: validThrough ${m.validThrough} abgelaufen – Rechner, PDF, Anfrage und WebMCP zeigen für dieses Regelwerk keinen Betrag. Primärquellen prüfen, dann Werte und Datum nachziehen`);
     // Vorwarnung ohne Abbruch: GitHub zeigt ::warning als Hinweis am Lauf (Wochenlauf montags).
-    const daysLeft = Math.floor((Date.parse(m.validThrough) - Date.parse(new Date().toISOString().slice(0, 10))) / 86400000);
+    const daysLeft = Math.floor((Date.parse(m.validThrough) - Date.parse(realToday)) / 86400000);
     if (daysLeft >= 0 && daysLeft <= REVIEW_WARN_DAYS) console.log(`::warning title=Förderprüfung fällig::RULES.${k}: validThrough ${m.validThrough} in ${daysLeft} Tagen – Primärquellen prüfen, danach lastReviewedAt/validThrough nachziehen`);
   }
   console.log(`  ${cases.length + 2} Grenzfälle, Regel-Metadaten geprüft`);

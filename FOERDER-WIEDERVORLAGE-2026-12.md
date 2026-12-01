@@ -237,3 +237,26 @@ Am Code ist heute keine Änderung nötig. Ein Fristpaket ist vorbereitet, siehe 
   - Bundesrat am 18.12.2026 abwarten.
   - P-BEG kann nach der Primärlesung unabhängig davon vor dem 29.12. live gehen.
   - P-35c folgt erst nach Verkündung.
+
+### 8.7 F5 a) umgesetzt (Entscheidung Tim, 01.12.2026)
+
+- **Was gilt jetzt:** Eine abgelaufene Prüffrist macht `estimate:check` nicht mehr rot. Stattdessen kommt
+  die Warnung `::warning title=Förderprüfung überfällig`.
+- **Was im Betrieb gleich bleibt:** `evaluateFunding` unterdrückt den Betrag weiterhin selbst, im Rechner,
+  im PDF, in der Anfrage und in WebMCP. `lib/velux` ist **unverändert**.
+- **Was beim Umbau aufgefallen ist:**
+  - Die Goldwerte in `estimate:check` und `mcp-check` rechnen mit dem heutigen Datum.
+  - Nach Ablauf wären sie deshalb trotzdem rot geworden.
+  - Neu ist `scripts/velux-reference-date.ts`: Nach Ablauf stellt es nur in den Prüfskripten die Uhr auf den
+    letzten gültigen Tag, also das früheste `validThrough`. Das meldet es mit
+    `::warning title=Prüf-Stichtag`.
+  - Den Ablauf selbst prüft `estimate:check` weiter je Regelwerk: am letzten gültigen Tag mit Betrag, am
+    Folgetag ohne.
+- **Probe am 01.12.2026, danach zurückgenommen:**
+  - §35c auf 2026-11-30 gesetzt, ebenso beide Regelwerke auf 2026-11-15.
+  - `estimate:check` und `mcp-check` liefen grün durch, nur mit Warnungen.
+  - Ohne Probe ebenfalls grün; `tsc` grün.
+- **Umfang:** 3 Dateien Tooling (`scripts/velux-estimate-check.ts`, `scripts/mcp-check.ts`,
+  `scripts/velux-reference-date.ts`). Kein Einfluss auf `dist/public`.
+- **Einordnung:** Das Paket ist kein eigener Produktionsdeploy. Es soll mit P-BEG zusammen gehen oder vor dem
+  01.01.2027 als Tooling-PR gemergt werden. Die Entscheidung liegt bei Tim.
