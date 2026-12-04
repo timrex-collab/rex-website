@@ -149,61 +149,88 @@ const faqItems = [
   },
 ];
 
-const howToSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "Velux Dachfenster Austausch in Bochum – Ablauf von Aufmaß bis Abnahme",
-  "description": "Rex Bedachungs GmbH erklärt den vollständigen Ablauf eines Velux Dachfenster-Austauschs in Bochum in 7 Schritten.",
-  "totalTime": "PT8H",
-  "estimatedCost": {
-    "@type": "MonetaryAmount",
-    "currency": "EUR",
-    "value": "1000",
-  },
-  "step": [
-    { "@type": "HowToStep", "position": 1, "name": "Vor-Ort-Termin und Aufmaß", "text": "Kostenlose Bestandsaufnahme vor Ort in Bochum – Fenstertyp, Dachsituation, genaue Maße und Zugänglichkeit." },
-    { "@type": "HowToStep", "position": 2, "name": "Modellauswahl und Beratung", "text": "Gemeinsame Auswahl des passenden Velux Modells (GGL, GGU, GPU oder Integra)." },
-    { "@type": "HowToStep", "position": 3, "name": "Angebot und Terminplanung", "text": "Transparentes Angebot mit vollständiger Leistungsaufstellung." },
-    { "@type": "HowToStep", "position": 4, "name": "Ausbau des alten Dachfensters", "text": "Fachgerechter Rückbau mit Schutzmaßnahmen für Wohnraum und Dachaufbau." },
-    { "@type": "HowToStep", "position": 5, "name": "Einbau des neuen Velux Fensters", "text": "Montage, Eindeckrahmen, Dämmkragen und vollständige Abdichtung aller Anschlüsse." },
-    { "@type": "HowToStep", "position": 6, "name": "Innenarbeiten und Anschlussdetails", "text": "Innenfutter, Laibung und Nacharbeiten passgenau zum Bestand." },
-    { "@type": "HowToStep", "position": 7, "name": "Funktionsprüfung und Abnahme", "text": "Gemeinsame Abnahme: Öffnung, Schließung, Dichtheit und optische Kontrolle." },
-  ],
-});
+const PAGE_URL = "https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum";
+const PAGE_IMAGE = "https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp";
+// Letzte inhaltliche Änderung laut freigegebener Datumstabelle (E2, SEO-Plan) – nie das Builddatum.
+const DATE_MODIFIED = "2026-08-30";
 
-const faqSchema = JSON.stringify({
+const pageSchema = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqItems.map((item) => ({
-    "@type": "Question",
-    "name": item.question,
-    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
-  })),
-});
-
-const serviceSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "name": "Velux Dachfenster Austausch Bochum",
-  "provider": {
-    "@type": "RoofingContractor",
-    "@id": "https://www.rex-bedachung.de/#organization",
-  },
-  "areaServed": [
-    { "@type": "City", "name": "Bochum" },
-    { "@type": "City", "name": "Herne" },
-    { "@type": "City", "name": "Castrop-Rauxel" },
-    { "@type": "City", "name": "Witten" },
-    { "@type": "City", "name": "Hattingen" },
-    { "@type": "City", "name": "Gelsenkirchen" }
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      "url": PAGE_URL,
+      "name": "VELUX Dachfenster austauschen – Bochum & Umgebung",
+      "isPartOf": { "@id": "https://www.rex-bedachung.de/#website" },
+      "about": { "@id": "https://www.rex-bedachung.de/#organization" },
+      "breadcrumb": { "@id": `${PAGE_URL}#breadcrumb` },
+      "mainEntity": { "@id": `${PAGE_URL}#service` },
+      "primaryImageOfPage": PAGE_IMAGE,
+      "dateModified": DATE_MODIFIED,
+      "inLanguage": "de-DE",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.rex-bedachung.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Dachfenster Bochum", "item": "https://www.rex-bedachung.de/dachfenster-bochum" },
+        { "@type": "ListItem", "position": 3, "name": "Velux Dachfenster Austausch Bochum", "item": PAGE_URL },
+      ],
+    },
+    {
+      "@type": "Service",
+      "@id": `${PAGE_URL}#service`,
+      "name": "Velux Dachfenster Austausch Bochum",
+      "provider": { "@id": "https://www.rex-bedachung.de/#organization" },
+      "areaServed": [
+        { "@type": "City", "name": "Bochum" },
+        { "@type": "City", "name": "Herne" },
+        { "@type": "City", "name": "Castrop-Rauxel" },
+        { "@type": "City", "name": "Witten" },
+        { "@type": "City", "name": "Hattingen" },
+        { "@type": "City", "name": "Gelsenkirchen" },
+      ],
+      "description": "Velux Dachfenster Austausch in Bochum – GGL, GGU, GPU und Integra, ab 1.000 €, autorisierter VELUX-Partner, kostenlose Beratung und transparentes Angebot.",
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "price": "1000",
+        "availability": "https://schema.org/InStock",
+      },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      "mainEntity": faqItems.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+      })),
+    },
+    {
+      "@type": "HowTo",
+      "@id": `${PAGE_URL}#howto`,
+      "name": "Velux Dachfenster Austausch in Bochum – Ablauf von Aufmaß bis Abnahme",
+      "description": "Rex Bedachungs GmbH erklärt den vollständigen Ablauf eines Velux Dachfenster-Austauschs in Bochum in 7 Schritten.",
+      "totalTime": "PT8H",
+      "estimatedCost": {
+        "@type": "MonetaryAmount",
+        "currency": "EUR",
+        "value": "1000",
+      },
+      "step": [
+        { "@type": "HowToStep", "position": 1, "name": "Vor-Ort-Termin und Aufmaß", "text": "Kostenlose Bestandsaufnahme vor Ort in Bochum – Fenstertyp, Dachsituation, genaue Maße und Zugänglichkeit." },
+        { "@type": "HowToStep", "position": 2, "name": "Modellauswahl und Beratung", "text": "Gemeinsame Auswahl des passenden Velux Modells (GGL, GGU, GPU oder Integra)." },
+        { "@type": "HowToStep", "position": 3, "name": "Angebot und Terminplanung", "text": "Transparentes Angebot mit vollständiger Leistungsaufstellung." },
+        { "@type": "HowToStep", "position": 4, "name": "Ausbau des alten Dachfensters", "text": "Fachgerechter Rückbau mit Schutzmaßnahmen für Wohnraum und Dachaufbau." },
+        { "@type": "HowToStep", "position": 5, "name": "Einbau des neuen Velux Fensters", "text": "Montage, Eindeckrahmen, Dämmkragen und vollständige Abdichtung aller Anschlüsse." },
+        { "@type": "HowToStep", "position": 6, "name": "Innenarbeiten und Anschlussdetails", "text": "Innenfutter, Laibung und Nacharbeiten passgenau zum Bestand." },
+        { "@type": "HowToStep", "position": 7, "name": "Funktionsprüfung und Abnahme", "text": "Gemeinsame Abnahme: Öffnung, Schließung, Dichtheit und optische Kontrolle." },
+      ],
+    },
   ],
-  "description": "Velux Dachfenster Austausch in Bochum – GGL, GGU, GPU und Integra, ab 1.000 €, autorisierter VELUX-Partner, kostenlose Beratung und transparentes Angebot.",
-  "offers": {
-    "@type": "Offer",
-    "priceCurrency": "EUR",
-    "price": "1000",
-    "availability": "https://schema.org/InStock",
-  },
 });
 
 export default function VeluxAustausch() {
@@ -228,18 +255,7 @@ export default function VeluxAustausch() {
         <meta name="twitter:description" content="Velux Dachfenster Austausch Bochum ✓ GGL, GGU, GPU & Integra ✓ Ab 1.000 € ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
         <meta name="twitter:image" content="https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp" />
         <link rel="canonical" href="https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum" />
-        <script type="application/ld+json">{howToSchema}</script>
-        <script type="application/ld+json">{faqSchema}</script>
-        <script type="application/ld+json">{serviceSchema}</script>
-        <script type="application/ld+json">{`{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type":"ListItem","position":1,"name":"Startseite","item":"https://www.rex-bedachung.de/"},
-    {"@type":"ListItem","position":2,"name":"Dachfenster Bochum","item":"https://www.rex-bedachung.de/dachfenster-bochum"},
-    {"@type":"ListItem","position":3,"name":"Velux Dachfenster Austausch Bochum","item":"https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum"}
-  ]
-}`}</script>
+        <script type="application/ld+json">{pageSchema}</script>
       </Helmet>
       <OrganizationSchema />
       <AuthorSchema />
