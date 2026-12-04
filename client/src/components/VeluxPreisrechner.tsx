@@ -196,7 +196,7 @@ function Steps({step}){
     <div className="flex items-center justify-center gap-1 sm:gap-2 mb-8">
       {s.map((l,i)=>(
         <div key={i} className="flex items-center gap-1 sm:gap-2">
-          <div className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${i+1===step?"bg-slate-800 text-white shadow-lg":i+1<step?"bg-emerald-100 text-emerald-800":"bg-slate-100 text-slate-400"}`}>
+          <div className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${i+1===step?"bg-slate-800 text-white shadow-lg":i+1<step?"bg-emerald-100 text-emerald-800":"bg-slate-100 text-slate-600"}`}>
             {i+1<step?<Check className="w-3.5 h-3.5"/>:<span className="w-5 h-5 flex items-center justify-center text-xs">{i+1}</span>}
             <span className="hidden sm:inline">{l}</span>
           </div>
@@ -208,13 +208,13 @@ function Steps({step}){
 function QtyPicker({value,max,onChange,label}){
   return(
     <div className="flex items-center gap-2 mt-2 ml-1">
-      <span className="text-[10px] text-slate-400">{label}:</span>
+      <span className="text-[10px] text-slate-500">{label}:</span>
       <div className="flex items-center border border-slate-200 rounded overflow-hidden">
         <button onClick={()=>onChange(Math.max(1,value-1))} className="px-2 py-0.5 text-slate-500 hover:bg-slate-50 text-xs font-bold">−</button>
         <span className="px-2.5 py-0.5 font-bold text-slate-800 bg-slate-50 min-w-[1.8rem] text-center text-xs">{value}</span>
         <button onClick={()=>onChange(Math.min(max,value+1))} className="px-2 py-0.5 text-slate-500 hover:bg-slate-50 text-xs font-bold">+</button>
       </div>
-      <span className="text-[10px] text-slate-400">von {max}</span>
+      <span className="text-[10px] text-slate-500">von {max}</span>
     </div>);
 }
 
@@ -237,7 +237,7 @@ function PosCard({pos,onChange,onRemove,index,canRemove}){
         <span className="text-sm font-bold text-slate-700">Position {index+1}</span>
         <div className="flex items-center gap-3">
           {sub>0&&<span className="text-xs font-semibold text-slate-500">ab {fmt(sub)} € netto</span>}
-          {canRemove&&<button onClick={onRemove} className="text-slate-400 hover:text-red-500 transition-colors p-1"><Trash2 className="w-4 h-4"/></button>}
+          {canRemove&&<button onClick={onRemove} aria-label="Position entfernen" className="text-slate-500 hover:text-red-700 transition-colors p-1"><Trash2 className="w-4 h-4"/></button>}
         </div>
       </div>
       <div className="p-4 space-y-5">
@@ -267,7 +267,7 @@ function PosCard({pos,onChange,onRemove,index,canRemove}){
           <div className="grid grid-cols-3 gap-2">{glazings.map(g=>(
             <button key={g} onClick={()=>onChange({...pos,glazing:g})}
               className={`p-3 rounded-xl border-2 text-left transition-all ${glazing===g?"border-slate-800 bg-slate-50":"border-slate-200 hover:border-slate-300"}`}>
-              <div className="font-semibold text-xs">{GL[g].l}</div><div className="text-[10px] text-slate-400 mt-0.5">Uw {GL[g].uw} · g {GL[g].g}</div>
+              <div className="font-semibold text-xs">{GL[g].l}</div><div className="text-[10px] text-slate-500 mt-0.5">Uw {GL[g].uw} · g {GL[g].g}</div>
               <div className="font-bold text-sm mt-1.5">{fmt(WINDOWS[model].prices[size][g])} €</div>
             </button>))}</div></div>)}
         {/* EDW */}
@@ -295,7 +295,7 @@ function PosCard({pos,onChange,onRemove,index,canRemove}){
                 <button onClick={()=>onChange({...pos,shutter:"none",shutterQty:0})}
                   className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all ${shutter==="none"?"border-slate-800 bg-slate-800 text-white":"border-slate-200 text-slate-600 hover:border-slate-300"}`}>Keiner</button>
                 {shutterOpts.map(s=>(<button key={s} onClick={()=>onChange({...pos,shutter:s,shutterQty:shutter===s?shutterQty:qty})}
-                  className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all ${shutter===s?"border-slate-800 bg-slate-800 text-white":"border-slate-200 text-slate-600 hover:border-slate-300"}`}>{SHUTTERS[s].short} <span className="opacity-70 ml-1">{fmt(SHUTTERS[s].prices[size])} €</span></button>))}
+                  className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all ${shutter===s?"border-slate-800 bg-slate-800 text-white":"border-slate-200 text-slate-600 hover:border-slate-300"}`}>{SHUTTERS[s].short} <span className="opacity-90 ml-1">{fmt(SHUTTERS[s].prices[size])} €</span></button>))}
               </div>
               {shutter!=="none"&&shutterQty>0&&(
                 <QtyPicker value={shutterQty} max={qty} onChange={v=>onChange({...pos,shutterQty:v})} label="Anzahl Rollläden"/>
@@ -303,12 +303,12 @@ function PosCard({pos,onChange,onRemove,index,canRemove}){
             </div>
             {/* Blind */}
             <div>
-              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Verdunkelungsrollo <span className="normal-case font-normal text-slate-400">(Stoff: Standard Weiß)</span></label>
+              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Verdunkelungsrollo <span className="normal-case font-normal text-slate-500">(Stoff: Standard Weiß)</span></label>
               <div className="flex flex-wrap gap-2">
                 <button onClick={()=>onChange({...pos,blind:"none",blindQty:0})}
                   className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all ${blind==="none"?"border-slate-800 bg-slate-800 text-white":"border-slate-200 text-slate-600 hover:border-slate-300"}`}>Keins</button>
                 {blindOpts.map(b=>(<button key={b} onClick={()=>onChange({...pos,blind:b,blindQty:blind===b?blindQty:qty})}
-                  className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all ${blind===b?"border-slate-800 bg-slate-800 text-white":"border-slate-200 text-slate-600 hover:border-slate-300"}`}>{BLINDS[b].short} <span className="opacity-70 ml-1">{fmt(BLINDS[b].prices[size])} €</span></button>))}
+                  className={`px-3 py-2 rounded-lg border text-xs font-medium transition-all ${blind===b?"border-slate-800 bg-slate-800 text-white":"border-slate-200 text-slate-600 hover:border-slate-300"}`}>{BLINDS[b].short} <span className="opacity-90 ml-1">{fmt(BLINDS[b].prices[size])} €</span></button>))}
               </div>
               {blind!=="none"&&blindQty>0&&(
                 <QtyPicker value={blindQty} max={qty} onChange={v=>onChange({...pos,blindQty:v})} label="Anzahl Rollos"/>
@@ -529,7 +529,7 @@ function Step3({positions,foerderung,origin}){
         {details.map((d,i)=>(
           <div key={i} className={`p-4 ${i>0?"border-t border-slate-100":""}`}>
             <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5">Position {i+1}: {d.qty}× {d.model} {d.size} {GL[d.glazing].l}</div>
-            <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1 mt-2">Material</div>
+            <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 mt-2">Material</div>
             <div className="space-y-1 text-sm">
               <div className="flex justify-between"><span className="text-slate-600">{d.qty}× {d.model} {d.size} {GL[d.glazing].l} (UVP)</span><span className="font-medium">{fmt(d.wp)} € / Stk.</span></div>
               <div className="flex justify-between"><span className="text-slate-600">{d.qty}× EDW 2000 Eindeckrahmen Ziegel h/W</span><span className="font-medium">{fmt(d.edw)} € / Stk.</span></div>
@@ -537,7 +537,7 @@ function Step3({positions,foerderung,origin}){
               {d.blindQty>0&&<div className="flex justify-between"><span className="text-slate-600">{d.blindQty}× {BLINDS[d.blind].name} Weiß (UVP)</span><span className="font-medium">{fmt(d.bp)} € / Stk.</span></div>}
               <div className="flex justify-between font-semibold text-slate-800 pt-0.5"><span>Material Position {i+1}</span><span>{fmt(d.matPos)} €</span></div>
             </div>
-            <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mb-1 mt-3">Einbau</div>
+            <div className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider mb-1 mt-3">Einbau</div>
             <div className="space-y-1 text-sm">
               <div className="flex justify-between"><span className="text-slate-500">{d.qty}× Demontage Altfenster inkl. Entsorgung</span><span className="text-slate-500">ab {fmt(LABOR.demontage)} €</span></div>
               <div className="flex justify-between"><span className="text-slate-500">{d.qty}× Fenstereinbau</span><span className="text-slate-500">ab {fmt(LABOR.einbau)} €</span></div>
@@ -579,7 +579,7 @@ function Step3({positions,foerderung,origin}){
                 notes={tax35c?[FUNDING_NOTES.taxRequirements]:[]}/>
             </div>
             <p className="text-xs text-slate-500">{FUNDING_NOTES.notCombinable}</p>
-            <p className="text-[10px] text-slate-400">Regelstand: {RULES.beg.label} (Richtlinie ab {deDate(RULES.beg.effectiveFrom)}) · {RULES.tax35c.label} · geprüft am {deDate(RULES.beg.lastReviewedAt)}</p>
+            <p className="text-[10px] text-slate-600">Regelstand: {RULES.beg.label} (Richtlinie ab {deDate(RULES.beg.effectiveFrom)}) · {RULES.tax35c.label} · geprüft am {deDate(RULES.beg.lastReviewedAt)}</p>
           </div>
         </div>
       </div>
@@ -605,14 +605,14 @@ function Step3({positions,foerderung,origin}){
             <div><label className="block text-xs font-semibold text-slate-600 mb-1">E-Mail</label><input type="email" value={kunde.email} onChange={e=>setK("email",e.target.value)} placeholder="ihre@email.de" className={inputCls}/></div>
             <div><label className="block text-xs font-semibold text-slate-600 mb-1">Telefon</label><input type="tel" value={kunde.telefon} onChange={e=>setK("telefon",e.target.value)} placeholder="0234 / ..." className={inputCls}/></div>
           </div>
-          <div><label className="block text-xs font-semibold text-slate-600 mb-1">Straße + Hausnummer <span className="font-normal text-slate-400">(optional)</span></label><input type="text" value={kunde.strasse} onChange={e=>setK("strasse",e.target.value)} placeholder="Musterstraße 1" className={inputCls}/></div>
+          <div><label className="block text-xs font-semibold text-slate-600 mb-1">Straße + Hausnummer <span className="font-normal text-slate-500">(optional)</span></label><input type="text" value={kunde.strasse} onChange={e=>setK("strasse",e.target.value)} placeholder="Musterstraße 1" className={inputCls}/></div>
           <div className="grid grid-cols-3 gap-4">
-            <div><label className="block text-xs font-semibold text-slate-600 mb-1">PLZ <span className="font-normal text-slate-400">(optional)</span></label><input type="text" value={kunde.plz} onChange={e=>setK("plz",e.target.value)} placeholder="44799" className={inputCls} maxLength={5}/></div>
-            <div className="col-span-2"><label className="block text-xs font-semibold text-slate-600 mb-1">Ort <span className="font-normal text-slate-400">(optional)</span></label><input type="text" value={kunde.ort} onChange={e=>setK("ort",e.target.value)} placeholder="Bochum" className={inputCls}/></div>
+            <div><label className="block text-xs font-semibold text-slate-600 mb-1">PLZ <span className="font-normal text-slate-500">(optional)</span></label><input type="text" value={kunde.plz} onChange={e=>setK("plz",e.target.value)} placeholder="44799" className={inputCls} maxLength={5}/></div>
+            <div className="col-span-2"><label className="block text-xs font-semibold text-slate-600 mb-1">Ort <span className="font-normal text-slate-500">(optional)</span></label><input type="text" value={kunde.ort} onChange={e=>setK("ort",e.target.value)} placeholder="Bochum" className={inputCls}/></div>
           </div>
-          <div><label className="block text-xs font-semibold text-slate-600 mb-1">Anmerkung <span className="font-normal text-slate-400">(optional)</span></label><textarea value={kunde.nachricht} onChange={e=>setK("nachricht",e.target.value)} rows={2} placeholder="z.B. Dachneigung, besondere Einbausituation, Wunschtermin ..." className={inputCls+" resize-none"}/></div>
+          <div><label className="block text-xs font-semibold text-slate-600 mb-1">Anmerkung <span className="font-normal text-slate-500">(optional)</span></label><textarea value={kunde.nachricht} onChange={e=>setK("nachricht",e.target.value)} rows={2} placeholder="z.B. Dachneigung, besondere Einbausituation, Wunschtermin ..." className={inputCls+" resize-none"}/></div>
           <div>
-            <p className="text-xs font-semibold text-slate-600 mb-1">{PHOTO_TEXT.label} <span className="font-normal text-slate-400">(optional)</span></p>
+            <p className="text-xs font-semibold text-slate-600 mb-1">{PHOTO_TEXT.label} <span className="font-normal text-slate-500">(optional)</span></p>
             <p id="typenschild-hinweis" className="text-[11px] text-slate-500 mb-2">{PHOTO_TEXT.hint}</p>
             {photo?(
               <div data-testid="photo-selected" className="flex items-center gap-3 rounded-lg border border-slate-200 p-2.5">
@@ -631,15 +631,15 @@ function Step3({positions,foerderung,origin}){
             )}
             {photoBusy&&<p role="status" className="text-xs text-slate-500 mt-1.5">{PHOTO_TEXT.processing}</p>}
             {photoError&&<p role="alert" data-testid="photo-error" className="text-xs text-red-700 mt-1.5">{photoError}</p>}
-            <p className="text-[10px] text-slate-400 mt-1.5">{PHOTO_TEXT.privacy}</p>
+            <p className="text-[10px] text-slate-500 mt-1.5">{PHOTO_TEXT.privacy}</p>
           </div>
-          <div><label htmlFor="herkunft" className="block text-xs font-semibold text-slate-600 mb-1">Wie sind Sie auf uns aufmerksam geworden? <span className="font-normal text-slate-400">(optional)</span></label>
+          <div><label htmlFor="herkunft" className="block text-xs font-semibold text-slate-600 mb-1">Wie sind Sie auf uns aufmerksam geworden? <span className="font-normal text-slate-500">(optional)</span></label>
             <select id="herkunft" value={herkunft} onChange={e=>setHerkunft(e.target.value)} className={inputCls+" bg-white"}>
               <option value="">Bitte wählen</option>
               {HERKUNFT_OPTIONS.map(o=><option key={o} value={o}>{o}</option>)}
             </select>
           </div>
-          <p className="text-[10px] text-slate-400">* Pflichtfeld. Zusätzlich E-Mail oder Telefon – mindestens eine Angabe erforderlich.</p>
+          <p className="text-[10px] text-slate-500">* Pflichtfeld. Zusätzlich E-Mail oder Telefon – mindestens eine Angabe erforderlich.</p>
         </div>
       </div>
 
@@ -677,7 +677,7 @@ function Step3({positions,foerderung,origin}){
           )}
         </div>
         {submitting&&photo&&<p role="status" className="text-xs text-slate-500 text-center">{PHOTO_TEXT.uploading}</p>}
-        <p className="text-[10px] text-slate-400 text-center">
+        <p className="text-[10px] text-slate-500 text-center">
           {EXPORT_GATE_TEXT.privacy} <a href="/datenschutz" className="underline hover:text-slate-600">Datenschutzhinweise</a>
         </p>
         {submitSuccess && (
