@@ -41,6 +41,10 @@ import {
   evaluateBeg, evaluateTax35c, evaluateFunding, RULES,
   type BegScenario, type FundingAnswers, type FundingEvaluation, type TaxScenario,
 } from "../client/src/lib/velux/funding";
+import { pinFundingReferenceDate } from "./velux-reference-date";
+
+// Vor allen Rechnungen: nach Ablauf einer Prüffrist Goldwerte am letzten gültigen Tag rechnen (F5 a).
+const { realToday } = pinFundingReferenceDate();
 
 interface Golden {
   name: string;
@@ -243,9 +247,19 @@ console.log("Förder-Grenzwerte");
   const withBlind = buildEstimate([{ ...basePosition, blind: "DKL", blindQty: 1 }], known);
   if (plain.funding.eligibleCostsGross !== withBlind.funding.eligibleCostsGross) fail("Innenrollo darf Förderbasis nicht erhöhen");
   if (withBlind.totals.totalNetto - plain.totals.totalNetto !== 171) fail("Innenrollo bleibt als 121 + 50 im Gesamtpreis");
-  const expiryDay = evaluateFunding(plain.details, known, "2026-12-31");
-  const expired = evaluateFunding(plain.details, known, "2027-01-01");
-  if (!expiryDay.beg || !expiryDay.tax35c || expired.beg || expired.tax35c) fail("Regelstand muss bis inklusive Prüffrist gelten und danach Beträge unterdrücken");
+  // Prüffrist je Regelwerk aus RULES statt fester Daten: Eine Verlängerung von validThrough nach
+  // Quellenprüfung darf diesen Test nicht brechen, und unterschiedliche Fristen für BEG und §35c
+  // werden je Regelwerk am letzten gültigen Tag und am Folgetag geprüft (Förder-Wiedervorlage 12/2026).
+  const nextDay = (iso: string) => {
+    const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 1);
+    return d.toISOString().slice(0, 10);
+  };
+  for (const k of ["beg", "tax35c"] as const) {
+    const last = RULES[k].validThrough;
+    const onLast = evaluateFunding(plain.details, known, last)[k];
+    const after = evaluateFunding(plain.details, known, nextDay(last))[k];
+    if (!onLast || after) fail(`RULES.${k}: Betrag muss bis inklusive ${last} gelten und ab ${nextDay(last)} unterdrückt werden`);
+  }
   const beforeBeg = evaluateFunding(plain.details, known, "2026-07-20");
   if (beforeBeg.beg || !beforeBeg.tax35c) fail("Regelversion darf vor ihrem Gültigkeitsbeginn nicht für BEG rechnen");
   const a = answers("over_10", "yes", "yes", "no");
@@ -270,9 +284,12 @@ console.log("Förder-Grenzwerte");
   for (const k of ["beg", "tax35c"] as const) {
     const m = RULES[k];
     if (!(m.rulesVersion && m.effectiveFrom && m.lastReviewedAt && m.validThrough)) fail(`RULES.${k}: Metadaten unvollständig`);
-    if (m.validThrough < new Date().toISOString().slice(0, 10)) fail(`RULES.${k}: validThrough ${m.validThrough} abgelaufen – Regelwerk erneut prüfen und Datum nachziehen`);
+    // Abgelaufene Prüffrist: nur warnen, nicht abbrechen (Entscheidung Tim 01.12.2026, F5 a).
+    // evaluateFunding unterdrückt den Betrag dann selbst; eine rote CI würde jeden PR blockieren,
+    // solange neue Werte (z. B. §35c nach JStG 2026) noch nicht belegt und umgesetzt sind.
+    if (m.validThrough < realToday) console.log(`::warning title=Förderprüfung überfällig::RULES.${k}: validThrough ${m.validThrough} abgelaufen – Rechner, PDF, Anfrage und WebMCP zeigen für dieses Regelwerk keinen Betrag. Primärquellen prüfen, dann Werte und Datum nachziehen`);
     // Vorwarnung ohne Abbruch: GitHub zeigt ::warning als Hinweis am Lauf (Wochenlauf montags).
-    const daysLeft = Math.floor((Date.parse(m.validThrough) - Date.parse(new Date().toISOString().slice(0, 10))) / 86400000);
+    const daysLeft = Math.floor((Date.parse(m.validThrough) - Date.parse(realToday)) / 86400000);
     if (daysLeft >= 0 && daysLeft <= REVIEW_WARN_DAYS) console.log(`::warning title=Förderprüfung fällig::RULES.${k}: validThrough ${m.validThrough} in ${daysLeft} Tagen – Primärquellen prüfen, danach lastReviewedAt/validThrough nachziehen`);
   }
   console.log(`  ${cases.length + 2} Grenzfälle, Regel-Metadaten geprüft`);
