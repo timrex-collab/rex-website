@@ -17,6 +17,10 @@ import handler, {
 } from "../netlify/functions/mcp.mts";
 import { buildKonfigurationText, PHOTO_FOLLOW_UP, PHOTO_NOT_SENT } from "../client/src/lib/velux/inquiry";
 import { buildEstimate } from "../client/src/lib/velux/estimate";
+import { pinFundingReferenceDate } from "./velux-reference-date";
+
+// Goldwerte (BEG 316 € / §35c 421 €) nach Ablauf einer Förder-Prüffrist am letzten gültigen Tag rechnen (F5 a).
+pinFundingReferenceDate();
 
 let failures = 0;
 const check = (ok: boolean, msg: string) => {
