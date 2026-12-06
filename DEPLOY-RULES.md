@@ -711,6 +711,53 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > Weitere schwach verlinkte Seiten (je 3 Quellseiten im Inhalt): Gründach, Sturmschaden, Entscheidungshilfe
 > „Wann lohnt sich“, Preisrechner, Referenzen; `/lexikon` 1, `/faq` 2. Kandidat für ein späteres S6b.
 > Offen: wie Stand 29.11.2026; dazu Bestätigung der Codex-Gegenlesung zu #128 (Tim).
+>
+> **Stand 04.12.2026 (nach PR #132, S3b Kontrast im Preisrechner):**
+> - **#132:** Nur Farbklassen, dazu `aria-label` „Position entfernen“ am Entfernen-Knopf; Rechen-, Förder- und
+>   Versandlogik unverändert. `VeluxPreisrechner`: inaktive Schritte `text-slate-600`, Hinweis- und
+>   Zusatztexte `text-slate-500`, Preise in den Rollladen-/Rollo-Knöpfen `opacity-90`.
+>   `VeluxPreisrechnerBochum`: THERMO-Kachel `bg-slate-50` statt `opacity-70`. Startseite: Überschrift
+>   „Bewertungen auf Google“ statt „Was unsere Kunden sagen“ (Codex-Gegenlesung zu #128, 01.12.2026; damit
+>   ist dieser offene Punkt erledigt). `sitemap.xml`: `/` auf 2026-12-03. IndexNow #101: 1 URL, HTTP 200.
+> - **Live-Stichprobe (04.12.2026, Chromium, 1280 px):** Die Domain war aus der Claude-Umgebung diesmal
+>   erreichbar. Startseite: H2 „Bewertungen auf Google“. Preisrechner alle drei Schritte durchgeklickt
+>   (GGU MK08 ENERGIE, Förderfragen „Weiß ich nicht“, Ergebnis). Kleinster gemessener Kontrast der Klassen
+>   `text-slate-500`/`-600`/`opacity-90` je Schritt: **4,55 : 1** (`text-slate-500` auf `bg-slate-50`);
+>   auf Weiß 4,76 : 1, inaktive Schritte 6,92 : 1, Preise in Zubehörknöpfen ab 5,83 : 1.
+> - **`lastmod` von `/`:** In der Sitemap steht 2026-12-03, live ist die Änderung seit 04.12.2026. Ein Tag
+>   zu früh, nicht in der Zukunft; das IndexNow-Ping ging am 04.12. raus. Kein eigener Deploy nötig; beim
+>   nächsten inhaltlichen Eingriff an der Startseite wird der Wert ohnehin neu gesetzt.
+> **Nächstes 48-h-Fenster:** ab **So 06.12.2026 15:41 MEZ** (48 h nach `published_at` von #132,
+> 15:40:29 MEZ) für **#133** (P-BEG, Förder-Prüffrist). Danach **#134** (S5c Schema) frühestens 48 h nach
+> `published_at` von #133, danach das Folgepaket Schema (`creator` auf der Förder-Seite,
+> `foundingYear` → `foundingDate`).
+> Offen: wie Stand 01.12.2026 ohne die Codex-Gegenlesung zu #128.
+>
+> **Stand 06.12.2026 (nach PR #133, P-BEG Förder-Prüffrist):**
+> - **#133:** `RULES.beg` in `client/src/lib/velux/funding.ts`: `lastReviewedAt` 2026-12-01, `validThrough`
+>   2027-03-31, nach Primärquellenprüfung am 01.12.2026 (Förderrichtlinie BEG EM vom 17.08.2026,
+>   BAnz AT 27.08.2026 B1; BAFA-Infoblatt 11.1; Befund in `FOERDER-WIEDERVORLAGE-2026-12.md`). `rulesVersion`,
+>   `effectiveFrom`, Sätze und Beträge unverändert; `RULES.tax35c` unverändert (Frist bleibt 31.12.2026).
+>   `estimate:check` warnt bei abgelaufener Frist nur noch (F5 a), `mcp-check` rechnet die Goldwerte dann am
+>   letzten gültigen Tag (`scripts/velux-reference-date.ts`). `llms*.txt`: nur die Stand-Zeile der
+>   Förderabschnitte. `sitemap.xml` unverändert, deshalb hat IndexNow #103 keine URL gemeldet (kein HTTP-Aufruf).
+> - **Live-Stichprobe (06.12.2026, Chromium, 1280 px):** Preisrechner mit GGU MK08 ENERGIE, ohne Zubehör,
+>   Gebäude „Älter als 10 Jahre“, alle Förderfragen „Ja“. Live und Vorher-Stand (Preview `6b12d2ab…` von #135,
+>   gleicher Build wie #132) textgleich bis auf eine Zeile: „geprüft am 06.09.2026“ → „geprüft am 01.12.2026“.
+>   Beträge in beiden: netto ab 1.768 €, brutto ab 2.104 €, BAFA-Zuschuss bis zu 316 € (15 %), §35c
+>   147 / 147 / 126 €, gesamt bis zu 421 €. `/llms.txt` und `/llms-full.txt` live mit der neuen Stand-Zeile
+>   „Dezember 2026 … am 01.12.2026 an den amtlichen Quellen geprüft“; der Abschnitt „VELUX und Dachfenster“
+>   trägt weiter „Stand: September 2026“ (nicht Teil von #133).
+> **Nächstes 48-h-Fenster:** ab **Di 08.12.2026 23:08 MEZ** (48 h nach `published_at` von #133,
+> 23:07:37 MEZ) für **#134** (S5c Schema). Danach das Folgepaket Schema (`creator` auf der Förder-Seite,
+> `foundingYear` → `foundingDate`).
+> **Wiedervorlagen:**
+> - **§35c-Paket** nach Verkündung des JStG 2026 im BGBl (Bundesrat voraussichtlich 18.12.2026): neue Werte
+>   für ab 2027 begonnene Maßnahmen (3 × 5 %, höchstens 30.000 €). Bis das Paket live ist, zeigt der Rechner
+>   ab 01.01.2027 **keinen §35c-Betrag**; der BAFA-Zuschuss bleibt sichtbar.
+> - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen; ohne Verlängerung
+>   zeigt der Rechner ab 01.04.2027 keinen BAFA-Betrag (CI warnt nur noch).
+> Offen: wie Stand 04.12.2026.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -789,6 +836,8 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **S5b Schema** | Sieben Seiten (`DachrinnenBochum`, `BitumenVsPvc`, `AufsparrendaemmungBochum`, `DachgaubeBochum`, `SteildachFoerderungBochum`, `SteildachUndichtBochum`, `DachPhotovoltaikBochum`): je ein `@graph` mit `#webpage`, `#breadcrumb`, `#service`, `#faq`, `#article` (PV zusätzlich `#howto`, E4); Werte per Skript aus dem bisher ausgelieferten Schema übernommen, `provider` nur als Verweis; `dateModified` aus E2 in WebPage und Article, `datePublished` wo vorhanden (17.03.2026). `sitemap.xml`: sieben `lastmod` auf 26.11.2026 (Merge erst 27.11., Korrektur mit dem nächsten Sitemap-Paket). Sichtbarer Inhalt unverändert (Vorher/Nachher-Vergleich der gerenderten JSON-LD) | ✅ live (PR #126, gemergt 27.11.2026 07:21:56 MEZ per Squash, `1810309`; Stufe B, 8 Dateien; Gate eingehalten: **57 h 27 min** nach #124 (#125 war reine Doku); Netlify `6b092187…`, `commit_ref 1810309`, `published_at 07:22:37 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 779/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #95: 7 URLs, HTTP 200; Checks-Lauf #146 grün; Prerender-Check #41 grün) — **Merge durch Tim** |
 | **S3a Kontrast und Startseite** | Zehn Buttons `bg-blue-400` → `bg-blue-700` (6,70 : 1) auf acht Seiten; Gründach-Button auf `/flachdach-bochum` weiß mit `text-emerald-800` (7,68 : 1), mit Umbruch (behebt 100 px seitlichen Überlauf bei 390 px). `Home.tsx`: H1 „rund ums Dach“; Kennzahl „4,6 ★ – 18 Google-Bewertungen, Stand 11/2026“ statt „4,48 ★ ProvenExpert“ (kein `AggregateRating`); Bewertungsbereich „Auszüge aus unseren Google-Bewertungen“ mit Hinweis nach § 5b Abs. 3 UWG; ProvenExpert-Link entfernt. `Datenschutz.tsx`: ProvenExpert gestrichen, H1 bei 390 px ohne Überlauf. `sitemap.xml`: `/` auf 29.11.2026, die sieben S5b-Seiten auf 27.11.2026 | ✅ live (PR #128, gemergt 29.11.2026 10:22:58 MEZ per Squash, `35ad288`, Dateibaum identisch mit dem geprüften `163c51b`; Stufe A, 11 Dateien; Gate eingehalten: **51 h 0 min** nach #126 (#127 war reine Doku); Netlify `6b0beef5…`, `commit_ref 35ad288`, `published_at 10:23:38 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 781/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #97: 8 URLs, HTTP 200; Checks-Lauf #150 grün; Prerender-Check #42 grün, sechs Kern-URLs im ersten Versuch) — **Merge durch Tim** |
 | **S6 Interne Verlinkung** | 19 kontextuelle Links nach Freigabe E5 (Tim, 01.12.2026). Quellseiten im Inhalt: VELUX-Austausch 4 → 8, VELUX-Rollläden 3 → 5, Steildach-Förderung 3 → 6, Steildach undicht 4 → 7, Bitumen oder PVC 4 → 8, `/leistungen` 2 → 5. `FAQ.tsx`: Antworten mit `forceMount` immer im HTML (vorher für Crawler unsichtbar), Verweise unter vier Antworten, Link auf `/leistungen`. `DachsanierungBochum`, `WannLohntSichDachsanierung`, `Dachreparatur`: Verweise in Karten, Einleitungen, FAQ. `ServiceCard` mit `ReactNode`; Startseite und `/leistungen`: Austausch und Rollläden in der Dachfenster-Karte. `sitemap.xml`: sechs `lastmod` auf 01.12.2026; `dateModified` unverändert | ✅ live (PR #130, gemergt 01.12.2026 13:52:32 MEZ per Squash, `fe8af04`, `client/` identisch mit dem geprüften `7e0a395`; Stufe A, 8 Dateien; Gate eingehalten: **51 h 28 min** nach #128 (#129 war reine Doku); Netlify `6b0ec313…`, `commit_ref fe8af04`, `published_at 13:53:19 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 783/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #99: 6 URLs, HTTP 200; Checks-Lauf #155 grün; Prerender-Check #43 grün im ersten Versuch) — **Merge durch Tim** |
+| **S3b Kontrast im Preisrechner** | Nur Farbklassen (plus `aria-label` am Entfernen-Knopf), Logik unverändert. `VeluxPreisrechner`: inaktive Schritte `text-slate-400` → `600` (2,34 → 6,9 : 1), Hinweistexte, „(optional)“, Uw-Werte, Material/Einbau, Pflichtfeld-, Foto- und Datenschutzhinweis `text-slate-400` → `500` (2,56 → 4,76 : 1), Regelstand → `600`, Preise in Rollladen-/Rollo-Knöpfen `opacity-70` → `90`. `VeluxPreisrechnerBochum`: THERMO-Kachel `bg-slate-50` statt `opacity-70`, Quellenhinweis `text-slate-500`. `Home.tsx`: Überschrift „Bewertungen auf Google“. `sitemap.xml`: `/` auf 2026-12-03 | ✅ live (PR #132, gemergt 04.12.2026 15:39:50 MEZ per Squash, `218630a`; Stufe A, 4 Dateien; Gate eingehalten: **73 h 46 min** nach #130 (#131 war reine Doku); Netlify `6b12d0b8…`, `commit_ref 218630a`, `published_at 15:40:29 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 785/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #101: 1 URL, HTTP 200; Checks-Lauf #162 grün; Prerender-Check #45 grün im ersten Versuch; Live-Stichprobe Kontrast min. 4,55 : 1) — **Merge durch Tim** |
+| **P-BEG Förder-Prüffrist** | `funding.ts`: `RULES.beg.lastReviewedAt` 2026-12-01, `validThrough` 2026-12-31 → 2027-03-31 nach Primärquellenprüfung (Richtlinie BEG EM 17.08.2026, BAnz AT 27.08.2026 B1; BAFA-Infoblatt 11.1); `RULES.tax35c` unverändert (31.12.2026, JStG 2026). `estimate:check`: abgelaufene Frist warnt nur (F5 a); `mcp-check` + neu `velux-reference-date.ts`: Goldwerte am letzten gültigen Tag. `llms*.txt`: Stand-Zeile Förderabschnitt. `FOERDER-WIEDERVORLAGE-2026-12.md` (Root-Doku, mitgezählt). Sichtbar nur „geprüft am 01.12.2026“; kein Preis, kein Förderbetrag geändert | ✅ live (PR #133, gemergt 06.12.2026 23:06:53 MEZ per Squash, `afe4521`; Stufe B, 7 Dateien; Gate eingehalten: **55 h 27 min** nach #132 (#135 war reine Doku); Netlify `6b15dc7f…`, `commit_ref afe4521`, `published_at 23:07:37 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 789/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #103: 0 URLs (Sitemap unverändert); Checks-Lauf #166 grün; Prerender-Check #46 grün im ersten Versuch; Live-Stichprobe: Beträge unverändert) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,

@@ -7,8 +7,11 @@
  * ist ein „rechnerischer Maximalwert unter Annahmen" (status
  * potentially_eligible); fehlende Antworten werden als Annahme ausgewiesen.
  *
- * Primärquellen erneut geprüft am 06.09.2026: Richtlinie BEG EM 17.07.2026
- * (https://www.kfw.de/523-richtlinie), §35c EStG und ESanMV Anlage 4.
+ * BEG EM zuletzt an den Primärquellen geprüft am 01.12.2026: Förderrichtlinie BEG EM vom
+ * 17.08.2026 (BAnz AT 27.08.2026 B1, gültig ab 21.07.2026) und BAFA-Infoblatt förderfähige
+ * Maßnahmen Version 11.1; Befund in FOERDER-WIEDERVORLAGE-2026-12.md, Abschnitt 9.
+ * §35c EStG und ESanMV Anlage 4: geprüft am 06.09.2026; Prüffrist bewusst nicht verlängert
+ * (JStG 2026 ändert §35c für ab 2027 begonnene Maßnahmen, Verkündung ausstehend).
  * Dachflächenfenster Uw ≤ 1,0; Details im VELUX-REVIEW-2026-09-06.md.
  */
 
@@ -51,8 +54,8 @@ export const RULES: { beg: RuleSetMeta; tax35c: RuleSetMeta } = {
     rulesVersion: "beg-em-2026-07-21",
     label: "BEG EM – BAFA-Zuschuss",
     effectiveFrom: "2026-07-21",
-    lastReviewedAt: "2026-09-06",
-    validThrough: "2026-12-31",
+    lastReviewedAt: "2026-12-01",
+    validThrough: "2027-03-31",
   },
   tax35c: {
     rulesVersion: "estg-35c-2026",
