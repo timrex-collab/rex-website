@@ -153,39 +153,59 @@ const faqItems = [
   },
 ];
 
-const articleSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Wann lohnt sich eine Dachsanierung?",
-  "description": "Entscheidungshilfe zu Dachalter, Schäden, Dämmung, Förderung 2026 und Pflichten — vom Bochumer Meisterbetrieb.",
-  "datePublished": "2026-05-08",
-  "dateModified": "2026-05-08",
-  "author": { "@id": "https://www.rex-bedachung.de/#author" },
-  "publisher": { "@id": "https://www.rex-bedachung.de/#organization" },
-  "image": "https://www.rex-bedachung.de/images/dach-hintergrund-rex-bedachung.webp",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.rex-bedachung.de/wann-lohnt-sich-dachsanierung",
-  },
-});
+const PAGE_URL = "https://www.rex-bedachung.de/wann-lohnt-sich-dachsanierung";
+const PAGE_IMAGE = "https://www.rex-bedachung.de/images/dach-hintergrund-rex-bedachung.webp";
+// Letzte inhaltliche Änderung: PR #130 (S6, live 01.12.2026, neue Verweise im Text). Die Datumstabelle
+// E2 nennt 30.09.2026 und ist durch #130 überholt; Verfahren wie E2 – nie das Builddatum.
+const DATE_MODIFIED = "2026-12-01";
 
-const breadcrumbSchema = JSON.stringify({
+const pageSchema = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.rex-bedachung.de/" },
-    { "@type": "ListItem", "position": 2, "name": "Wann lohnt sich Dachsanierung", "item": "https://www.rex-bedachung.de/wann-lohnt-sich-dachsanierung" },
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${PAGE_URL}#webpage`,
+      "url": PAGE_URL,
+      "name": "Dachsanierung: Wann sie sich lohnt – 5 Kriterien",
+      "isPartOf": { "@id": "https://www.rex-bedachung.de/#website" },
+      "about": { "@id": "https://www.rex-bedachung.de/#organization" },
+      "breadcrumb": { "@id": `${PAGE_URL}#breadcrumb` },
+      "mainEntity": { "@id": `${PAGE_URL}#article` },
+      "primaryImageOfPage": PAGE_IMAGE,
+      "dateModified": DATE_MODIFIED,
+      "inLanguage": "de-DE",
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.rex-bedachung.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Wann lohnt sich Dachsanierung", "item": PAGE_URL },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      "mainEntity": faqItems.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": { "@type": "Answer", "text": item.answer },
+      })),
+    },
+    {
+      "@type": "Article",
+      "@id": `${PAGE_URL}#article`,
+      "headline": "Wann lohnt sich eine Dachsanierung?",
+      "description": "Entscheidungshilfe zu Dachalter, Schäden, Dämmung, Förderung 2026 und Pflichten — vom Bochumer Meisterbetrieb.",
+      "author": { "@id": "https://www.rex-bedachung.de/#author" },
+      "publisher": { "@id": "https://www.rex-bedachung.de/#organization" },
+      "datePublished": "2026-05-08",
+      "dateModified": DATE_MODIFIED,
+      "mainEntityOfPage": { "@id": `${PAGE_URL}#webpage` },
+      "image": PAGE_IMAGE,
+      "url": PAGE_URL,
+    },
   ],
-});
-
-const faqSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqItems.map((item) => ({
-    "@type": "Question",
-    "name": item.question,
-    "acceptedAnswer": { "@type": "Answer", "text": item.answer },
-  })),
 });
 
 export default function WannLohntSichDachsanierung() {
@@ -214,9 +234,7 @@ export default function WannLohntSichDachsanierung() {
         <meta name="twitter:title" content="Wann lohnt sich eine Dachsanierung? | Rex Bochum" />
         <meta name="twitter:description" content="Sanieren oder reparieren? Entscheidungshilfe vom Bochumer Meisterbetrieb." />
         <meta name="twitter:image" content="https://www.rex-bedachung.de/images/dach-hintergrund-rex-bedachung.webp" />
-        <script type="application/ld+json">{breadcrumbSchema}</script>
-        <script type="application/ld+json">{articleSchema}</script>
-        <script type="application/ld+json">{faqSchema}</script>
+        <script type="application/ld+json">{pageSchema}</script>
       </Helmet>
       <OrganizationSchema />
       <AuthorSchema />
