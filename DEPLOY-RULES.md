@@ -758,6 +758,30 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen; ohne Verlängerung
 >   zeigt der Rechner ab 01.04.2027 keinen BAFA-Betrag (CI warnt nur noch).
 > Offen: wie Stand 04.12.2026.
+>
+> **Stand 08.12.2026 (nach PR #134, S5c Schema):**
+> - **#134:** Je ein Seiten-`@graph` auf VELUX-Austausch, VELUX-Rollläden und „Wann lohnt sich“ (vorher 3–4
+>   Einzelblöcke je Seite); `creator` des `#primaryimage` in `OrganizationSchema.tsx` als `Organization`
+>   (Name, URL) statt Verweis auf den `RoofingContractor`. Netlify `published_at` **23:58:07 MEZ**, also noch am
+>   08.12.2026: `lastmod` 2026-12-08 der drei Seiten stimmt, keine Korrektur nötig. IndexNow #105: 3 URLs, HTTP 200.
+> - **Live-Stichprobe (08.12.2026, Chromium):** JSON-LD live und Preview `deploy-preview-134` auf allen drei
+>   Seiten und `/` identisch. Je Seite ein Seiten-`@graph` (dazu die globalen Blöcke Organisation und Autor), alle
+>   `@id` gesetzt, keine doppelten `@id`. `dateModified`: Austausch 2026-08-30, Rollläden 2026-09-01, „Wann
+>   lohnt sich“ 2026-12-01 (WebPage und Article). `creator` im `#primaryimage` als `Organization` auf allen
+>   vier geprüften Seiten. `#organization` unverändert (Diff betrifft nur `creator`). VELUX-Austausch: `Offer`
+>   (1000 EUR, InStock) und `MonetaryAmount` im HowTo (1000 EUR) unverändert.
+> - **Rich-Results-Test (Preview, mit Tim, 06.12.2026):** `creator` als `Organization` gültig. Nur optionale
+>   Hinweise: `license`/`acquireLicensePage` fehlen; `datePublished`/`dateModified` ohne Uhrzeit und Zeitzone.
+>   FAQ-Rich-Results zeigt Google laut Fachpresse seit Mai 2026 nicht mehr; das `FAQPage`-Schema bleibt als
+>   Struktur für Crawler und KI-Systeme, ein Rich-Result ist dafür nicht mehr zu erwarten.
+> **Nächstes 48-h-Fenster:** ab **Do 10.12.2026 23:59 MEZ** (48 h nach `published_at` von #134,
+> 23:58:07 MEZ) für das **Folgepaket Schema** (`creator` auf der Förder-Seite, `foundingYear` →
+> `foundingDate`; Prüfpunkt Datumsformat `datePublished`/`dateModified` aus dem Rich-Results-Hinweis).
+> **Wiedervorlagen:**
+> - **§35c-Paket** nach Verkündung des JStG 2026 im BGBl (Bundesrat voraussichtlich 18.12.2026); bis dahin
+>   zeigt der Rechner ab 01.01.2027 keinen §35c-Betrag (siehe Stand 06.12.2026).
+> - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
+> Offen: wie Stand 04.12.2026.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -838,6 +862,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **S6 Interne Verlinkung** | 19 kontextuelle Links nach Freigabe E5 (Tim, 01.12.2026). Quellseiten im Inhalt: VELUX-Austausch 4 → 8, VELUX-Rollläden 3 → 5, Steildach-Förderung 3 → 6, Steildach undicht 4 → 7, Bitumen oder PVC 4 → 8, `/leistungen` 2 → 5. `FAQ.tsx`: Antworten mit `forceMount` immer im HTML (vorher für Crawler unsichtbar), Verweise unter vier Antworten, Link auf `/leistungen`. `DachsanierungBochum`, `WannLohntSichDachsanierung`, `Dachreparatur`: Verweise in Karten, Einleitungen, FAQ. `ServiceCard` mit `ReactNode`; Startseite und `/leistungen`: Austausch und Rollläden in der Dachfenster-Karte. `sitemap.xml`: sechs `lastmod` auf 01.12.2026; `dateModified` unverändert | ✅ live (PR #130, gemergt 01.12.2026 13:52:32 MEZ per Squash, `fe8af04`, `client/` identisch mit dem geprüften `7e0a395`; Stufe A, 8 Dateien; Gate eingehalten: **51 h 28 min** nach #128 (#129 war reine Doku); Netlify `6b0ec313…`, `commit_ref fe8af04`, `published_at 13:53:19 MEZ`, `state ready`, `plugin_state success`, Secret-Scan 783/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #99: 6 URLs, HTTP 200; Checks-Lauf #155 grün; Prerender-Check #43 grün im ersten Versuch) — **Merge durch Tim** |
 | **S3b Kontrast im Preisrechner** | Nur Farbklassen (plus `aria-label` am Entfernen-Knopf), Logik unverändert. `VeluxPreisrechner`: inaktive Schritte `text-slate-400` → `600` (2,34 → 6,9 : 1), Hinweistexte, „(optional)“, Uw-Werte, Material/Einbau, Pflichtfeld-, Foto- und Datenschutzhinweis `text-slate-400` → `500` (2,56 → 4,76 : 1), Regelstand → `600`, Preise in Rollladen-/Rollo-Knöpfen `opacity-70` → `90`. `VeluxPreisrechnerBochum`: THERMO-Kachel `bg-slate-50` statt `opacity-70`, Quellenhinweis `text-slate-500`. `Home.tsx`: Überschrift „Bewertungen auf Google“. `sitemap.xml`: `/` auf 2026-12-03 | ✅ live (PR #132, gemergt 04.12.2026 15:39:50 MEZ per Squash, `218630a`; Stufe A, 4 Dateien; Gate eingehalten: **73 h 46 min** nach #130 (#131 war reine Doku); Netlify `6b12d0b8…`, `commit_ref 218630a`, `published_at 15:40:29 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 785/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #101: 1 URL, HTTP 200; Checks-Lauf #162 grün; Prerender-Check #45 grün im ersten Versuch; Live-Stichprobe Kontrast min. 4,55 : 1) — **Merge durch Tim** |
 | **P-BEG Förder-Prüffrist** | `funding.ts`: `RULES.beg.lastReviewedAt` 2026-12-01, `validThrough` 2026-12-31 → 2027-03-31 nach Primärquellenprüfung (Richtlinie BEG EM 17.08.2026, BAnz AT 27.08.2026 B1; BAFA-Infoblatt 11.1); `RULES.tax35c` unverändert (31.12.2026, JStG 2026). `estimate:check`: abgelaufene Frist warnt nur (F5 a); `mcp-check` + neu `velux-reference-date.ts`: Goldwerte am letzten gültigen Tag. `llms*.txt`: Stand-Zeile Förderabschnitt. `FOERDER-WIEDERVORLAGE-2026-12.md` (Root-Doku, mitgezählt). Sichtbar nur „geprüft am 01.12.2026“; kein Preis, kein Förderbetrag geändert | ✅ live (PR #133, gemergt 06.12.2026 23:06:53 MEZ per Squash, `afe4521`; Stufe B, 7 Dateien; Gate eingehalten: **55 h 27 min** nach #132 (#135 war reine Doku); Netlify `6b15dc7f…`, `commit_ref afe4521`, `published_at 23:07:37 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 789/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #103: 0 URLs (Sitemap unverändert); Checks-Lauf #166 grün; Prerender-Check #46 grün im ersten Versuch; Live-Stichprobe: Beträge unverändert) — **Merge durch Tim** |
+| **S5c Schema** | Je ein Seiten-`@graph` auf `VeluxAustausch` (WebPage, BreadcrumbList, Service, FAQPage, HowTo), `VeluxRolllaeden` (WebPage, BreadcrumbList, Service, FAQPage) und `WannLohntSichDachsanierung` (WebPage, BreadcrumbList, FAQPage, Article); Werte unverändert übernommen, `Offer`/`MonetaryAmount` auf VELUX-Austausch unverändert, `provider` nur als Verweis auf `#organization`. `dateModified` 2026-08-30 / 2026-09-01 / 2026-12-01. `OrganizationSchema.tsx`: `creator` des `#primaryimage` als `Organization` (GSC-Befund „Ungültiger Objekttyp für creator“), Organisationsknoten unverändert. `sitemap.xml`: `lastmod` der drei Seiten 2026-12-08. Sichtbarer Inhalt unverändert | ✅ live (PR #134, gemergt 08.12.2026 23:57:26 MEZ per Squash, `7e25a56`; Stufe B, 5 Dateien; Gate eingehalten: **48 h 50 min** nach #133 (#136 war reine Doku); Netlify `6b188b58…`, `commit_ref 7e25a56`, `published_at 23:58:07 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 791/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #105: 3 URLs, HTTP 200; Checks-Lauf #172 grün; Prerender-Check #47 grün im ersten Versuch; Live-Stichprobe: JSON-LD live = Preview) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
