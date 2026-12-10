@@ -8,7 +8,7 @@ import { Phone, ArrowRight } from "lucide-react";
 const faqData = [
   {
     q: "Was kostet ein VELUX Dachfenster mit Einbau in Bochum?",
-    a: "Die Gesamtkosten hängen von Fenstertyp, Größe, Verglasung und Zubehör ab. Ein Kunststoff-Schwingfenster (GGU) in Standardgröße MK08 mit ENERGIE-Verglasung, Eindeckrahmen und Einbau beginnt ab ca. 1.800 € netto. Klapp-Schwingfenster (GPU/GPL) liegen höher. Nutzen Sie unseren Preisrechner oben für eine individuelle Kostenschätzung."
+    a: "Die Gesamtkosten hängen von Fenstertyp, Größe, Verglasung und Zubehör ab. Ein Kunststoff-Schwingfenster (GGU) in Standardgröße MK08 mit ENERGIE-Verglasung, Eindeckrahmen und Einbau beginnt ab ca. 2.100 € (inkl. 19 % MwSt.). Klapp-Schwingfenster (GPU/GPL) liegen höher. Nutzen Sie unseren Preisrechner oben für eine individuelle Kostenschätzung."
   },
   {
     q: "Welche VELUX Verglasung ist förderrelevant über die BAFA?",
@@ -246,7 +246,7 @@ export default function VeluxPreisrechnerBochum() {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-4">Was kostet ein VELUX Dachfenster mit Einbau?</h2>
             <p className="text-slate-700 leading-relaxed">
-              Die Gesamtkosten für ein VELUX Dachfenster setzen sich aus dem Fensterpreis, Eindeckrahmen, optionalem Zubehör (Rollladen, Verdunkelungsrollo) und den Einbaukosten zusammen. In Bochum beginnen die Kosten für ein Kunststoff-Schwingfenster mit ENERGIE-Verglasung, Eindeckrahmen und fachgerechtem Einbau ab ca. 1.800 € netto. Klapp-Schwingfenster, größere Formate oder die ENERGIE-PLUS-Verglasung mit zusätzlichem Hitzeschutz liegen entsprechend höher. Mit unserem Preisrechner berechnen Sie Ihre individuelle Kostenschätzung — inkl. Prüfung der BAFA-Förderung und des Steuerbonus nach §35c EStG. Als autorisierter VELUX-Partner in Bochum erstellen wir nach der Kostenschätzung ein verbindliches Festangebot nach Vor-Ort-Begehung.
+              Die Gesamtkosten für ein VELUX Dachfenster setzen sich aus dem Fensterpreis, Eindeckrahmen, optionalem Zubehör (Rollladen, Verdunkelungsrollo) und den Einbaukosten zusammen. In Bochum beginnen die Kosten für ein Kunststoff-Schwingfenster mit ENERGIE-Verglasung, Eindeckrahmen und fachgerechtem Einbau ab ca. 2.100 € (inkl. 19 % MwSt.). Klapp-Schwingfenster, größere Formate oder die ENERGIE-PLUS-Verglasung mit zusätzlichem Hitzeschutz liegen entsprechend höher. Mit unserem Preisrechner berechnen Sie Ihre individuelle Kostenschätzung — inkl. Prüfung der BAFA-Förderung und des Steuerbonus nach §35c EStG. Als autorisierter VELUX-Partner in Bochum erstellen wir nach der Kostenschätzung ein verbindliches Festangebot nach Vor-Ort-Begehung.
             </p>
           </section>
 

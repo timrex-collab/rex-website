@@ -63,7 +63,7 @@ const faqItems = [
   {
     question: "Was kostet ein Dachfenster Einbau in Bochum?",
     answer:
-      "Die Kosten variieren je nach Modell und Aufwand. Ein einfacher Austausch beginnt ab ca. 1.000 €, ein Standard-Austausch (GGL/GGU/GPU) ab ca. 1.500 €, Premium-/Integra-Modelle ab ca. 1.800 €. Die genauen Kosten ermitteln wir nach kostenlosem Aufmaß vor Ort – kein verbindlicher Preis ohne Besichtigung, aber realistische Preisrahmen als Orientierung.",
+      "Die Kosten variieren je nach Modell und Aufwand. Ein einfacher Austausch beginnt ab 1.323 € inkl. 19 % MwSt. (ohne Anfahrt und Gerüst), ein Standard-Austausch (GGL/GGU/GPU) ab ca. 1.500 €, Premium-/Integra-Modelle ab ca. 1.800 €. Die genauen Kosten ermitteln wir nach kostenlosem Aufmaß vor Ort – kein verbindlicher Preis ohne Besichtigung, aber realistische Preisrahmen als Orientierung.",
   },
   {
     question: "Wie lange dauert der Einbau eines Dachfensters?",
@@ -532,7 +532,7 @@ export default function DachfensterBochum() {
               </div>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
                 Altes Velux Fenster austauschen lassen – Modellvergleich GGL, GGU, GPU und Integra, 
-                Preise ab 1.000 €, 7-Schritte-Ablauf und kostenlose Beratung vor Ort.
+                Preise ab 1.323 € inkl. MwSt., 7-Schritte-Ablauf und kostenlose Beratung vor Ort.
               </p>
               <div className="flex flex-wrap gap-3 text-xs text-blue-300 mb-4">
                 <span className="flex items-center gap-1"><BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />Preisvergleich</span>
