@@ -64,14 +64,14 @@ export default function Home() {
       ctaLabel: "Mehr zur Bauklempnerei",
     },
     {
-      title: "Dachfenster – VELUX & Roto Fachbetrieb",
+      title: "Dachfenster – autorisierter VELUX-Partner",
       description: (
         <>
-          Als autorisierter VELUX-Partner und Roto-Spezialist übernehmen wir Neueinbau,{" "}
+          Als autorisierter VELUX-Partner übernehmen wir Neueinbau,{" "}
           <Link href="/velux-dachfenster-austausch-bochum" className="text-primary hover:underline" data-testid="link-home-velux-austausch">
             Austausch
           </Link>{" "}
-          und Reparatur von Dachfenstern – schnell, sauber und auf Wunsch mit BAFA/KfW-Förderung.
+          und Reparatur von Dachfenstern – schnell, sauber und auf Wunsch mit BAFA/KfW-Förderung. Wir bauen auch Roto-Dachfenster ein.
         </>
       ),
       imageUrl: dachfensterImage,

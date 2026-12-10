@@ -326,7 +326,7 @@ export default function DachfensterBochum() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-marken">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-6 text-foreground" data-testid="heading-marken">
-            Ihr VELUX &amp; Roto Fachbetrieb in Bochum
+            Dachfenster in Bochum – autorisierter VELUX-Partner
           </h2>
           <p className="text-muted-foreground leading-relaxed text-base md:text-lg" data-testid="text-marken">
             Als autorisierter VELUX-Partner verfügen wir über umfassendes Fachwissen und direkten Zugang zu

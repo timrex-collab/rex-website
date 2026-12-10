@@ -241,7 +241,7 @@ export default function Dachreparatur() {
             Dachreparatur in Bochum – schnelle Hilfe bei Dachschäden
           </h1>
           <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-xl" data-testid="text-hero-subtitle">
-            Sturmschäden, undichte Stellen, defekte Ziegel – wir reparieren alle Dächer kurzfristig und mit Garantie
+            Sturmschäden, undichte Stellen, defekte Ziegel – wir reparieren alle Dächer – kurzfristig und fachgerecht
           </p>
           <div className="flex flex-wrap gap-3 mb-8">
             <Button
