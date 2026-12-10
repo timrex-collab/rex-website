@@ -184,19 +184,23 @@ export default function Contact() {
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-yellow-500 text-sm">★★★★★</span>
                       <span className="text-sm font-medium">Anke</span>
+                      <span className="text-xs text-muted-foreground">Google-Bewertung</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       „Die Fa. Rex ist nicht das erste Mal für uns tätig gewesen;
                       diesmal war das gesamte Dach eines Altbaus zu erneuern und
                       das Gründach für einen Anbau zu erstellen. Auch diesmal waren
                       wir mit den Arbeiten rundum zufrieden. Nette, kompetente
-                      Mitarbeiter, pünktliche Ausführung. Daher: Empfehlung!"
+                      Mitarbeiter, pünktliche Ausführung. Soweit doch etwas
+                      nachzuarbeiten war, ist das umgehend erledigt worden.
+                      Daher: Empfehlung!"
                     </p>
                   </div>
                   <div className="p-4 bg-muted rounded-xl border border-border">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-yellow-500 text-sm">★★★★★</span>
                       <span className="text-sm font-medium">Michael</span>
+                      <span className="text-xs text-muted-foreground">Google-Bewertung</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       „Absolut pünktlich, zuverlässig und fachlich einwandfrei!"
@@ -206,6 +210,7 @@ export default function Contact() {
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-yellow-500 text-sm">★★★★★</span>
                       <span className="text-sm font-medium">Marcel</span>
+                      <span className="text-xs text-muted-foreground">Google-Bewertung</span>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       „Einfach ein Top Betrieb! Zuverlässig und kompetent.
@@ -213,6 +218,10 @@ export default function Contact() {
                     </p>
                   </div>
                 </div>
+                <p className="mt-4 text-xs text-muted-foreground" data-testid="text-contact-reviews-source">
+                  Die Bewertungen stammen aus unserem Google-Unternehmensprofil. Wir prüfen sie nicht selbst darauf,
+                  ob die Verfasser bei uns Kunde waren.
+                </p>
               </div>
 
               <div className="mt-8 p-6 bg-muted rounded-xl border border-border text-center">
