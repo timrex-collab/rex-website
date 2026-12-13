@@ -52,7 +52,7 @@ const symptomCards = [
   {
     icon: <Thermometer className="w-8 h-8 text-primary" />,
     title: "Veraltete Wärmedämmung",
-    text: "Alte Velux Fenster erreichen moderne Uw-Werte nicht mehr. Ein Austausch senkt den Wärmeverlust um bis zu 30 %.",
+    text: "Alte VELUX Fenster erreichen moderne Uw-Werte nicht mehr. Ein Austausch senkt den Wärmeverlust um bis zu 30 %.",
     testId: "card-symptom-daemmung",
   },
   {
@@ -72,28 +72,28 @@ const symptomCards = [
 const modelCards = [
   {
     icon: <Layers className="w-8 h-8 text-primary" />,
-    title: "Velux GGL – Holzfenster klassisch",
-    text: "Das meistgenutzte Velux Modell – Holzrahmen mit klarer oder weißer Lackierung, ideal für Wohnräume mit normaler Luftfeuchtigkeit. Langlebig, gut dämmend, natürlich im Erscheinungsbild.",
+    title: "VELUX GGL – Holzfenster klassisch",
+    text: "Das meistgenutzte VELUX Modell – Holzrahmen mit klarer oder weißer Lackierung, ideal für Wohnräume mit normaler Luftfeuchtigkeit. Langlebig, gut dämmend, natürlich im Erscheinungsbild.",
     badge: "Der Klassiker",
     testId: "card-model-ggl",
   },
   {
     icon: <Droplets className="w-8 h-8 text-primary" />,
-    title: "Velux GGU – Kunststoff für Langlebigkeit",
+    title: "VELUX GGU – Kunststoff für Langlebigkeit",
     text: "Kunststoffummantelung macht das GGU besonders widerstandsfähig gegen Feuchtigkeit – ideal für jeden Raum: Bad, Küche oder Dachgeschoss-Nassbereiche. Pflegeleicht und langlebig.",
     badge: "Bestseller",
     testId: "card-model-ggu",
   },
   {
     icon: <Maximize className="w-8 h-8 text-primary" />,
-    title: "Velux GPU – Klapp-Schwingfenster",
+    title: "VELUX GPU – Klapp-Schwingfenster",
     text: "Das GPU öffnet als Klappfenster nach oben und bietet maximalen Ausblick und Bewegungsfreiheit. Ideal für niedrige Kniestöcke und Bereiche mit eingeschränktem Platz.",
     badge: "Mehr Ausblick",
     testId: "card-model-gpu",
   },
   {
     icon: <Zap className="w-8 h-8 text-primary" />,
-    title: "Velux Integra – elektrisch oder solar",
+    title: "VELUX Integra – elektrisch oder solar",
     text: "Das Integra öffnet per Fernbedienung oder Smartphone – elektrisch oder solar betrieben. Ideal für schwer erreichbare Fenster und Smart-Home-Installationen.",
     badge: "Komfort & Smart Home",
     testId: "card-model-integra",
@@ -110,26 +110,26 @@ const comparisonRows = [
 
 const ablaufSteps = [
   { name: "Vor-Ort-Termin und Aufmaß", text: "Rex Bedachungs GmbH kommt kostenlos zu Ihnen – Bestandsaufnahme, Fenstertyp, Dachsituation, genaue Maße und Zugänglichkeit." },
-  { name: "Modellauswahl und Beratung", text: "Gemeinsame Auswahl des passenden Velux Modells – abgestimmt auf Bedarf, Raum, Budget und technische Eignung." },
+  { name: "Modellauswahl und Beratung", text: "Gemeinsame Auswahl des passenden VELUX Modells – abgestimmt auf Bedarf, Raum, Budget und technische Eignung." },
   { name: "Angebot und Terminplanung", text: "Transparentes Angebot mit vollständiger Leistungsaufstellung – kein versteckter Nachtragsaufwand." },
   { name: "Ausbau des alten Dachfensters", text: "Fachgerechter Rückbau, Schutzmaßnahmen für Wohnraum und Dachaufbau, Vorbereitung der Einbauöffnung." },
-  { name: "Einbau des neuen Velux Fensters", text: "Montage, Eindeckrahmen, Dämmkragen, vollständige Abdichtung aller Anschlüsse gegen Wasser und Wärmebrücken." },
+  { name: "Einbau des neuen VELUX Fensters", text: "Montage, Eindeckrahmen, Dämmkragen, vollständige Abdichtung aller Anschlüsse gegen Wasser und Wärmebrücken." },
   { name: "Innenarbeiten und Anschlussdetails", text: "Innenfutter, Laibung und eventuelle Nacharbeiten – sauber und passgenau zum Bestand." },
   { name: "Funktionsprüfung und Abnahme", text: "Gemeinsame Abnahme: Öffnung, Schließung, Dichtheit, Optik – erst wenn alles stimmt, ist der Auftrag abgeschlossen." },
 ];
 
 const faqItems = [
   {
-    question: "Was kostet der Austausch eines Velux Dachfensters in Bochum?",
+    question: "Was kostet der Austausch eines VELUX Dachfensters in Bochum?",
     answer: "Rex Bedachungs GmbH führt VELUX Dachfenster-Austausch in Bochum ab 1.323 € inkl. 19 % MwSt., Lieferung und Einbau durch (ohne Anfahrt und Gerüst) – je nach Modell, Größe und notwendigen Nebenarbeiten. Nach kostenlosem Aufmaß erhalten Sie ein transparentes Angebot.",
   },
   {
     question: "Wie lange dauert der Austausch?",
-    answer: "Ein Standard-Velux-Austausch dauert in der Regel einen halben bis ganzen Arbeitstag. Bei Zusatzarbeiten (Innenverkleidung, Integra-Elektrik) 1–2 weitere Tage.",
+    answer: "Ein Standard-VELUX-Austausch dauert in der Regel einen halben bis ganzen Arbeitstag. Bei Zusatzarbeiten (Innenverkleidung, Integra-Elektrik) 1–2 weitere Tage.",
   },
   {
-    question: "Kann ein altes Velux Fenster 1:1 ersetzt werden?",
-    answer: "In vielen Fällen ja – besonders bei Velux Fenstern nach Baujahr 1980. Rex Bedachungs GmbH prüft beim Aufmaß ob ein 1:1-Austausch möglich ist oder Anpassungen am Eindeckrahmen oder Innenfutter nötig werden.",
+    question: "Kann ein altes VELUX Fenster 1:1 ersetzt werden?",
+    answer: "In vielen Fällen ja – besonders bei VELUX Fenstern nach Baujahr 1980. Rex Bedachungs GmbH prüft beim Aufmaß ob ein 1:1-Austausch möglich ist oder Anpassungen am Eindeckrahmen oder Innenfutter nötig werden.",
   },
   {
     question: "Welches Modell ist besser – GGL, GGU oder GPU?",
@@ -152,7 +152,7 @@ const faqItems = [
 const PAGE_URL = "https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum";
 const PAGE_IMAGE = "https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp";
 // Letzte inhaltliche Änderung laut freigegebener Datumstabelle (E2, SEO-Plan) – nie das Builddatum.
-const DATE_MODIFIED = "2026-08-30";
+const DATE_MODIFIED = "2026-08-30T00:00:00+02:00";
 
 const pageSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -176,13 +176,13 @@ const pageSchema = JSON.stringify({
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.rex-bedachung.de/" },
         { "@type": "ListItem", "position": 2, "name": "Dachfenster Bochum", "item": "https://www.rex-bedachung.de/dachfenster-bochum" },
-        { "@type": "ListItem", "position": 3, "name": "Velux Dachfenster Austausch Bochum", "item": PAGE_URL },
+        { "@type": "ListItem", "position": 3, "name": "VELUX Dachfenster Austausch Bochum", "item": PAGE_URL },
       ],
     },
     {
       "@type": "Service",
       "@id": `${PAGE_URL}#service`,
-      "name": "Velux Dachfenster Austausch Bochum",
+      "name": "VELUX Dachfenster Austausch Bochum",
       "provider": { "@id": "https://www.rex-bedachung.de/#organization" },
       "areaServed": [
         { "@type": "City", "name": "Bochum" },
@@ -218,8 +218,8 @@ const pageSchema = JSON.stringify({
     {
       "@type": "HowTo",
       "@id": `${PAGE_URL}#howto`,
-      "name": "Velux Dachfenster Austausch in Bochum – Ablauf von Aufmaß bis Abnahme",
-      "description": "Rex Bedachungs GmbH erklärt den vollständigen Ablauf eines Velux Dachfenster-Austauschs in Bochum in 7 Schritten.",
+      "name": "VELUX Dachfenster Austausch in Bochum – Ablauf von Aufmaß bis Abnahme",
+      "description": "Rex Bedachungs GmbH erklärt den vollständigen Ablauf eines VELUX Dachfenster-Austauschs in Bochum in 7 Schritten.",
       "totalTime": "PT8H",
       "estimatedCost": {
         "@type": "MonetaryAmount",
@@ -228,10 +228,10 @@ const pageSchema = JSON.stringify({
       },
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Vor-Ort-Termin und Aufmaß", "text": "Kostenlose Bestandsaufnahme vor Ort in Bochum – Fenstertyp, Dachsituation, genaue Maße und Zugänglichkeit." },
-        { "@type": "HowToStep", "position": 2, "name": "Modellauswahl und Beratung", "text": "Gemeinsame Auswahl des passenden Velux Modells (GGL, GGU, GPU oder Integra)." },
+        { "@type": "HowToStep", "position": 2, "name": "Modellauswahl und Beratung", "text": "Gemeinsame Auswahl des passenden VELUX Modells (GGL, GGU, GPU oder Integra)." },
         { "@type": "HowToStep", "position": 3, "name": "Angebot und Terminplanung", "text": "Transparentes Angebot mit vollständiger Leistungsaufstellung." },
         { "@type": "HowToStep", "position": 4, "name": "Ausbau des alten Dachfensters", "text": "Fachgerechter Rückbau mit Schutzmaßnahmen für Wohnraum und Dachaufbau." },
-        { "@type": "HowToStep", "position": 5, "name": "Einbau des neuen Velux Fensters", "text": "Montage, Eindeckrahmen, Dämmkragen und vollständige Abdichtung aller Anschlüsse." },
+        { "@type": "HowToStep", "position": 5, "name": "Einbau des neuen VELUX Fensters", "text": "Montage, Eindeckrahmen, Dämmkragen und vollständige Abdichtung aller Anschlüsse." },
         { "@type": "HowToStep", "position": 6, "name": "Innenarbeiten und Anschlussdetails", "text": "Innenfutter, Laibung und Nacharbeiten passgenau zum Bestand." },
         { "@type": "HowToStep", "position": 7, "name": "Funktionsprüfung und Abnahme", "text": "Gemeinsame Abnahme: Öffnung, Schließung, Dichtheit und optische Kontrolle." },
       ],
@@ -251,14 +251,14 @@ export default function VeluxAustausch() {
           name="description"
           content="Altes Dachfenster raus, neues rein – meist an einem Arbeitstag. Verglasung, Eindeckrahmen und Förderprüfung inklusive. Autorisierter VELUX-Partner."
         />
-        <meta property="og:title" content="Velux Dachfenster Austausch Bochum | Rex Bedachungs GmbH" />
+        <meta property="og:title" content="VELUX Dachfenster Austausch Bochum | Rex Bedachungs GmbH" />
         <meta property="og:description" content="VELUX Dachfenster austauschen in Bochum: GGL, GGU, GPU & Integra. Ab 1.323 € inkl. 19 % MwSt. und Einbau, kostenloser Aufmaß-Service. Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
         <meta property="og:url" content="https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum" />
         <meta property="og:image" content="https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp" />
         <meta property="og:site_name" content="Rex Bedachungs GmbH" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Velux Dachfenster Austausch Bochum | Rex Bedachungs GmbH" />
-        <meta name="twitter:description" content="Velux Dachfenster Austausch Bochum ✓ GGL, GGU, GPU & Integra ✓ Ab 1.323 € inkl. MwSt. ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
+        <meta name="twitter:title" content="VELUX Dachfenster Austausch Bochum | Rex Bedachungs GmbH" />
+        <meta name="twitter:description" content="VELUX Dachfenster Austausch Bochum ✓ GGL, GGU, GPU & Integra ✓ Ab 1.323 € inkl. MwSt. ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
         <meta name="twitter:image" content="https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp" />
         <link rel="canonical" href="https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum" />
         <script type="application/ld+json">{pageSchema}</script>
@@ -269,7 +269,7 @@ export default function VeluxAustausch() {
       <Breadcrumb items={[
         { label: "Startseite", href: "/" },
         { label: "Dachfenster Bochum", href: "/dachfenster-bochum" },
-        { label: "Velux Dachfenster Austausch" }
+        { label: "VELUX Dachfenster Austausch" }
       ]} />
 
       {/* ── Hero ── */}
@@ -294,10 +294,10 @@ export default function VeluxAustausch() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30" aria-hidden="true" />
         <div className="relative z-10 max-w-7xl mx-auto">
           <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4 max-w-3xl" data-testid="heading-hero">
-            Velux Dachfenster Austausch in Bochum – fachgerecht erneuern lassen
+            VELUX Dachfenster Austausch in Bochum – fachgerecht erneuern lassen
           </h1>
           <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-xl" data-testid="text-hero-subtitle">
-            Austausch alter Velux Dachfenster in Bochum – inklusive Beratung, Aufmaß, Ausbau, Einbau und sauberer Abnahme
+            Austausch alter VELUX Dachfenster in Bochum – inklusive Beratung, Aufmaß, Ausbau, Einbau und sauberer Abnahme
           </p>
           <div className="flex flex-wrap gap-3 mb-8">
             <Button
@@ -368,7 +368,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-background" data-testid="section-symptome">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-foreground" data-testid="heading-symptome">
-            Wann sich ein Velux Dachfenster Austausch lohnt
+            Wann sich ein VELUX Dachfenster Austausch lohnt
           </h2>
           <p className="text-muted-foreground text-center mb-10 max-w-3xl mx-auto" data-testid="text-symptome-intro">
             Viele Dachfenster in Bochumer Bestandsgebäuden sind 20–30 Jahre alt. Ab diesem Alter lohnt sich der Austausch meist mehr als eine Reparatur – energetisch und wirtschaftlich.
@@ -396,10 +396,10 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-modelle">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-foreground" data-testid="heading-modelle">
-            Velux Modelle im Vergleich – GGL, GGU, GPU und Integra
+            VELUX Modelle im Vergleich – GGL, GGU, GPU und Integra
           </h2>
           <p className="text-muted-foreground text-center mb-10 max-w-3xl mx-auto" data-testid="text-modelle-intro">
-            Rex Bedachungs GmbH berät Sie in Bochum zu allen aktuellen Velux Modellen und empfiehlt das passende Fenster für Ihre Dachsituation und Ihren Bedarf.
+            Rex Bedachungs GmbH berät Sie in Bochum zu allen aktuellen VELUX Modellen und empfiehlt das passende Fenster für Ihre Dachsituation und Ihren Bedarf.
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {modelCards.map((m) => (
@@ -450,7 +450,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-background" data-testid="section-preise">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-foreground" data-testid="heading-preise">
-            Was kostet ein Velux Dachfenster Austausch in Bochum?
+            Was kostet ein VELUX Dachfenster Austausch in Bochum?
           </h2>
           <p className="text-muted-foreground text-center mb-10 max-w-3xl mx-auto" data-testid="text-preise-intro">
             Rex Bedachungs GmbH nennt realistische Preisrahmen – kein verbindlicher Preis ohne Aufmaß, aber echte Orientierung für Ihre Planung.
@@ -465,7 +465,7 @@ export default function VeluxAustausch() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />Velux GGL oder GGU</li>
+                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />VELUX GGL oder GGU</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />1:1 Austausch im Bestand</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />Eindeckrahmen erneuern</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />Dachanschlüsse</li>
@@ -502,7 +502,7 @@ export default function VeluxAustausch() {
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />Velux Integra elektrisch/solar</li>
+                  <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />VELUX Integra elektrisch/solar</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />Verkabelung und Steuerung</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />Smart-Home-Integration möglich</li>
                   <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />Dachanschlüsse</li>
@@ -536,7 +536,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-ablauf">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-foreground" data-testid="heading-ablauf">
-            So läuft der Velux Dachfenster Austausch ab – von Aufmaß bis Abnahme
+            So läuft der VELUX Dachfenster Austausch ab – von Aufmaß bis Abnahme
           </h2>
           <div className="space-y-6">
             {ablaufSteps.map((step, i) => (
@@ -558,7 +558,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-background" data-testid="section-dauer">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-8 text-foreground" data-testid="heading-dauer">
-            Wie lange dauert ein Velux Dachfensteraustausch?
+            Wie lange dauert ein VELUX Dachfensteraustausch?
           </h2>
           <div className="rounded-md border border-border p-8 bg-muted/40 flex gap-6 items-start" data-testid="box-dauer">
             <Clock className="w-10 h-10 text-primary shrink-0 mt-1" aria-hidden="true" />
@@ -573,7 +573,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-vergleich">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-foreground" data-testid="heading-vergleich">
-            Velux Dachfenster austauschen oder reparieren?
+            VELUX Dachfenster austauschen oder reparieren?
           </h2>
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             {/* Reparatur */}
@@ -663,7 +663,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-faq">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-foreground" data-testid="heading-faq">
-            Häufige Fragen zum Velux Dachfenster Austausch
+            Häufige Fragen zum VELUX Dachfenster Austausch
           </h2>
           <div className="space-y-3">
             {faqItems.map((item, i) => (
@@ -701,11 +701,11 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-background" data-testid="section-regionen">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-6 text-foreground" data-testid="heading-regionen">
-            Velux Dachfenster Austausch im gesamten Ruhrgebiet
+            VELUX Dachfenster Austausch im gesamten Ruhrgebiet
           </h2>
           <p className="text-muted-foreground leading-relaxed text-base md:text-lg flex items-center justify-center gap-2 flex-wrap" data-testid="text-regionen">
             <MapPin className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-            Rex Bedachungs GmbH tauscht Velux Dachfenster in Bochum, Herne, Castrop-Rauxel, Witten, Hattingen, Wattenscheid, Altenbochum, Ehrenfeld, Langendreer und dem gesamten Ruhrgebiet aus – termingerecht, zuverlässig und zu fairen Preisen.
+            Rex Bedachungs GmbH tauscht VELUX Dachfenster in Bochum, Herne, Castrop-Rauxel, Witten, Hattingen, Wattenscheid, Altenbochum, Ehrenfeld, Langendreer und dem gesamten Ruhrgebiet aus – termingerecht, zuverlässig und zu fairen Preisen.
           </p>
         </div>
       </section>
@@ -732,7 +732,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-cta">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 text-foreground" data-testid="heading-cta">
-            Jetzt Velux Dachfenster Austausch in Bochum anfragen
+            Jetzt VELUX Dachfenster Austausch in Bochum anfragen
           </h2>
           <p className="text-muted-foreground mb-8 text-base" data-testid="text-cta">
             Kostenloser Vor-Ort-Termin – wir melden uns zeitnah.

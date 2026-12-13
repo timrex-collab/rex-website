@@ -36,7 +36,7 @@ const vorteilCards = [
   {
     icon: <Shield className="w-8 h-8 text-primary" />,
     title: "Einbruchschutz durch stabile Lamellen",
-    text: "Die Aluminium-Lamellen des Velux Außenrollladens bieten zusätzlichen mechanischen Schutz gegen Einbruchversuche über das Dachfenster.",
+    text: "Die Aluminium-Lamellen des VELUX Außenrollladens bieten zusätzlichen mechanischen Schutz gegen Einbruchversuche über das Dachfenster.",
     testId: "card-vorteil-einbruch",
   },
   {
@@ -69,11 +69,11 @@ const ablaufSteps = [
 
 const faqItems = [
   {
-    question: "Was kostet ein Velux SSL Solar-Rollladen inkl. Montage in Bochum?",
+    question: "Was kostet ein VELUX SSL Solar-Rollladen inkl. Montage in Bochum?",
     answer: "Der Preis hängt von Fenstergröße, Fenstertyp, Bedienvariante und Einbausituation ab. Rex Bedachungs GmbH kommt kostenlos vor Ort, prüft die Situation und erstellt ein transparentes Angebot. Für eine erste Einschätzung reichen oft Fotos von Fenster und Typenschild.",
   },
   {
-    question: "Kann der SSL auf mein bestehendes Velux Fenster nachgerüstet werden?",
+    question: "Kann der SSL auf mein bestehendes VELUX Fenster nachgerüstet werden?",
     answer: "In den meisten Fällen ja \u2013 der SSL ist speziell für die Nachrüstung entwickelt und benötigt keinen Stromanschluss. Für ältere Fenster vor Mitte 2000 wird das Montageset ZOZ 253 benötigt. Rex Bedachungs GmbH prüft das kostenlos beim Aufmaß.",
   },
   {
@@ -93,7 +93,7 @@ const faqItems = [
 const PAGE_URL = "https://www.rex-bedachung.de/velux-dachfenster-rolllaeden-bochum";
 const PAGE_IMAGE = "https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp";
 // Letzte inhaltliche Änderung laut freigegebener Datumstabelle (E2, SEO-Plan) – nie das Builddatum.
-const DATE_MODIFIED = "2026-09-01";
+const DATE_MODIFIED = "2026-09-01T00:00:00+02:00";
 
 const pageSchema = JSON.stringify({
   "@context": "https://schema.org",
@@ -117,13 +117,13 @@ const pageSchema = JSON.stringify({
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://www.rex-bedachung.de/" },
         { "@type": "ListItem", "position": 2, "name": "Dachfenster Bochum", "item": "https://www.rex-bedachung.de/dachfenster-bochum" },
-        { "@type": "ListItem", "position": 3, "name": "Velux Außenrollladen Bochum", "item": PAGE_URL },
+        { "@type": "ListItem", "position": 3, "name": "VELUX Außenrollladen Bochum", "item": PAGE_URL },
       ],
     },
     {
       "@type": "Service",
       "@id": `${PAGE_URL}#service`,
-      "name": "Velux Außenrollladen Montage Bochum",
+      "name": "VELUX Außenrollladen Montage Bochum",
       "provider": { "@id": "https://www.rex-bedachung.de/#organization" },
       "areaServed": [
         { "@type": "City", "name": "Bochum" },
@@ -133,7 +133,7 @@ const pageSchema = JSON.stringify({
         { "@type": "City", "name": "Hattingen" },
         { "@type": "City", "name": "Gelsenkirchen" },
       ],
-      "description": "Montage und Nachrüstung von Velux Außenrollläden in Bochum – SSL Solar, SML Elektro, von innen montierbar, autorisierter VELUX-Partner.",
+      "description": "Montage und Nachrüstung von VELUX Außenrollläden in Bochum – SSL Solar, SML Elektro, von innen montierbar, autorisierter VELUX-Partner.",
     },
     {
       "@type": "FAQPage",
@@ -159,14 +159,14 @@ export default function VeluxRolllaeden() {
           name="description"
           content="Bis zu 94 % Hitzeschutz mit dem SSL Solar: kabellos, kein Stromanschluss, Montage von innen in rund 2 Stunden. Autorisierter VELUX-Partner in Bochum."
         />
-        <meta property="og:title" content="Velux Außenrollladen Bochum – SSL Solar nachrüsten | Rex Bedachungs GmbH" />
-        <meta property="og:description" content="Velux Außenrollladen Bochum ✓ SSL Solar kabellos nachrüsten ✓ Bis zu 94% Hitzeschutz ✓ Kein Stromanschluss nötig ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
+        <meta property="og:title" content="VELUX Außenrollladen Bochum – SSL Solar nachrüsten | Rex Bedachungs GmbH" />
+        <meta property="og:description" content="VELUX Außenrollladen Bochum ✓ SSL Solar kabellos nachrüsten ✓ Bis zu 94% Hitzeschutz ✓ Kein Stromanschluss nötig ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
         <meta property="og:image" content="https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp" />
         <meta property="og:site_name" content="Rex Bedachungs GmbH" />
         <meta property="og:url" content="https://www.rex-bedachung.de/velux-dachfenster-rolllaeden-bochum" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Velux Außenrollladen Bochum – SSL Solar nachrüsten | Rex Bedachungs GmbH" />
-        <meta name="twitter:description" content="Velux Außenrollladen Bochum ✓ SSL Solar kabellos nachrüsten ✓ Bis zu 94% Hitzeschutz ✓ Kein Stromanschluss nötig ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
+        <meta name="twitter:title" content="VELUX Außenrollladen Bochum – SSL Solar nachrüsten | Rex Bedachungs GmbH" />
+        <meta name="twitter:description" content="VELUX Außenrollladen Bochum ✓ SSL Solar kabellos nachrüsten ✓ Bis zu 94% Hitzeschutz ✓ Kein Stromanschluss nötig ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
         <meta name="twitter:image" content="https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp" />
         <link rel="canonical" href="https://www.rex-bedachung.de/velux-dachfenster-rolllaeden-bochum" />
         <script type="application/ld+json">{pageSchema}</script>
@@ -177,7 +177,7 @@ export default function VeluxRolllaeden() {
       <Breadcrumb items={[
         { label: "Startseite", href: "/" },
         { label: "Dachfenster Bochum", href: "/dachfenster-bochum" },
-        { label: "Velux Rollläden" }
+        { label: "VELUX Rollläden" }
       ]} />
 
       {/* ── Hero ── */}
@@ -202,7 +202,7 @@ export default function VeluxRolllaeden() {
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30" aria-hidden="true" />
         <div className="relative z-10 max-w-7xl mx-auto">
           <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4 max-w-3xl" data-testid="heading-hero">
-            Velux Au&szlig;enrollladen Bochum – SSL Solar nachr&uuml;sten
+            VELUX Au&szlig;enrollladen Bochum – SSL Solar nachr&uuml;sten
           </h1>
           <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-xl" data-testid="text-hero-subtitle">
             Bis zu 94 % Hitzeschutz, kabellos solar betrieben, von innen in ca. 2 Std. montierbar – Ihr VELUX-Partner in Bochum
@@ -239,7 +239,7 @@ export default function VeluxRolllaeden() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-einleitung">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-muted-foreground leading-relaxed text-base md:text-lg" data-testid="text-einleitung">
-            Im Sommer wird es unter dem Dach schnell unerträglich heiß – ein innenliegendes Rollo reicht oft nicht aus. Der Velux SSL Solar-Außenrollladen stoppt die Hitze bereits vor dem Glas und erreicht bis zu 94 % Hitzeschutz. Rex Bedachungs GmbH ist autorisierter VELUX-Partner in Bochum und rüstet den SSL kabellos nach – komplett von innen montiert, in ca. 2 Stunden pro Fenster, ohne Gerüst und ohne Elektriker.
+            Im Sommer wird es unter dem Dach schnell unerträglich heiß – ein innenliegendes Rollo reicht oft nicht aus. Der VELUX SSL Solar-Außenrollladen stoppt die Hitze bereits vor dem Glas und erreicht bis zu 94 % Hitzeschutz. Rex Bedachungs GmbH ist autorisierter VELUX-Partner in Bochum und rüstet den SSL kabellos nach – komplett von innen montiert, in ca. 2 Stunden pro Fenster, ohne Gerüst und ohne Elektriker.
           </p>
         </div>
       </section>
@@ -248,10 +248,10 @@ export default function VeluxRolllaeden() {
       <section className="py-16 px-4 bg-background" data-testid="section-vorteile">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-foreground" data-testid="heading-vorteile">
-            Warum ein Velux Au&szlig;enrollladen?
+            Warum ein VELUX Au&szlig;enrollladen?
           </h2>
           <p className="text-muted-foreground text-center mb-10 max-w-3xl mx-auto" data-testid="text-vorteile-intro">
-            Der Velux Außenrollladen bietet weit mehr als nur Sonnenschutz – von Hitzeschutz über Schallschutz bis zur smarten Steuerung per App.
+            Der VELUX Außenrollladen bietet weit mehr als nur Sonnenschutz – von Hitzeschutz über Schallschutz bis zur smarten Steuerung per App.
           </p>
           <div className="grid md:grid-cols-3 gap-6">
             {vorteilCards.map((v) => (
@@ -345,7 +345,7 @@ export default function VeluxRolllaeden() {
       <section className="py-16 px-4 bg-background" data-testid="section-preise">
         <div className="max-w-7xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-4 text-foreground" data-testid="heading-preise">
-            Was beeinflusst den Preis eines Velux Rollladens?
+            Was beeinflusst den Preis eines VELUX Rollladens?
           </h2>
           <p className="text-muted-foreground text-center mb-10 max-w-3xl mx-auto" data-testid="text-preise-intro">
             Pauschale Angaben sind bei Dachfenstern wenig aussagekräftig. Nach kostenlosem Aufmaß vor Ort erstellt Rex Bedachungs GmbH ein transparentes Angebot.
@@ -380,7 +380,7 @@ export default function VeluxRolllaeden() {
                 <CardTitle className="text-sm font-semibold">Fensteralter und Adapterset</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground text-sm leading-relaxed">Bei älteren Velux-Fenstern kann zusätzliches Montagezubehör erforderlich sein. Rex Bedachungs GmbH prüft dies kostenlos beim Aufmaß anhand von Typ und Seriennummer.</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">Bei älteren VELUX-Fenstern kann zusätzliches Montagezubehör erforderlich sein. Rex Bedachungs GmbH prüft dies kostenlos beim Aufmaß anhand von Typ und Seriennummer.</p>
               </CardContent>
             </Card>
           </div>
@@ -457,7 +457,7 @@ export default function VeluxRolllaeden() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-faq">
         <div className="max-w-3xl mx-auto">
           <h2 className="text-2xl md:text-3xl font-bold text-center mb-10 text-foreground" data-testid="heading-faq">
-            Häufige Fragen zum Velux Außenrollladen
+            Häufige Fragen zum VELUX Außenrollladen
           </h2>
           <div className="space-y-3">
             {faqItems.map((item, i) => (
@@ -495,11 +495,11 @@ export default function VeluxRolllaeden() {
       <section className="py-16 px-4 bg-background" data-testid="section-regionen">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-6 text-foreground" data-testid="heading-regionen">
-            Velux Au&szlig;enrollladen Montage im gesamten Ruhrgebiet
+            VELUX Au&szlig;enrollladen Montage im gesamten Ruhrgebiet
           </h2>
           <p className="text-muted-foreground leading-relaxed text-base md:text-lg flex items-center justify-center gap-2 flex-wrap" data-testid="text-regionen">
             <MapPin className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
-            Rex Bedachungs GmbH montiert Velux Außenrollläden in Bochum, Herne, Castrop-Rauxel, Witten, Hattingen, Wattenscheid, Altenbochum, Ehrenfeld, Langendreer und dem gesamten Ruhrgebiet – termingerecht, zuverlässig und zu fairen Preisen.
+            Rex Bedachungs GmbH montiert VELUX Außenrollläden in Bochum, Herne, Castrop-Rauxel, Witten, Hattingen, Wattenscheid, Altenbochum, Ehrenfeld, Langendreer und dem gesamten Ruhrgebiet – termingerecht, zuverlässig und zu fairen Preisen.
           </p>
         </div>
       </section>
@@ -526,7 +526,7 @@ export default function VeluxRolllaeden() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-cta">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 text-foreground" data-testid="heading-cta">
-            Jetzt Velux Au&szlig;enrollladen in Bochum nachr&uuml;sten
+            Jetzt VELUX Au&szlig;enrollladen in Bochum nachr&uuml;sten
           </h2>
           <p className="text-muted-foreground mb-8 text-base" data-testid="text-cta">
             Kostenloser Vor-Ort-Termin – wir melden uns zeitnah.
