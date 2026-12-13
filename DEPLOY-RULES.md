@@ -782,6 +782,35 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 >   zeigt der Rechner ab 01.01.2027 keinen §35c-Betrag (siehe Stand 06.12.2026).
 > - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
 > Offen: wie Stand 04.12.2026.
+>
+> **Stand 11.12.2026 (nach PR #139, P1 Abmahn-Sofortpaket):**
+> - **Grundlage:** Abmahn-Audit vom 09.12.2026 (`ABMAHN-AUDIT-2026-12.md`, mit diesem Doku-PR im Root). #139 setzt
+>   **P1-a** (Impressum), **P1-c** (Bewertungen `/kontakt`, Garantie) und **P1-d** (Roto) um: Befunde I-1 bis I-6, S-1,
+>   S-2, W-5, W-13, M-1. Impressum in Standardformulierung **ohne Anwaltsprüfung, auf Entscheidung von Tim**.
+> - **#139:** Netlify `published_at` **11.12.2026 00:00:16 MEZ** (Merge 10.12.2026 23:59:34 MEZ). Die `lastmod` 2026-12-11
+>   der vier Seiten passt damit zum tatsächlichen Livegang, keine Korrektur nötig. IndexNow #107: 4 URLs (`/`,
+>   `/dachfenster-bochum`, `/dachreparatur-bochum`, `/kontakt`), HTTP 200. `/impressum` steht nicht in der Sitemap.
+> - **Live-Stichprobe (11.12.2026, Chromium):** `/impressum`: kein `ec.europa.eu/consumers/odr`-Link und kein OS-Text,
+>   „§ 5 DDG“, kein TMG; „Gesetzliche Berufsbezeichnung: Dachdeckermeister (verliehen in der Bundesrepublik Deutschland) –
+>   Tim Rex“; HWK Dortmund mit Anschrift; HwO-Link `gesetze-im-internet.de/hwo/` erreichbar (HTTP 200); „Wir sind weder
+>   bereit noch verpflichtet …“; § 18 Abs. 2 MStV vorhanden. `/kontakt`: Zitat „Anke“ wortgleich mit der Startseite,
+>   Quelle „Google-Bewertung“, § 5b-Hinweis („Die Bewertungen stammen aus unserem Google-Unternehmensprofil. Wir prüfen
+>   sie nicht selbst …“). `/dachreparatur-bochum`: kein „Garantie“ mehr im Seitentext. Volltext aller 30 Sitemap-URLs
+>   sowie `llms.txt` und `llms-full.txt`: kein „Roto Fachbetrieb/Spezialist“, kein „TMG“. Roto steht nur noch als
+>   Leistung („Wir bauen auch Roto-Dachfenster ein“, „VELUX und Roto Dachfenstern“ auf `/dachsanierung-bochum`).
+> - **Offen aus dem Audit:** **P1-b** Preisangaben (W-1, W-2), **P1-e** KI-Bilder (B-1, Tim besorgt Ersatzfotos),
+>   P2 und P3 laut Audit §13.
+> **Nächstes 48-h-Fenster:** ab **So 13.12.2026 00:00:17 MEZ** (48 h nach `published_at` von #139).
+> **Reihenfolge (Tim, 10.12.2026):**
+> 1. **P1-b Preiskorrektur** (frühestens im Fenster oben).
+> 2. **Folgepaket Schema** (inkl. VELUX-Schreibweise; `creator` Förder-Seite, `foundingYear` → `foundingDate`,
+>    Datumsformat).
+> 3. **P1-e KI-Bilder**, sobald die Ersatzfotos vorliegen.
+> 4. **§35c-Paket** mit Vorrang, sobald das JStG 2026 verkündet ist (Bundesrat voraussichtlich 18.12.2026).
+> 5. **Januar 2027:** #137 S5d-1, S5d-2, P2-Punkte des Audits.
+> **Wiedervorlagen:**
+> - **§35c-Paket** nach Verkündung des JStG 2026 im BGBl; bis dahin zeigt der Rechner ab 01.01.2027 keinen §35c-Betrag.
+> - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -863,6 +892,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **S3b Kontrast im Preisrechner** | Nur Farbklassen (plus `aria-label` am Entfernen-Knopf), Logik unverändert. `VeluxPreisrechner`: inaktive Schritte `text-slate-400` → `600` (2,34 → 6,9 : 1), Hinweistexte, „(optional)“, Uw-Werte, Material/Einbau, Pflichtfeld-, Foto- und Datenschutzhinweis `text-slate-400` → `500` (2,56 → 4,76 : 1), Regelstand → `600`, Preise in Rollladen-/Rollo-Knöpfen `opacity-70` → `90`. `VeluxPreisrechnerBochum`: THERMO-Kachel `bg-slate-50` statt `opacity-70`, Quellenhinweis `text-slate-500`. `Home.tsx`: Überschrift „Bewertungen auf Google“. `sitemap.xml`: `/` auf 2026-12-03 | ✅ live (PR #132, gemergt 04.12.2026 15:39:50 MEZ per Squash, `218630a`; Stufe A, 4 Dateien; Gate eingehalten: **73 h 46 min** nach #130 (#131 war reine Doku); Netlify `6b12d0b8…`, `commit_ref 218630a`, `published_at 15:40:29 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 785/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #101: 1 URL, HTTP 200; Checks-Lauf #162 grün; Prerender-Check #45 grün im ersten Versuch; Live-Stichprobe Kontrast min. 4,55 : 1) — **Merge durch Tim** |
 | **P-BEG Förder-Prüffrist** | `funding.ts`: `RULES.beg.lastReviewedAt` 2026-12-01, `validThrough` 2026-12-31 → 2027-03-31 nach Primärquellenprüfung (Richtlinie BEG EM 17.08.2026, BAnz AT 27.08.2026 B1; BAFA-Infoblatt 11.1); `RULES.tax35c` unverändert (31.12.2026, JStG 2026). `estimate:check`: abgelaufene Frist warnt nur (F5 a); `mcp-check` + neu `velux-reference-date.ts`: Goldwerte am letzten gültigen Tag. `llms*.txt`: Stand-Zeile Förderabschnitt. `FOERDER-WIEDERVORLAGE-2026-12.md` (Root-Doku, mitgezählt). Sichtbar nur „geprüft am 01.12.2026“; kein Preis, kein Förderbetrag geändert | ✅ live (PR #133, gemergt 06.12.2026 23:06:53 MEZ per Squash, `afe4521`; Stufe B, 7 Dateien; Gate eingehalten: **55 h 27 min** nach #132 (#135 war reine Doku); Netlify `6b15dc7f…`, `commit_ref afe4521`, `published_at 23:07:37 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 789/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #103: 0 URLs (Sitemap unverändert); Checks-Lauf #166 grün; Prerender-Check #46 grün im ersten Versuch; Live-Stichprobe: Beträge unverändert) — **Merge durch Tim** |
 | **S5c Schema** | Je ein Seiten-`@graph` auf `VeluxAustausch` (WebPage, BreadcrumbList, Service, FAQPage, HowTo), `VeluxRolllaeden` (WebPage, BreadcrumbList, Service, FAQPage) und `WannLohntSichDachsanierung` (WebPage, BreadcrumbList, FAQPage, Article); Werte unverändert übernommen, `Offer`/`MonetaryAmount` auf VELUX-Austausch unverändert, `provider` nur als Verweis auf `#organization`. `dateModified` 2026-08-30 / 2026-09-01 / 2026-12-01. `OrganizationSchema.tsx`: `creator` des `#primaryimage` als `Organization` (GSC-Befund „Ungültiger Objekttyp für creator“), Organisationsknoten unverändert. `sitemap.xml`: `lastmod` der drei Seiten 2026-12-08. Sichtbarer Inhalt unverändert | ✅ live (PR #134, gemergt 08.12.2026 23:57:26 MEZ per Squash, `7e25a56`; Stufe B, 5 Dateien; Gate eingehalten: **48 h 50 min** nach #133 (#136 war reine Doku); Netlify `6b188b58…`, `commit_ref 7e25a56`, `published_at 23:58:07 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 791/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #105: 3 URLs, HTTP 200; Checks-Lauf #172 grün; Prerender-Check #47 grün im ersten Versuch; Live-Stichprobe: JSON-LD live = Preview) — **Merge durch Tim** |
+| **P1 Abmahn-Sofortpaket** | Umsetzung P1-a/c/d aus `ABMAHN-AUDIT-2026-12.md`. `Impressum.tsx`: OS-Abschnitt/Link gestrichen (S-1), § 5 DDG statt TMG (I-3), gesetzliche Berufsbezeichnung Dachdeckermeister – Tim Rex (I-2), HWK Dortmund mit Anschrift (I-4), HwO mit Link (I-1), VSBG „weder bereit noch verpflichtet“ (S-2), § 18 Abs. 2 MStV (I-5), Haftungs-/Urheberrechtstext ohne Normzitate gekürzt (I-6); Standardformulierung ohne Anwaltsprüfung (Entscheidung Tim). `Contact.tsx`: Anke-Zitat wortgleich zur Startseite, Quelle, § 5b-Hinweis (W-13). `Dachreparatur.tsx`: „und mit Garantie“ gestrichen (W-5). `Home.tsx`, `DachfensterBochum.tsx`: kein Roto-Fachbetriebs-/Spezialistenstatus (M-1). `sitemap.xml`: `lastmod` 2026-12-11 für `/`, `/kontakt`, `/dachreparatur-bochum`, `/dachfenster-bochum` | ✅ live (PR #139, gemergt 10.12.2026 23:59:34 MEZ per Squash, `fe0972a`; Stufe A, 6 Dateien; Gate eingehalten: **48 h 2 min** nach #134 (#138 war reine Doku); Netlify `6b1b2ed8…`, `commit_ref fe0972a`, `published_at` 11.12.2026 **00:00:16 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 793/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #107: 4 URLs, HTTP 200; Checks-Lauf #177 grün; Prerender-Check #48 grün im ersten Versuch; Live-Stichprobe bestanden) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
