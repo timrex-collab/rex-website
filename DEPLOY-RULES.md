@@ -811,6 +811,42 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > **Wiedervorlagen:**
 > - **§35c-Paket** nach Verkündung des JStG 2026 im BGBl; bis dahin zeigt der Rechner ab 01.01.2027 keinen §35c-Betrag.
 > - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
+>
+> **Stand 13.12.2026 (nach PR #140, P1-b Preiskorrektur):**
+> - **#140:** Audit **W-1** und **W-2** umgesetzt (Korrektur bestehender Preisangaben, keine neue Preisangabe).
+>   VELUX-Austausch „ab 1.323 € inkl. 19 % MwSt.“ statt „ab 1.000 €“ (Text, FAQ, Meta/OG/Twitter, `Offer` 1323 EUR mit
+>   `PriceSpecification` `valueAddedTaxIncluded: true`, HowTo `estimatedCost` 1323); `/dachfenster-bochum` FAQ und Teaser
+>   1.323 € inkl. MwSt.; Preisrechner-Seite „ab ca. 2.100 € (inkl. 19 % MwSt.)“ statt „ab ca. 1.800 € netto“.
+>   Rechenweg aus `client/src/lib/velux`: GGL CK02 THERMO 1.112 € netto / 1.323 € brutto; GGU MK08 ENERGIE
+>   1.768 € netto / 2.104 € brutto.
+> - **Deploy:** Netlify `6b1e5ce5…`, `commit_ref 3ff538a`, `published_at` **13.12.2026 09:53:28 MEZ** (Merge 09:52:51 MEZ),
+>   `state ready`, `plugin_state success`, Prerender-Function vorhanden. **Gate eingehalten: 57 h 53 min** nach #139
+>   (`published_at` 11.12.2026 00:00:16 MEZ). `lastmod` 2026-12-13 der drei Seiten passt zum Livegang.
+> - **Doku #141** (`3648b1d`, 34 s nach #140 gemergt) erzeugte einen eigenen Production-Deploy `6b1e5d06…`
+>   (`published_at` 09:54:12 MEZ, „All files already uploaded“, kein geänderter Build-Inhalt). **Nicht gate-relevant**;
+>   das Fenster zählt ab #140.
+> - **CI:** Checks #181 und Prerender-Check #49 (sechs Kern-URLs, erster Versuch) auf `3ff538a` grün. Der Checks-Lauf #180 auf `3648b1d` wurde über die Concurrency-Gruppe
+>   abgebrochen, weil der später eingereihte Lauf zu `3ff538a` ihn ersetzte (Unterschied der beiden Commits: nur
+>   Root-Doku). IndexNow #109 (`3ff538a`): 3 URLs, HTTP 200; IndexNow #108 (`3648b1d`): 0 geänderte `lastmod`, kein Submit.
+> - **Live-Stichprobe (13.12.2026, Chromium):** `/velux-dachfenster-austausch-bochum`: „ab 1.323 € inkl. 19 % MwSt.“ in
+>   Einleitung, Preiskarte und FAQ, OG und Twitter mit 1.323 €; JSON-LD `price` 1323, `priceCurrency` EUR,
+>   `valueAddedTaxIncluded` true, `estimatedCost` 1323, FAQPage-Antwort mit 1.323 €; kein „1.000 €“ in Text oder JSON-LD.
+>   `/dachfenster-bochum`: FAQ (auch FAQPage) und Teaser mit 1.323 € inkl. MwSt., kein „1.000 €“. `/velux-preisrechner-bochum`:
+>   „ab ca. 2.100 € (inkl. 19 % MwSt.)“ in Text und FAQPage, kein „1.800 €“ und kein „netto“ als Preisangabe (einzige
+>   Fundstelle: Erklärtext „VELUX UVP 2026 netto“). Rechner live: GGL CK02 THERMO + EDW 2000 = 562 € Material, Einbau ab
+>   550 €, **ab 1.112 € netto, 211 € MwSt., ab 1.323 € brutto**.
+> - **Offen aus P1-b (Tim, Januar 2027):** Staffelwerte „ab ca. 1.500 € / 1.800 €“ auf VELUX-Austausch noch ohne
+>   MwSt.-Angabe; Spannen Reparatur, Rinne und Rollladen (netto) auf brutto umstellen (Audit F-4).
+> **Nächstes 48-h-Fenster:** ab **Di 15.12.2026 09:53:29 MEZ** (48 h nach `published_at` von #140).
+> **Reihenfolge:**
+> 1. **Folgepaket Schema** inkl. VELUX-Schreibweise (`creator` Förder-Seite, `foundingYear` → `foundingDate`,
+>    Datumsformat), frühestens im Fenster oben.
+> 2. **P1-e KI-Bilder**, sobald die Ersatzfotos von Tim vorliegen.
+> 3. **§35c-Paket** mit Vorrang, sobald das JStG 2026 verkündet ist (Bundesrat voraussichtlich 18.12.2026).
+> 4. **Januar 2027:** #137 S5d-1, S5d-2, Staffel-/Spannen-Paket (Rest P1-b), P2-Punkte des Audits.
+> **Wiedervorlagen:**
+> - **§35c-Paket** nach Verkündung des JStG 2026 im BGBl; bis dahin zeigt der Rechner ab 01.01.2027 keinen §35c-Betrag.
+> - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -893,6 +929,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **P-BEG Förder-Prüffrist** | `funding.ts`: `RULES.beg.lastReviewedAt` 2026-12-01, `validThrough` 2026-12-31 → 2027-03-31 nach Primärquellenprüfung (Richtlinie BEG EM 17.08.2026, BAnz AT 27.08.2026 B1; BAFA-Infoblatt 11.1); `RULES.tax35c` unverändert (31.12.2026, JStG 2026). `estimate:check`: abgelaufene Frist warnt nur (F5 a); `mcp-check` + neu `velux-reference-date.ts`: Goldwerte am letzten gültigen Tag. `llms*.txt`: Stand-Zeile Förderabschnitt. `FOERDER-WIEDERVORLAGE-2026-12.md` (Root-Doku, mitgezählt). Sichtbar nur „geprüft am 01.12.2026“; kein Preis, kein Förderbetrag geändert | ✅ live (PR #133, gemergt 06.12.2026 23:06:53 MEZ per Squash, `afe4521`; Stufe B, 7 Dateien; Gate eingehalten: **55 h 27 min** nach #132 (#135 war reine Doku); Netlify `6b15dc7f…`, `commit_ref afe4521`, `published_at 23:07:37 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 789/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #103: 0 URLs (Sitemap unverändert); Checks-Lauf #166 grün; Prerender-Check #46 grün im ersten Versuch; Live-Stichprobe: Beträge unverändert) — **Merge durch Tim** |
 | **S5c Schema** | Je ein Seiten-`@graph` auf `VeluxAustausch` (WebPage, BreadcrumbList, Service, FAQPage, HowTo), `VeluxRolllaeden` (WebPage, BreadcrumbList, Service, FAQPage) und `WannLohntSichDachsanierung` (WebPage, BreadcrumbList, FAQPage, Article); Werte unverändert übernommen, `Offer`/`MonetaryAmount` auf VELUX-Austausch unverändert, `provider` nur als Verweis auf `#organization`. `dateModified` 2026-08-30 / 2026-09-01 / 2026-12-01. `OrganizationSchema.tsx`: `creator` des `#primaryimage` als `Organization` (GSC-Befund „Ungültiger Objekttyp für creator“), Organisationsknoten unverändert. `sitemap.xml`: `lastmod` der drei Seiten 2026-12-08. Sichtbarer Inhalt unverändert | ✅ live (PR #134, gemergt 08.12.2026 23:57:26 MEZ per Squash, `7e25a56`; Stufe B, 5 Dateien; Gate eingehalten: **48 h 50 min** nach #133 (#136 war reine Doku); Netlify `6b188b58…`, `commit_ref 7e25a56`, `published_at 23:58:07 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 791/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #105: 3 URLs, HTTP 200; Checks-Lauf #172 grün; Prerender-Check #47 grün im ersten Versuch; Live-Stichprobe: JSON-LD live = Preview) — **Merge durch Tim** |
 | **P1 Abmahn-Sofortpaket** | Umsetzung P1-a/c/d aus `ABMAHN-AUDIT-2026-12.md`. `Impressum.tsx`: OS-Abschnitt/Link gestrichen (S-1), § 5 DDG statt TMG (I-3), gesetzliche Berufsbezeichnung Dachdeckermeister – Tim Rex (I-2), HWK Dortmund mit Anschrift (I-4), HwO mit Link (I-1), VSBG „weder bereit noch verpflichtet“ (S-2), § 18 Abs. 2 MStV (I-5), Haftungs-/Urheberrechtstext ohne Normzitate gekürzt (I-6); Standardformulierung ohne Anwaltsprüfung (Entscheidung Tim). `Contact.tsx`: Anke-Zitat wortgleich zur Startseite, Quelle, § 5b-Hinweis (W-13). `Dachreparatur.tsx`: „und mit Garantie“ gestrichen (W-5). `Home.tsx`, `DachfensterBochum.tsx`: kein Roto-Fachbetriebs-/Spezialistenstatus (M-1). `sitemap.xml`: `lastmod` 2026-12-11 für `/`, `/kontakt`, `/dachreparatur-bochum`, `/dachfenster-bochum` | ✅ live (PR #139, gemergt 10.12.2026 23:59:34 MEZ per Squash, `fe0972a`; Stufe A, 6 Dateien; Gate eingehalten: **48 h 2 min** nach #134 (#138 war reine Doku); Netlify `6b1b2ed8…`, `commit_ref fe0972a`, `published_at` 11.12.2026 **00:00:16 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 793/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #107: 4 URLs, HTTP 200; Checks-Lauf #177 grün; Prerender-Check #48 grün im ersten Versuch; Live-Stichprobe bestanden) — **Merge durch Tim** |
+| **P1-b Preiskorrektur** | Umsetzung W-1/W-2 aus `ABMAHN-AUDIT-2026-12.md`, Korrektur bestehender Preisangaben (keine neue Preisangabe). `VeluxAustausch.tsx`: „ab 1.000 €“ → „ab 1.323 € inkl. 19 % MwSt.“ in Einleitung, Preiskarte Standard, FAQ (inkl. FAQPage), Schema-`description`, OG/Twitter; `Offer.price` 1323 mit `PriceSpecification` `valueAddedTaxIncluded`, HowTo `estimatedCost` 1323. `DachfensterBochum.tsx`: FAQ und Teaser 1.323 € inkl. MwSt. `VeluxPreisrechnerBochum.tsx`: „ab ca. 1.800 € netto“ → „ab ca. 2.100 € (inkl. 19 % MwSt.)“ (Text + FAQ). Werte aus `client/src/lib/velux` (GGL CK02 THERMO 1.112/1.323 €, GGU MK08 ENERGIE 1.768/2.104 €). `sitemap.xml`: `lastmod` 2026-12-13 für die drei URLs. Offen (Januar 2027): Staffel „ab ca. 1.500/1.800 €“ ohne MwSt.-Angabe, Spannen Reparatur/Rinne/Rollladen netto → brutto | ✅ live (PR #140, gemergt 13.12.2026 09:52:51 MEZ per Squash, `3ff538a`; Stufe B, 4 Dateien; Gate eingehalten: **57 h 53 min** nach #139; Netlify `6b1e5ce5…`, `commit_ref 3ff538a`, `published_at` 13.12.2026 **09:53:28 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 794/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #109: 3 URLs, HTTP 200; Checks-Lauf #181 grün; Prerender-Check #49 grün im ersten Versuch; Live-Stichprobe bestanden, Rechner GGL CK02 THERMO = 1.323 € brutto. Doku #141 (`3648b1d`) danach als eigener Deploy `6b1e5d06…`, 09:54:12 MEZ, ohne geänderten Build-Inhalt, nicht gate-relevant) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
