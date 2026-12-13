@@ -121,7 +121,7 @@ const ablaufSteps = [
 const faqItems = [
   {
     question: "Was kostet der Austausch eines Velux Dachfensters in Bochum?",
-    answer: "Rex Bedachungs GmbH führt Velux Dachfenster-Austausch in Bochum ab 1.000 € inkl. Lieferung und Einbau durch – je nach Modell, Größe und notwendigen Nebenarbeiten. Nach kostenlosem Aufmaß erhalten Sie ein transparentes Angebot.",
+    answer: "Rex Bedachungs GmbH führt VELUX Dachfenster-Austausch in Bochum ab 1.323 € inkl. 19 % MwSt., Lieferung und Einbau durch (ohne Anfahrt und Gerüst) – je nach Modell, Größe und notwendigen Nebenarbeiten. Nach kostenlosem Aufmaß erhalten Sie ein transparentes Angebot.",
   },
   {
     question: "Wie lange dauert der Austausch?",
@@ -192,11 +192,17 @@ const pageSchema = JSON.stringify({
         { "@type": "City", "name": "Hattingen" },
         { "@type": "City", "name": "Gelsenkirchen" },
       ],
-      "description": "Velux Dachfenster Austausch in Bochum – GGL, GGU, GPU und Integra, ab 1.000 €, autorisierter VELUX-Partner, kostenlose Beratung und transparentes Angebot.",
+      "description": "VELUX Dachfenster Austausch in Bochum – GGL, GGU, GPU und Integra, ab 1.323 € inkl. 19 % MwSt., autorisierter VELUX-Partner, kostenlose Beratung und transparentes Angebot.",
       "offers": {
         "@type": "Offer",
         "priceCurrency": "EUR",
-        "price": "1000",
+        "price": "1323",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "price": "1323",
+          "priceCurrency": "EUR",
+          "valueAddedTaxIncluded": true,
+        },
         "availability": "https://schema.org/InStock",
       },
     },
@@ -218,7 +224,7 @@ const pageSchema = JSON.stringify({
       "estimatedCost": {
         "@type": "MonetaryAmount",
         "currency": "EUR",
-        "value": "1000",
+        "value": "1323",
       },
       "step": [
         { "@type": "HowToStep", "position": 1, "name": "Vor-Ort-Termin und Aufmaß", "text": "Kostenlose Bestandsaufnahme vor Ort in Bochum – Fenstertyp, Dachsituation, genaue Maße und Zugänglichkeit." },
@@ -246,13 +252,13 @@ export default function VeluxAustausch() {
           content="Altes Dachfenster raus, neues rein – meist an einem Arbeitstag. Verglasung, Eindeckrahmen und Förderprüfung inklusive. Autorisierter VELUX-Partner."
         />
         <meta property="og:title" content="Velux Dachfenster Austausch Bochum | Rex Bedachungs GmbH" />
-        <meta property="og:description" content="Velux Dachfenster austauschen in Bochum: GGL, GGU, GPU & Integra. Ab 1.000 € inkl. Einbau, kostenloser Aufmaß-Service. Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
+        <meta property="og:description" content="VELUX Dachfenster austauschen in Bochum: GGL, GGU, GPU & Integra. Ab 1.323 € inkl. 19 % MwSt. und Einbau, kostenloser Aufmaß-Service. Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
         <meta property="og:url" content="https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum" />
         <meta property="og:image" content="https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp" />
         <meta property="og:site_name" content="Rex Bedachungs GmbH" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Velux Dachfenster Austausch Bochum | Rex Bedachungs GmbH" />
-        <meta name="twitter:description" content="Velux Dachfenster Austausch Bochum ✓ GGL, GGU, GPU & Integra ✓ Ab 1.000 € ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
+        <meta name="twitter:description" content="Velux Dachfenster Austausch Bochum ✓ GGL, GGU, GPU & Integra ✓ Ab 1.323 € inkl. MwSt. ✓ Autorisierter VELUX-Partner – Rex Bedachungs GmbH." />
         <meta name="twitter:image" content="https://www.rex-bedachung.de/images/velux-dachfenster-einbau-bochum-fachbetrieb.webp" />
         <link rel="canonical" href="https://www.rex-bedachung.de/velux-dachfenster-austausch-bochum" />
         <script type="application/ld+json">{pageSchema}</script>
@@ -334,7 +340,7 @@ export default function VeluxAustausch() {
       <section className="py-16 px-4 bg-muted/40" data-testid="section-einleitung">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-muted-foreground leading-relaxed text-base md:text-lg" data-testid="text-einleitung">
-            Rex Bedachungs GmbH ist autorisierter VELUX-Partner in Bochum und tauscht Velux Dachfenster aller Modelle fachgerecht aus – im Bestand, ohne unnötige Nebenarbeiten, mit transparenter Kostenaufstellung ab 1.000 €. Ob GGL, GGU, GPU oder Integra: Wir beraten Sie kostenlos zum passenden Modell für Ihr Dach und Ihren Bedarf.
+            Rex Bedachungs GmbH ist autorisierter VELUX-Partner in Bochum und tauscht VELUX Dachfenster aller Modelle fachgerecht aus – im Bestand, ohne unnötige Nebenarbeiten, mit transparenter Kostenaufstellung ab 1.323 € inkl. 19 % MwSt. Ob GGL, GGU, GPU oder Integra: Wir beraten Sie kostenlos zum passenden Modell für Ihr Dach und Ihren Bedarf.
           </p>
         </div>
       </section>
@@ -454,8 +460,8 @@ export default function VeluxAustausch() {
             <Card className="border-blue-200 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-950/20" data-testid="card-preis-standard">
               <CardHeader>
                 <CardTitle className="text-lg">Standard-Austausch</CardTitle>
-                <p className="text-2xl font-bold text-foreground mt-2" data-testid="text-preis-standard">ab 1.000 &euro;</p>
-                <p className="text-sm text-muted-foreground">inkl. Lieferung und Einbau</p>
+                <p className="text-2xl font-bold text-foreground mt-2" data-testid="text-preis-standard">ab 1.323 &euro;</p>
+                <p className="text-sm text-muted-foreground">inkl. 19 % MwSt., Lieferung und Einbau</p>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
