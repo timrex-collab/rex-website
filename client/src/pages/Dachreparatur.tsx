@@ -501,10 +501,10 @@ export default function Dachreparatur() {
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
             {[
               "Einzelne Ziegel austauschen: ab niedrigem dreistelligem Bereich",
-              "Dachrinne partiell reparieren: ab ca. 150–300 €",
+              "Dachrinne partiell reparieren: ab ca. 180–360 € inkl. 19 % MwSt.",
               "Kaminanschluss erneuern: Preis nach Schadensumfang",
               "Sturmschaden-Reparatur: Preis nach Befund",
-              "Flachdach-Abdichtung (Einzelstelle): ab ca. 200–500 €",
+              "Flachdach-Abdichtung (Einzelstelle): ab ca. 240–600 € inkl. 19 % MwSt.",
               "Notsicherung bei akutem Schaden: Aufwand nach Einsatz",
             ].map((faktor, idx) => (
               <div key={idx} className="flex items-start gap-3 bg-card p-4 rounded-md border border-border">
