@@ -847,6 +847,39 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > **Wiedervorlagen:**
 > - **§35c-Paket** nach Verkündung des JStG 2026 im BGBl; bis dahin zeigt der Rechner ab 01.01.2027 keinen §35c-Betrag.
 > - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
+>
+> **Stand 15.12.2026 (nach PR #143, Folgepaket Schema):**
+> - **#143:** `creator` im `foerderung#primaryimage` als `Organization` (Name, URL, ohne `@id`) wie in #134;
+>   `OrganizationSchema.tsx` `foundingYear` → `foundingDate` (Wert „1984“ unverändert); `dateModified` auf
+>   VELUX-Austausch und VELUX-Rollläden im Format `YYYY-MM-DDT00:00:00+02:00` (Werte unverändert, Plan E-D2 aus #137);
+>   Markenschreibweise „Velux“ → „VELUX“ auf VELUX-Austausch (37×), VELUX-Rollläden (21×) und `/foerderung` (2×,
+>   WebPage-`description` und `og:description`). Dateinamen, URLs, Bildpfade und Code-Bezeichner unverändert.
+>   `lastmod` 2026-12-15 nur für die beiden VELUX-Seiten (geänderter sichtbarer Text); `/foerderung` ohne neues
+>   `lastmod` (nur Schema/OG; von Tim ohne diese Ergänzung gemergt).
+> - **Deploy:** Netlify `6b210886…`, `commit_ref 5658f4e`, `published_at` **15.12.2026 10:32:43 MEZ** (Merge 10:29:40 MEZ),
+>   `state ready`, `plugin_state success`, Prerender-Function vorhanden. **Gate eingehalten: 48 h 36 min** nach #140
+>   (`published_at` 13.12.2026 09:53:28 MEZ). `lastmod` 2026-12-15 passt zum Livegang.
+> - **Doku #142** (`dcf477c`) erzeugte am 13.12.2026 einen eigenen Production-Deploy `6b1e5f8b…` (`published_at`
+>   10:04:42 MEZ, „All files already uploaded“, kein geänderter Build-Inhalt). **Nicht gate-relevant.**
+> - **CI:** Checks #186 und Prerender-Check #50 auf `5658f4e` grün im ersten Versuch. IndexNow #111: 2 URLs
+>   (`/velux-dachfenster-austausch-bochum`, `/velux-dachfenster-rolllaeden-bochum`), HTTP 200.
+> - **Live-Stichprobe (15.12.2026, Chromium; `/`, beide VELUX-Seiten, `/foerderung`, `/kontakt`, `/dachfenster-bochum`):**
+>   JSON-LD und sichtbarer Text live identisch mit der Preview `deploy-preview-143`; keine doppelten `@id`.
+>   `/foerderung`: `creator` = `{"@type":"Organization","name":"Rex Bedachungs GmbH","url":"https://www.rex-bedachung.de"}`.
+>   `#organization`: `foundingDate` 1984, kein `foundingYear`. `dateModified` Austausch `2026-08-30T00:00:00+02:00`,
+>   Rollläden `2026-09-01T00:00:00+02:00`. Auf beiden VELUX-Seiten kein „Velux“ mehr im Seitentext.
+> - **Offen „Velux“ → „VELUX“ (Januar 2027, mit #137 bzw. S5d):** `DachfensterBochum.tsx` (5 sichtbare Stellen, Datei
+>   ist in #137), `References.tsx` (Referenztitel), `FAQ.tsx` (Kategoriename), `client/public/llms.txt` (4 Stellen).
+>   #137 hat keine Dateiüberschneidung mit #143 und ist weiter konfliktfrei.
+> **Nächstes 48-h-Fenster:** ab **Do 17.12.2026 10:32:44 MEZ** (48 h nach `published_at` von #143).
+> **Reihenfolge:**
+> 1. **P1-e KI-Bilder**, sobald die Ersatzfotos von Tim vorliegen.
+> 2. **§35c-Paket** mit Vorrang, sobald das JStG 2026 verkündet ist (Bundesrat voraussichtlich 18.12.2026).
+> 3. **Januar 2027:** #137 S5d-1, S5d-2, Staffel-/Spannen-Paket (Rest P1-b), VELUX-Schreibweise (Restliste oben),
+>    P2-Punkte des Audits.
+> **Wiedervorlagen:**
+> - **§35c-Paket** nach Verkündung des JStG 2026 im BGBl; bis dahin zeigt der Rechner ab 01.01.2027 keinen §35c-Betrag.
+> - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -930,6 +963,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **S5c Schema** | Je ein Seiten-`@graph` auf `VeluxAustausch` (WebPage, BreadcrumbList, Service, FAQPage, HowTo), `VeluxRolllaeden` (WebPage, BreadcrumbList, Service, FAQPage) und `WannLohntSichDachsanierung` (WebPage, BreadcrumbList, FAQPage, Article); Werte unverändert übernommen, `Offer`/`MonetaryAmount` auf VELUX-Austausch unverändert, `provider` nur als Verweis auf `#organization`. `dateModified` 2026-08-30 / 2026-09-01 / 2026-12-01. `OrganizationSchema.tsx`: `creator` des `#primaryimage` als `Organization` (GSC-Befund „Ungültiger Objekttyp für creator“), Organisationsknoten unverändert. `sitemap.xml`: `lastmod` der drei Seiten 2026-12-08. Sichtbarer Inhalt unverändert | ✅ live (PR #134, gemergt 08.12.2026 23:57:26 MEZ per Squash, `7e25a56`; Stufe B, 5 Dateien; Gate eingehalten: **48 h 50 min** nach #133 (#136 war reine Doku); Netlify `6b188b58…`, `commit_ref 7e25a56`, `published_at 23:58:07 MEZ`, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 791/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #105: 3 URLs, HTTP 200; Checks-Lauf #172 grün; Prerender-Check #47 grün im ersten Versuch; Live-Stichprobe: JSON-LD live = Preview) — **Merge durch Tim** |
 | **P1 Abmahn-Sofortpaket** | Umsetzung P1-a/c/d aus `ABMAHN-AUDIT-2026-12.md`. `Impressum.tsx`: OS-Abschnitt/Link gestrichen (S-1), § 5 DDG statt TMG (I-3), gesetzliche Berufsbezeichnung Dachdeckermeister – Tim Rex (I-2), HWK Dortmund mit Anschrift (I-4), HwO mit Link (I-1), VSBG „weder bereit noch verpflichtet“ (S-2), § 18 Abs. 2 MStV (I-5), Haftungs-/Urheberrechtstext ohne Normzitate gekürzt (I-6); Standardformulierung ohne Anwaltsprüfung (Entscheidung Tim). `Contact.tsx`: Anke-Zitat wortgleich zur Startseite, Quelle, § 5b-Hinweis (W-13). `Dachreparatur.tsx`: „und mit Garantie“ gestrichen (W-5). `Home.tsx`, `DachfensterBochum.tsx`: kein Roto-Fachbetriebs-/Spezialistenstatus (M-1). `sitemap.xml`: `lastmod` 2026-12-11 für `/`, `/kontakt`, `/dachreparatur-bochum`, `/dachfenster-bochum` | ✅ live (PR #139, gemergt 10.12.2026 23:59:34 MEZ per Squash, `fe0972a`; Stufe A, 6 Dateien; Gate eingehalten: **48 h 2 min** nach #134 (#138 war reine Doku); Netlify `6b1b2ed8…`, `commit_ref fe0972a`, `published_at` 11.12.2026 **00:00:16 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 793/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #107: 4 URLs, HTTP 200; Checks-Lauf #177 grün; Prerender-Check #48 grün im ersten Versuch; Live-Stichprobe bestanden) — **Merge durch Tim** |
 | **P1-b Preiskorrektur** | Umsetzung W-1/W-2 aus `ABMAHN-AUDIT-2026-12.md`, Korrektur bestehender Preisangaben (keine neue Preisangabe). `VeluxAustausch.tsx`: „ab 1.000 €“ → „ab 1.323 € inkl. 19 % MwSt.“ in Einleitung, Preiskarte Standard, FAQ (inkl. FAQPage), Schema-`description`, OG/Twitter; `Offer.price` 1323 mit `PriceSpecification` `valueAddedTaxIncluded`, HowTo `estimatedCost` 1323. `DachfensterBochum.tsx`: FAQ und Teaser 1.323 € inkl. MwSt. `VeluxPreisrechnerBochum.tsx`: „ab ca. 1.800 € netto“ → „ab ca. 2.100 € (inkl. 19 % MwSt.)“ (Text + FAQ). Werte aus `client/src/lib/velux` (GGL CK02 THERMO 1.112/1.323 €, GGU MK08 ENERGIE 1.768/2.104 €). `sitemap.xml`: `lastmod` 2026-12-13 für die drei URLs. Offen (Januar 2027): Staffel „ab ca. 1.500/1.800 €“ ohne MwSt.-Angabe, Spannen Reparatur/Rinne/Rollladen netto → brutto | ✅ live (PR #140, gemergt 13.12.2026 09:52:51 MEZ per Squash, `3ff538a`; Stufe B, 4 Dateien; Gate eingehalten: **57 h 53 min** nach #139; Netlify `6b1e5ce5…`, `commit_ref 3ff538a`, `published_at` 13.12.2026 **09:53:28 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 794/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #109: 3 URLs, HTTP 200; Checks-Lauf #181 grün; Prerender-Check #49 grün im ersten Versuch; Live-Stichprobe bestanden, Rechner GGL CK02 THERMO = 1.323 € brutto. Doku #141 (`3648b1d`) danach als eigener Deploy `6b1e5d06…`, 09:54:12 MEZ, ohne geänderten Build-Inhalt, nicht gate-relevant) — **Merge durch Tim** |
+| **Folgepaket Schema** | `Foerderung.tsx`: `creator` im `#primaryimage` als `Organization` (Name, URL) wie #134. `OrganizationSchema.tsx`: `foundingYear` → `foundingDate` (1984). `VeluxAustausch.tsx`, `VeluxRolllaeden.tsx`: `dateModified` als `YYYY-MM-DDT00:00:00+02:00` (Werte unverändert); Markenschreibweise „Velux“ → „VELUX“ (Text, FAQ/FAQPage, HowTo, Breadcrumb, Service, OG/Twitter), außerdem 2× auf `/foerderung` (Schema-`description`, `og:description`). `sitemap.xml`: `lastmod` 2026-12-15 für die beiden VELUX-Seiten | ✅ live (PR #143, gemergt 15.12.2026 10:29:40 MEZ per Squash, `5658f4e`; Stufe B, 5 Dateien; Gate eingehalten: **48 h 36 min** nach #140 (#141, #142 waren reine Doku); Netlify `6b210886…`, `commit_ref 5658f4e`, `published_at` 15.12.2026 **10:32:43 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 797/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #111: 2 URLs, HTTP 200; Checks-Lauf #186 grün; Prerender-Check #50 grün im ersten Versuch; Live-Stichprobe: JSON-LD live = Preview) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
