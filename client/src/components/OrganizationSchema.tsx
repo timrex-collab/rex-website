@@ -22,7 +22,7 @@ export default function OrganizationSchema() {
         "logo": { "@id": "https://www.rex-bedachung.de/#logo" },
         "image": { "@id": "https://www.rex-bedachung.de/#primaryimage" },
         "description": "Rex Bedachungs GmbH ist ein Dachdecker-Meisterbetrieb in Bochum mit über 40 Jahren Erfahrung. Spezialisiert auf Steildach, Flachdach, Dachfenster (VELUX), Bauklempnerei, Dachreparatur und Dachwartung.",
-        "foundingYear": "1984",
+        "foundingDate": "1984",
         "telephone": "+49-234-583100",
         "faxNumber": "+49-234-583137",
         "email": "info@rex-bedachung.de",

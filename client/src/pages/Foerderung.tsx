@@ -303,7 +303,7 @@ const schemaJson = JSON.stringify({
       "@id": "https://www.rex-bedachung.de/foerderung#article",
       "headline": "BAFA & KfW Förderung für Dacharbeiten in Bochum",
       "name": "BAFA & KfW Förderung für Dachsanierung Bochum",
-      "description": "Staatliche Förderung für Dachsanierung und Velux-Dachfenster bei Rex Bedachungs GmbH Bochum",
+      "description": "Staatliche Förderung für Dachsanierung und VELUX-Dachfenster bei Rex Bedachungs GmbH Bochum",
       "url": "https://www.rex-bedachung.de/foerderung",
       "author": { "@id": "https://www.rex-bedachung.de/#author" },
       "publisher": { "@id": "https://www.rex-bedachung.de/#organization" },
@@ -319,7 +319,13 @@ const schemaJson = JSON.stringify({
       "caption": "Geförderte Dachsanierung in Bochum – Rex Bedachungs GmbH",
       "creditText": "Rex Bedachungs GmbH",
       "copyrightNotice": "© Rex Bedachungs GmbH",
-      "creator": { "@id": "https://www.rex-bedachung.de/#organization" },
+      // Google-Bildmetadaten erwarten für creator den Typ Person oder Organization (wie #primaryimage
+      // in OrganizationSchema.tsx); der Verweis auf #organization (RoofingContractor) gilt als ungültig.
+      "creator": {
+        "@type": "Organization",
+        "name": "Rex Bedachungs GmbH",
+        "url": "https://www.rex-bedachung.de"
+      },
     },
     {
       "@type": "GovernmentService",
@@ -373,7 +379,7 @@ export default function Foerderung() {
         />
         <link rel="canonical" href="https://www.rex-bedachung.de/foerderung" />
         <meta property="og:title" content="BAFA & KfW Förderung Dachsanierung | Rex Bedachungs GmbH Bochum" />
-        <meta property="og:description" content="BEG-Reform 21.07.2026: 15 % Grundförderung, bis zu 10.500 € Zuschuss für Dachsanierung & Velux-Fenster. Wir begleiten Sie als Meisterbetrieb durch den Förderdschungel." />
+        <meta property="og:description" content="BEG-Reform 21.07.2026: 15 % Grundförderung, bis zu 10.500 € Zuschuss für Dachsanierung & VELUX-Fenster. Wir begleiten Sie als Meisterbetrieb durch den Förderdschungel." />
         <meta property="og:image" content="https://www.rex-bedachung.de/images/dach-hintergrund-rex-bedachung.webp" />
         <meta property="og:site_name" content="Rex Bedachungs GmbH" />
         <meta property="og:image:width" content="1200" />
