@@ -596,8 +596,9 @@ export default function DachsanierungBochum() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-2 text-sm text-muted-foreground">
-                  <p>20% der Kosten als Steuerermäßigung über 3 Jahre (7%/7%/6%)</p>
-                  <p>Maximal 40.000 € Steuerermäßigung auf bis zu 200.000 € Kosten</p>
+                  <p>Maßnahmenbeginn ab 2027: 15 % der Kosten als Steuerermäßigung über 3 Jahre (je 5 %)</p>
+                  <p>Maximal 30.000 € Steuerermäßigung auf bis zu 200.000 € Kosten; nicht, wenn das alte Bauteil die Mindestanforderungen schon erfüllte</p>
+                  <p>Vor 2027 begonnene Maßnahmen: bisherige Fassung (20 %, 7 %/7 %/6 %, max. 40.000 €)</p>
                   <p>Kein Energieberater nötig – aber nicht mit BAFA kombinierbar für dieselbe Maßnahme</p>
                   <p>Voraussetzung: Selbstgenutztes Eigentum, Gebäude älter als 10 Jahre</p>
                 </div>

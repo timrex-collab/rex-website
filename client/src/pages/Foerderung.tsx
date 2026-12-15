@@ -30,8 +30,8 @@ const grants = [
     provider: "Finanzamt (§ 35c EStG)",
     title: "Steuerbonus",
     description: "Energetische Sanierung direkt von der Steuer absetzen.",
-    amount: "20% der Kosten",
-    benefit: "Über 3 Jahre direkt von der Steuerschuld abziehbar.",
+    amount: "15 % der Kosten",
+    benefit: "Maßnahmenbeginn ab 2027: über 3 Jahre je 5 % von der Steuerschuld abziehbar, höchstens 30.000 € je Objekt.",
     tags: ["Ohne Energieberater", "Eigennutzung"],
   },
   {
@@ -120,7 +120,7 @@ const faqItems = [
   },
   {
     question: "Was ist der Unterschied zwischen BEG EM und §35c EStG?",
-    answer: "BEG EM ist ein direkter Zuschuss von 15 % (plus iSFP-Bonus auf den Kostenanteil über 30.000 €), der nach Maßnahmenende ausgezahlt wird. § 35c EStG ist eine Steuerermäßigung von 20 %, verteilt über drei Jahre, maximal 40.000 € je Objekt. Die BEG EM setzt einen Energieeffizienz-Experten und einen Antrag vor Vorhabenbeginn voraus. § 35c braucht keinen Antrag vorab, sondern eine Bescheinigung des Fachunternehmens; die Steuerermäßigung wirkt über drei Veranlagungszeiträume und setzt Selbstnutzung, ein Gebäude älter als 10 Jahre und eine ausreichende Steuerschuld voraus. Welcher Weg im Einzelfall günstiger ist, hängt von Kosten, iSFP und Steuersituation ab. § 35c kann nicht für dieselbe energetische Maßnahme parallel zur BEG-Förderung genutzt werden; für unterschiedliche Maßnahmen am selben Objekt sind verschiedene Förderwege möglich.",
+    answer: "BEG EM ist ein direkter Zuschuss von 15 % (plus iSFP-Bonus auf den Kostenanteil über 30.000 €), der nach Maßnahmenende ausgezahlt wird. § 35c EStG ist eine Steuerermäßigung von 15 % für Maßnahmen mit Beginn ab 2027, verteilt über drei Jahre (je 5 %), maximal 30.000 € je Objekt; für vor 2027 begonnene Maßnahmen gilt die bisherige Fassung mit 20 % und höchstens 40.000 €. Die BEG EM setzt einen Energieeffizienz-Experten und einen Antrag vor Vorhabenbeginn voraus. § 35c braucht keinen Antrag vorab, sondern eine Bescheinigung des Fachunternehmens; die Steuerermäßigung wirkt über drei Veranlagungszeiträume und setzt Selbstnutzung, ein Gebäude älter als 10 Jahre und eine ausreichende Steuerschuld voraus. Welcher Weg im Einzelfall günstiger ist, hängt von Kosten, iSFP und Steuersituation ab. § 35c kann nicht für dieselbe energetische Maßnahme parallel zur BEG-Förderung genutzt werden; für unterschiedliche Maßnahmen am selben Objekt sind verschiedene Förderwege möglich.",
   },
   {
     question: "Was zählt als vorzeitiger Maßnahmenbeginn?",
@@ -699,7 +699,7 @@ export default function Foerderung() {
             <div className="bg-blue-50 border border-blue-100 rounded-md p-8">
               <h3 className="text-2xl font-bold mb-4 text-blue-900">Steuervorteil nach § 35c EStG</h3>
               <p className="text-blue-800/70 mb-4 leading-relaxed">
-                Alternativ zur BAFA-Förderung kann die steuerliche Förderung nach § 35c EStG genutzt werden: 20 % der Sanierungskosten als Steuerermäßigung, verteilt über drei Jahre (7 % / 7 % / 6 %), maximal 40.000 € je Objekt. Welche der beiden Alternativen günstiger ist, hängt von Kosten, iSFP und Ihrer Steuersituation ab.
+                Alternativ zur BAFA-Förderung kann die steuerliche Förderung nach § 35c EStG genutzt werden: Für Maßnahmen mit Beginn ab 01.01.2027 sind das nach dem Jahressteuergesetz 2026 15 % der Sanierungskosten als Steuerermäßigung, verteilt über drei Jahre (je 5 %), maximal 30.000 € je Objekt. Ausgeschlossen ist die Ermäßigung, wenn das alte Bauteil die Mindestanforderungen schon erfüllte. Für vor 2027 begonnene Maßnahmen gilt die bisherige Fassung (20 %: 7 % / 7 % / 6 %, maximal 40.000 €); Übergangsfälle bitte steuerlich prüfen lassen. Welche der beiden Alternativen günstiger ist, hängt von Kosten, iSFP und Ihrer Steuersituation ab.
               </p>
               <p className="text-blue-800/70 mb-6 leading-relaxed text-sm">
                 § 35c kann nicht für dieselbe energetische Maßnahme parallel zur BEG-Förderung genutzt werden. Für unterschiedliche Maßnahmen am selben Objekt können verschiedene Förderwege getrennt geprüft werden – etwa Dachdämmung über BEG EM und Fassadendämmung über § 35c. Voraussetzung: Gebäude älter als 10 Jahre (ab Herstellungsbeginn), Selbstnutzung, unbare Bezahlung und Fachunternehmer-Bescheinigung nach amtlichem Muster.

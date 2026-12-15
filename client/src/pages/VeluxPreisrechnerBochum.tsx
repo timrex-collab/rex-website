@@ -20,7 +20,7 @@ const faqData = [
   },
   {
     q: "Was ist der Unterschied zwischen BAFA-Zuschuss und Steuerbonus §35c?",
-    a: "Der BAFA-Zuschuss (15 %, mit iSFP anteilig mehr) wird direkt ausgezahlt, erfordert aber einen Energieeffizienz-Experten und einen Antrag vor Umsetzung. Der Steuerbonus nach §35c EStG bietet 20 % Steuerermäßigung über drei Jahre (7 %/7 %/6 %), braucht keinen Energieberater, gilt aber nur für selbstgenutztes Wohneigentum in Gebäuden, die älter als 10 Jahre sind. Welcher Weg günstiger ist, hängt von den Kosten und der persönlichen Steuersituation ab. Beide Wege sind nicht für dieselbe Maßnahme kombinierbar."
+    a: "Der BAFA-Zuschuss (15 %, mit iSFP anteilig mehr) wird direkt ausgezahlt, erfordert aber einen Energieeffizienz-Experten und einen Antrag vor Umsetzung. Der Steuerbonus nach §35c EStG bietet für Maßnahmen mit Beginn ab 2027 15 % Steuerermäßigung über drei Jahre (je 5 %, höchstens 30.000 € je Objekt; vorher 20 %), braucht keinen Energieberater, gilt aber nur für selbstgenutztes Wohneigentum in Gebäuden, die älter als 10 Jahre sind. Welcher Weg günstiger ist, hängt von den Kosten und der persönlichen Steuersituation ab. Beide Wege sind nicht für dieselbe Maßnahme kombinierbar."
   },
   {
     q: "Was ist im Einbaupreis für ein VELUX Dachfenster enthalten?",
@@ -276,7 +276,7 @@ export default function VeluxPreisrechnerBochum() {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-4">BAFA, iSFP oder Steuerbonus — welche Förderung passt?</h2>
             <p className="text-slate-700 leading-relaxed mb-3">
-              Drei Förderwege stehen zur Verfügung: Der BAFA-Zuschuss (15 % Grundförderung; der iSFP-Bonus von 5 Prozentpunkten greift seit 21.07.2026 nur auf Kosten über 30.000 €) wird direkt ausgezahlt und kann mit dem KfW-Ergänzungskredit (Programm 358/359, bis 120.000 € pro Wohneinheit) kombiniert werden. Der Steuerbonus nach §35c EStG bietet 20 % Steuerermäßigung über drei Jahre ohne Energieberater, erfordert aber selbstgenutztes Wohneigentum und ein Gebäude, das älter als 10 Jahre ist. Beide Wege sind nicht für dieselbe Maßnahme kombinierbar.
+              Drei Förderwege stehen zur Verfügung: Der BAFA-Zuschuss (15 % Grundförderung; der iSFP-Bonus von 5 Prozentpunkten greift seit 21.07.2026 nur auf Kosten über 30.000 €) wird direkt ausgezahlt und kann mit dem KfW-Ergänzungskredit (Programm 358/359, bis 120.000 € pro Wohneinheit) kombiniert werden. Der Steuerbonus nach §35c EStG bietet für Maßnahmen mit Beginn ab 2027 15 % Steuerermäßigung über drei Jahre (vorher 20 %) ohne Energieberater, erfordert aber selbstgenutztes Wohneigentum und ein Gebäude, das älter als 10 Jahre ist. Beide Wege sind nicht für dieselbe Maßnahme kombinierbar.
             </p>
             <p className="text-slate-700 leading-relaxed">
               Unsere <a href="/foerderung" className="text-slate-900 font-semibold underline decoration-slate-300 hover:decoration-slate-800 transition-colors">vollständige Förder-Checkliste</a> führt Sie in 14 Schritten durch den Antragsprozess — von der Erstprüfung bis zur Auszahlung.
