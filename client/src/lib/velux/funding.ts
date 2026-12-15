@@ -10,9 +10,16 @@
  * BEG EM zuletzt an den Primärquellen geprüft am 01.12.2026: Förderrichtlinie BEG EM vom
  * 17.08.2026 (BAnz AT 27.08.2026 B1, gültig ab 21.07.2026) und BAFA-Infoblatt förderfähige
  * Maßnahmen Version 11.1; Befund in FOERDER-WIEDERVORLAGE-2026-12.md, Abschnitt 9.
- * §35c EStG und ESanMV Anlage 4: geprüft am 06.09.2026; Prüffrist bewusst nicht verlängert
- * (JStG 2026 ändert §35c für ab 2027 begonnene Maßnahmen, Verkündung ausstehend).
- * Dachflächenfenster Uw ≤ 1,0; Details im VELUX-REVIEW-2026-09-06.md.
+ * §35c EStG in der Fassung des Jahressteuergesetzes 2026 (Art. 4 Nr. 3, Inkrafttreten 01.01.2027,
+ * Art. 35 Abs. 5): je 5 % im Abschlussjahr und in den zwei Folgejahren, höchstens je 10.000 €
+ * (Basis bis 200.000 €); keine Ermäßigung, wenn der Vorzustand die Mindestanforderungen schon
+ * erfüllte (Abs. 3 Satz 2 n. F.). ESanMV n. F. gilt für Maßnahmen mit Beginn nach dem 31.12.2026
+ * (Art. 31 Nr. 2), Dachflächenfenster weiter Uw ≤ 1,0 (Anlage 4 Nr. 4.5).
+ * Gelesen am 15.12.2026 im Gesetzesbeschluss des Bundestags, BR-Drs. 693/26 vom 27.11.2026
+ * (= BT-Drs. 21/9139). ENTWURF: vor dem Merge mit dem im BGBl verkündeten Wortlaut abgleichen
+ * und lastReviewedAt nachziehen. Die bisherige Fassung (7/7/6 %, höchstens 40.000 €) gilt für
+ * Maßnahmen mit Beginn bis 31.12.2026; diese Fälle rechnet der Rechner nicht mehr (Hinweis im
+ * Ausschlussgrund vor Gültigkeitsbeginn und in den Annahmen).
  */
 
 import { isEligibleGlazing, LABOR } from "./catalog";
@@ -58,11 +65,12 @@ export const RULES: { beg: RuleSetMeta; tax35c: RuleSetMeta } = {
     validThrough: "2027-03-31",
   },
   tax35c: {
-    rulesVersion: "estg-35c-2026",
+    rulesVersion: "estg-35c-2027",
     label: "Steuerermäßigung §35c EStG",
-    effectiveFrom: "2020-01-01",
-    lastReviewedAt: "2026-09-06",
-    validThrough: "2026-12-31",
+    // Gilt für Maßnahmen mit Beginn ab 01.01.2027 (JStG 2026). Vorher kein Betrag, siehe evaluateFunding.
+    effectiveFrom: "2027-01-01",
+    lastReviewedAt: "2026-12-15",
+    validThrough: "2027-03-31",
   },
 };
 
@@ -75,11 +83,11 @@ export const BEG = {
 } as const;
 
 export const TAX35C = {
-  rate: 0.2,
-  /** 20 % von max. 200.000 € = 40.000 € je Objekt. */
+  rate: 0.15,
+  /** 3 × 5 % von max. 200.000 € = 30.000 € je Objekt (§35c Abs. 1 Satz 1 n. F.: höchstens je 10.000 €). */
   maxBase: 200000,
-  years: [0.07, 0.07, 0.06] as const,
-  yearCaps: [14000, 14000, 12000] as const,
+  years: [0.05, 0.05, 0.05] as const,
+  yearCaps: [10000, 10000, 10000] as const,
 } as const;
 
 export interface BegScenario {
@@ -175,13 +183,13 @@ export function evaluateTax35c(eligibleGross: number, a: FundingAnswers): { scen
   if (a.buildingAge === "under_5" || a.buildingAge === "5_to_10") return { scenario: null, reason: "Das Gebäude ist höchstens 10 Jahre alt; §35c EStG setzt mehr als 10 Jahre seit Herstellungsbeginn voraus." };
   if (a.ownerOccupied === "no") return { scenario: null, reason: "Kein selbstgenutztes Wohneigentum angegeben; §35c EStG gilt nur für Selbstnutzer." };
 
-  const assumptions = ["Gebäude bei Durchführung älter als 10 Jahre seit Herstellungsbeginn", "Fachunternehmen mit Bescheinigung nach amtlichem Muster, Rechnung und unbare Zahlung", "ausreichende Einkommensteuer und eigene Wohnnutzung in jedem der drei Jahre", "keine öffentliche Förderung und kein §35a/§10f für dieselbe Maßnahme", "Höchstbetrag von 40.000 € je Objekt noch nicht ausgeschöpft", "Innenrollos einschließlich Montage nicht eingerechnet; Außenrollläden nur als bestätigte Umfeldmaßnahme"];
+  const assumptions = ["Gebäude bei Durchführung älter als 10 Jahre seit Herstellungsbeginn", "Fachunternehmen mit Bescheinigung nach amtlichem Muster, Rechnung und unbare Zahlung", "ausreichende Einkommensteuer und eigene Wohnnutzung in jedem der drei Jahre", "keine öffentliche Förderung und kein §35a/§10f für dieselbe Maßnahme", "Maßnahmenbeginn ab 01.01.2027; Altfenster schlechter als Uw 1,0", `Höchstbetrag von ${fmtEur(TAX35C.maxBase * TAX35C.rate)} € je Objekt noch nicht ausgeschöpft`, "Innenrollos einschließlich Montage nicht eingerechnet; Außenrollläden nur als bestätigte Umfeldmaßnahme"];
   const missingAnswers: string[] = [];
   if (a.buildingAge === "unknown" || a.buildingAge === "") { assumptions.push("Gebäude älter als 10 Jahre (Angabe fehlt)"); missingAnswers.push("buildingAge"); }
   if (a.ownerOccupied === "unknown" || a.ownerOccupied === "") { assumptions.push("selbstgenutztes Wohneigentum (Angabe fehlt)"); missingAnswers.push("ownerOccupied"); }
 
   const base = Math.min(eligibleGross, TAX35C.maxBase);
-  // Gesamt = 20 % der Basis (max. 40.000 €); Jahresbeträge einzeln gerundet, Summe kann um 1 € abweichen.
+  // Gesamt = 15 % der Basis (max. 30.000 €); Jahresbeträge einzeln gerundet, Summe kann um 1 € abweichen.
   const totalMax = Math.min(Math.round(base * TAX35C.rate), TAX35C.maxBase * TAX35C.rate);
   const [y1, y2, y3] = TAX35C.years.map((r, i) => Math.min(Math.round(base * r), TAX35C.yearCaps[i]));
   return {
@@ -203,7 +211,9 @@ export function evaluateFunding(details: PositionDetail[], a: FundingAnswers, as
   for (const [result, meta] of [[beg, RULES.beg], [tax, RULES.tax35c]] as const) {
     if (asOf < meta.effectiveFrom || asOf > meta.validThrough) {
       result.scenario = null;
-      result.reason = "Der Förderregelstand muss erneut geprüft werden. Bitte aktuelle Förderung persönlich klären; derzeit wird kein Betrag ausgewiesen.";
+      result.reason = asOf < meta.effectiveFrom && meta === RULES.tax35c
+        ? "§35c EStG wird für Maßnahmen mit Beginn ab 01.01.2027 neu geregelt (Jahressteuergesetz 2026). Für Maßnahmen mit Beginn bis 31.12.2026 gilt die bisherige Fassung; bitte persönlich klären. Derzeit wird kein Betrag ausgewiesen."
+        : "Der Förderregelstand muss erneut geprüft werden. Bitte aktuelle Förderung persönlich klären; derzeit wird kein Betrag ausgewiesen.";
     }
   }
   return {
