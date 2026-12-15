@@ -149,8 +149,8 @@ const schemaJson = JSON.stringify({
       "mainEntityOfPage": { "@id": "https://www.rex-bedachung.de/dachfenster-bochum#webpage" },
       "author": { "@id": "https://www.rex-bedachung.de/#author" },
       "publisher": { "@id": "https://www.rex-bedachung.de/#organization" },
-      "datePublished": "2025-06-01",
-      "dateModified": "2026-04-28",
+      "datePublished": "2025-06-01T00:00:00+02:00",
+      "dateModified": "2026-04-28T00:00:00+02:00",
     },
     {
       "@type": "FAQPage",

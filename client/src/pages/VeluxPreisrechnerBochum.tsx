@@ -94,8 +94,8 @@ const articleSchema = {
     "@type": "Organization",
     "@id": "https://www.rex-bedachung.de/#organization"
   },
-  datePublished: "2026-04-20",
-  dateModified: "2026-06-15",
+  datePublished: "2026-04-20T00:00:00+02:00",
+  dateModified: "2026-06-15T00:00:00+02:00",
   mainEntityOfPage: "https://www.rex-bedachung.de/velux-preisrechner-bochum"
 };
 

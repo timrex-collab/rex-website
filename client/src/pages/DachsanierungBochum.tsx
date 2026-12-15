@@ -290,8 +290,8 @@ export default function DachsanierungBochum() {
               "image": "https://www.rex-bedachung.de/images/dach-hintergrund-rex-bedachung.webp",
               "author": { "@id": "https://www.rex-bedachung.de/#author" },
               "publisher": { "@id": "https://www.rex-bedachung.de/#organization" },
-              "datePublished": "2026-04-11",
-              "dateModified": "2026-05-30",
+              "datePublished": "2026-04-11T00:00:00+02:00",
+              "dateModified": "2026-05-30T00:00:00+02:00",
               "mainEntityOfPage": { "@id": "https://www.rex-bedachung.de/dachsanierung-bochum#webpage" },
               "inLanguage": "de-DE"
             },

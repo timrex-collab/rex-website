@@ -155,7 +155,7 @@ export default function GruendachBochum() {
   const PAGE_URL = "https://www.rex-bedachung.de/gruendach-dachbegrunung-bochum";
   const PAGE_IMAGE = "https://www.rex-bedachung.de/images/gruendach-bochum-dachbegruenung-experten.webp";
   // Letzte inhaltliche Änderung laut freigegebener Datumstabelle (E2, SEO-Plan) – nie das Builddatum.
-  const DATE_MODIFIED = "2026-09-23";
+  const DATE_MODIFIED = "2026-09-23T00:00:00+02:00";
 
   const schemaData = {
     "@context": "https://schema.org",
@@ -215,7 +215,7 @@ export default function GruendachBochum() {
           "Alles zum Thema Gründach und Dachbegrünung in Bochum: Extensiv vs. intensiv, 7 Schichten Aufbau, Vorteile, Förderprogramme und Pflegetipps vom Flachdach-Experten Rex Bedachungs GmbH.",
         author: { "@id": "https://www.rex-bedachung.de/#author" },
         publisher: { "@id": "https://www.rex-bedachung.de/#organization" },
-        datePublished: "2026-03-01",
+        datePublished: "2026-03-01T00:00:00+01:00",
         dateModified: DATE_MODIFIED,
         mainEntityOfPage: { "@id": `${PAGE_URL}#webpage` },
         image: PAGE_IMAGE,
