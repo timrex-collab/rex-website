@@ -23,6 +23,7 @@
  * Der Absendeversuch wird im Browser abgebrochen; es verlässt kein Formular den Test.
  */
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
 
 const base = process.argv[2];
 if (!base) { console.error("Basis-URL fehlt."); process.exit(2); }
@@ -57,12 +58,45 @@ const SHIM = `(() => {
   window.__webmcpShim = true;
 })();`;
 
+/**
+ * Prüf-Stichtag wie scripts/velux-reference-date.ts (Förder-Wiedervorlage 12/2026, F5 a), hier aus
+ * funding.ts gelesen, weil das Skript kein TypeScript lädt. Liegt heute vor dem spätesten
+ * effectiveFrom oder nach dem frühesten validThrough, läuft die Browser-Uhr auf diesem Grenztag.
+ * Der §35c-Goldwert (Fall 1 GGU MK08 ENERGIE, Basis 2.104 €) folgt dem Satz aus TAX35C.
+ */
+function fundingReference() {
+  const src = readFileSync("client/src/lib/velux/funding.ts", "utf8");
+  const rules = src.slice(src.indexOf("export const RULES"), src.indexOf("export const BEG"));
+  const from = [...rules.matchAll(/effectiveFrom: "(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1]).sort().at(-1);
+  const through = [...rules.matchAll(/validThrough: "(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1]).sort()[0];
+  const rate = Number(/rate: ([\d.]+)/.exec(src.slice(src.indexOf("export const TAX35C")))?.[1]);
+  if (!from || !through || !(rate > 0) || from > through) throw new Error("Förder-Stichtag aus funding.ts nicht bestimmbar");
+  const today = new Date().toISOString().slice(0, 10);
+  const day = today < from ? from : today > through ? through : today;
+  if (day !== today) console.log(`::notice title=Prüf-Stichtag::Browser-Uhr auf ${day} statt ${today} (Förder-Regelwerke gelten ${from} bis ${through}).`);
+  return { day, pinned: day !== today, tax35cGolden: Math.round(2104 * rate) };
+}
+const FUNDING_REF = fundingReference();
+/** Stellt nur Date() ohne Argument und Date.now() auf den Stichtag (12:00 UTC); Timer laufen normal. */
+async function pinFundingClock(context) {
+  if (!FUNDING_REF.pinned) return;
+  await context.addInitScript(fixed => {
+    const RealDate = Date;
+    class PinnedDate extends RealDate {
+      constructor(...args) { if (args.length === 0) super(fixed); else super(...args); }
+      static now() { return fixed; }
+    }
+    globalThis.Date = PinnedDate;
+  }, Date.parse(`${FUNDING_REF.day}T12:00:00Z`));
+}
+
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
   channel: process.env.CHROME_PATH ? undefined : (process.env.CHROME_CHANNEL || (useShim ? undefined : "chrome")),
   args: useShim || flag === 'none' ? [] : [flag],
 });
 const ctx = await browser.newContext({ viewport: { width: 1200, height: 2000 } });
+await pinFundingClock(ctx);
 // Nicht-GET wird immer abgebrochen; der Body bleibt für die Herkunftsprüfung (P1) lesbar.
 let lastSubmitBody = null;
 await ctx.route('**/*', route => {
@@ -117,7 +151,7 @@ const before = requests.length;
 const est = await call("rex_velux_calculate_estimate_v1", { positions: [{ model: "GGU", size: "MK08", glazing: "ENERGIE", quantity: 1 }], funding: { buildingAge: "over_10", energyRenovation: "yes", ownerOccupied: "yes", hasIsfp: "no" } });
 if (est?.skipped) console.log("… " + est.skipped);
 else {
-  check(est?.ok === true && est.totals?.grossFrom === 2104 && est.funding?.begGrant?.amountMax === 316 && est.funding?.taxBonus35c?.totalMax === 421, `calculate: Goldwert 2.104 € brutto / BEG 316 € / §35c 421 € (${JSON.stringify(est?.totals)})`);
+  check(est?.ok === true && est.totals?.grossFrom === 2104 && est.funding?.begGrant?.amountMax === 316 && est.funding?.taxBonus35c?.totalMax === FUNDING_REF.tax35cGolden, `calculate: Goldwert 2.104 € brutto / BEG 316 € / §35c ${FUNDING_REF.tax35cGolden} € (${JSON.stringify(est?.totals)})`);
   console.log(`… calculate: Antwortgröße ${JSON.stringify(est).length} Zeichen`);
   check(est?.calculatorUrl === "https://www.rex-bedachung.de/velux-preisrechner-bochum#rechner=1&p=GGU.MK08.ENERGIE.1&f=over_10.yes.yes.no", `calculate: calculatorUrl für den vorbefüllten Rechner (${est?.calculatorUrl})`);
   const bad = await call("rex_velux_calculate_estimate_v1", { positions: [{ model: "GPU", size: "CK02", glazing: "ENERGIE", quantity: 1 }], funding: { buildingAge: "unknown", energyRenovation: "unknown", ownerOccupied: "unknown", hasIsfp: "unknown" } });
