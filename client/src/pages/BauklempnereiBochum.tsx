@@ -104,7 +104,7 @@ const faqItems = [
   {
     question: "Was kostet eine neue Dachrinne in Bochum?",
     answer:
-      "Die Kosten hängen von Material, Länge und Zugänglichkeit ab. Aluminium-Dachrinnen beginnen ab ca. 30–60 €/m inkl. Montage, Zinkrinnen ab ca. 50–90 €/m. Wir erstellen Ihnen kostenlos ein genaues Angebot nach Aufmaß vor Ort.",
+      "Die Kosten hängen von Material, Länge und Zugänglichkeit ab. Aluminium-Dachrinnen beginnen ab ca. 35–70 €/m inkl. Montage, Zinkrinnen ab ca. 60–105 €/m (jeweils inkl. 19 % MwSt.). Wir erstellen Ihnen kostenlos ein genaues Angebot nach Aufmaß vor Ort.",
   },
   {
     question: "Welches Material ist für Dachrinnen am besten?",
@@ -416,9 +416,9 @@ export default function BauklempnereiBochum() {
           </p>
           <div className="grid sm:grid-cols-2 gap-4 mb-6">
             {[
-              "Zink-Dachrinne ab ca. 50–90 €/m inkl. Montage",
-              "Aluminium-Dachrinne ab ca. 30–60 €/m inkl. Montage",
-              "Fallrohr-Erneuerung ab ca. 40–70 €/m",
+              "Zink-Dachrinne ab ca. 60–105 €/m inkl. Montage und 19 % MwSt.",
+              "Aluminium-Dachrinne ab ca. 35–70 €/m inkl. Montage und 19 % MwSt.",
+              "Fallrohr-Erneuerung ab ca. 50–85 €/m inkl. 19 % MwSt.",
               "Kehle / Kamineinfassung: Preis nach Aufmaß",
               "Attika-Abdeckung: Material + Länge entscheidend",
               "Wandbekleidung / Fassade: Preis nach Aufmaß",

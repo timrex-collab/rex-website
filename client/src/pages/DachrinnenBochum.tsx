@@ -299,7 +299,7 @@ export default function DachrinnenBochum() {
             ))}
           </div>
           <p className="text-sm text-slate-600">
-            Richtwerte: Aluminiumrinne ab ca. 30–60 €/m inkl. Montage, Zinkrinne ab ca. 50–90 €/m. Exakter Preis nach Aufmaß.
+            Richtwerte: Aluminiumrinne ab ca. 35–70 €/m inkl. Montage, Zinkrinne ab ca. 60–105 €/m, jeweils inkl. 19 % MwSt. Exakter Preis nach Aufmaß.
           </p>
         </div>
       </section>
