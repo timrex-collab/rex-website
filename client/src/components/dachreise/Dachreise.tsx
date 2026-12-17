@@ -56,6 +56,7 @@ export default function Dachreise({ children }: { children: ReactNode }) {
             ></canvas>
 
             <div className="rd-shade" />
+            <p className="rd-ki">KI-gestützte 3D-Visualisierung</p>
             <div className="rd-caption" aria-hidden="true">
               <div className="rd-kicker">
                 <span className="rd-knum" /> <span className="rd-word" />
@@ -173,7 +174,7 @@ export default function Dachreise({ children }: { children: ReactNode }) {
             </span>
           </button>
           <div className="rd-detail">
-            <div className="rd-kicker">3D-Visualisierung · Steildach</div>
+            <div className="rd-kicker">KI-gestützte 3D-Visualisierung · Steildach</div>
             <h2 id="rd-detail-title">Aufsparrendämmung</h2>
             <div className="rd-key rd-pir">
               <h3>BauderPIR PLUS</h3>
