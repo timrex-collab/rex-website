@@ -271,10 +271,10 @@ console.log("Förder-Grenzwerte");
     if (!evaluateFunding(plain.details, known, first)[k] || evaluateFunding(plain.details, known, prevDay(first))[k])
       fail(`RULES.${k}: Betrag muss ab ${first} gelten und am ${prevDay(first)} unterdrückt werden`);
   }
-  // §35c n. F. (JStG 2026): vor 01.01.2027 kein Betrag, Grund verweist auf die bisherige Fassung für Altfälle.
+  // §35c n. F. (JStG 2026): vor 01.01.2027 kein Betrag, Grund verweist Altfälle an den Steuerberater (Entscheidung Tim 17.12.2026).
   const before35c = evaluateFunding(plain.details, known, "2026-12-31");
-  if (before35c.tax35c || !before35c.beg || !before35c.tax35cReason?.includes("bis 31.12.2026 gilt die bisherige Fassung"))
-    fail(`§35c am 31.12.2026: kein Betrag und Hinweis auf bisherige Fassung erwartet (${before35c.tax35cReason})`);
+  if (before35c.tax35c || !before35c.beg || !before35c.tax35cReason?.includes("Steuerberater"))
+    fail(`§35c am 31.12.2026: kein Betrag und Hinweis auf Steuerberater erwartet (${before35c.tax35cReason})`);
   const a = answers("over_10", "yes", "yes", "no");
   const ai = answers("over_10", "yes", "yes", "yes");
   const begAt = (gross: number, ans: FundingAnswers) => evaluateBeg(gross, ans).scenario!;

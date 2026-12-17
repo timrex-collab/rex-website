@@ -17,9 +17,10 @@
  * (Art. 31 Nr. 2), Dachflächenfenster weiter Uw ≤ 1,0 (Anlage 4 Nr. 4.5).
  * Gelesen am 15.12.2026 im Gesetzesbeschluss des Bundestags, BR-Drs. 693/26 vom 27.11.2026
  * (= BT-Drs. 21/9139). ENTWURF: vor dem Merge mit dem im BGBl verkündeten Wortlaut abgleichen
- * und lastReviewedAt nachziehen. Die bisherige Fassung (7/7/6 %, höchstens 40.000 €) gilt für
- * Maßnahmen mit Beginn bis 31.12.2026; diese Fälle rechnet der Rechner nicht mehr (Hinweis im
- * Ausschlussgrund vor Gültigkeitsbeginn und in den Annahmen).
+ * und lastReviewedAt nachziehen. Entscheidungen Tim 17.12.2026: Vor 2027 begonnene Maßnahmen (auch
+ * mit Abschluss ab 2027) und Folgejahre von Altfällen rechnet der Rechner nicht, er verweist auf den
+ * Steuerberater; „Beginn“ wird nur als Hinweis genannt, nicht ausgelegt; der Ausschluss „Vorzustand
+ * erfüllt Mindestanforderungen“ steht als Annahme, ohne zusätzliche Abfrage.
  */
 
 import { isEligibleGlazing, LABOR } from "./catalog";
@@ -183,7 +184,7 @@ export function evaluateTax35c(eligibleGross: number, a: FundingAnswers): { scen
   if (a.buildingAge === "under_5" || a.buildingAge === "5_to_10") return { scenario: null, reason: "Das Gebäude ist höchstens 10 Jahre alt; §35c EStG setzt mehr als 10 Jahre seit Herstellungsbeginn voraus." };
   if (a.ownerOccupied === "no") return { scenario: null, reason: "Kein selbstgenutztes Wohneigentum angegeben; §35c EStG gilt nur für Selbstnutzer." };
 
-  const assumptions = ["Gebäude bei Durchführung älter als 10 Jahre seit Herstellungsbeginn", "Fachunternehmen mit Bescheinigung nach amtlichem Muster, Rechnung und unbare Zahlung", "ausreichende Einkommensteuer und eigene Wohnnutzung in jedem der drei Jahre", "keine öffentliche Förderung und kein §35a/§10f für dieselbe Maßnahme", "Maßnahmenbeginn ab 01.01.2027; Altfenster schlechter als Uw 1,0", `Höchstbetrag von ${fmtEur(TAX35C.maxBase * TAX35C.rate)} € je Objekt noch nicht ausgeschöpft`, "Innenrollos einschließlich Montage nicht eingerechnet; Außenrollläden nur als bestätigte Umfeldmaßnahme"];
+  const assumptions = ["Gebäude bei Durchführung älter als 10 Jahre seit Herstellungsbeginn", "Fachunternehmen mit Bescheinigung nach amtlichem Muster, Rechnung und unbare Zahlung", "ausreichende Einkommensteuer und eigene Wohnnutzung in jedem der drei Jahre", "keine öffentliche Förderung und kein §35a/§10f für dieselbe Maßnahme", "Beginn ab 01.01.2027 (früher: Steuerberater); Altfenster über Uw 1,0 (sonst kein §35c)", `Höchstbetrag ${fmtEur(TAX35C.maxBase * TAX35C.rate)} € je Objekt nicht ausgeschöpft`, "Innenrollos einschließlich Montage nicht eingerechnet; Außenrollläden nur als bestätigte Umfeldmaßnahme"];
   const missingAnswers: string[] = [];
   if (a.buildingAge === "unknown" || a.buildingAge === "") { assumptions.push("Gebäude älter als 10 Jahre (Angabe fehlt)"); missingAnswers.push("buildingAge"); }
   if (a.ownerOccupied === "unknown" || a.ownerOccupied === "") { assumptions.push("selbstgenutztes Wohneigentum (Angabe fehlt)"); missingAnswers.push("ownerOccupied"); }
@@ -212,7 +213,7 @@ export function evaluateFunding(details: PositionDetail[], a: FundingAnswers, as
     if (asOf < meta.effectiveFrom || asOf > meta.validThrough) {
       result.scenario = null;
       result.reason = asOf < meta.effectiveFrom && meta === RULES.tax35c
-        ? "§35c EStG wird für Maßnahmen mit Beginn ab 01.01.2027 neu geregelt (Jahressteuergesetz 2026). Für Maßnahmen mit Beginn bis 31.12.2026 gilt die bisherige Fassung; bitte persönlich klären. Derzeit wird kein Betrag ausgewiesen."
+        ? "§35c EStG wird für Maßnahmen mit Beginn ab 01.01.2027 neu geregelt (Jahressteuergesetz 2026). Für früher begonnene Maßnahmen, auch bei Abschluss ab 2027, bitte mit Ihrem Steuerberater klären, welche Fassung gilt. Der Rechner weist dafür keinen Betrag aus."
         : "Der Förderregelstand muss erneut geprüft werden. Bitte aktuelle Förderung persönlich klären; derzeit wird kein Betrag ausgewiesen.";
     }
   }
