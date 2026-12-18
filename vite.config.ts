@@ -1,7 +1,33 @@
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { execFileSync } from "node:child_process";
+import { mkdirSync } from "node:fs";
+import express from "express";
 import react from "@vitejs/plugin-react";
 import path from "path";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+
+// Keep the fallback frames and video profiles together in Git. Publish only
+// the individual media files so the CDN can serve byte ranges. UHD is a
+// separate static file under client/public/dach and never part of the archive.
+function dachmedien(): Plugin {
+  function extract(directory: string) {
+    mkdirSync(directory, { recursive: true });
+    const archive = path.resolve(import.meta.dirname, "media/dachreise.tar");
+    execFileSync("tar", ["-xf", archive, "-C", directory]);
+  }
+
+  return {
+    name: "rex-dachmedien",
+    configureServer(server) {
+      const cache = path.resolve(server.config.cacheDir, "dach");
+      extract(cache);
+      server.middlewares.use("/dach", express().use(express.static(cache)));
+    },
+    writeBundle({ dir }) {
+      if (dir) extract(path.join(dir, "dach"));
+    },
+  };
+}
 
 export default defineConfig({
   define: {
@@ -11,6 +37,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    dachmedien(),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
