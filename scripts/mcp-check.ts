@@ -19,7 +19,8 @@ import { buildKonfigurationText, PHOTO_FOLLOW_UP, PHOTO_NOT_SENT } from "../clie
 import { buildEstimate } from "../client/src/lib/velux/estimate";
 import { pinFundingReferenceDate } from "./velux-reference-date";
 
-// Goldwerte (BEG 316 € / §35c 421 €) nach Ablauf einer Förder-Prüffrist am letzten gültigen Tag rechnen (F5 a).
+// Goldwerte (BEG 316 € / §35c 316 € nach JStG 2026) nach Ablauf einer Förder-Prüffrist am letzten gültigen Tag,
+// vor dem Gültigkeitsbeginn eines Regelwerks an dessen erstem Tag rechnen (F5 a).
 pinFundingReferenceDate();
 
 let failures = 0;
@@ -110,8 +111,8 @@ async function main() {
   const funding = { buildingAge: "over_10", energyRenovation: "yes", ownerOccupied: "yes", hasIsfp: "no" };
   const est = await callTool("rex_velux_calculate_estimate_v1", { positions: [{ model: "GGU", size: "MK08", glazing: "ENERGIE", quantity: 1 }], funding });
   const sc = est?.structuredContent;
-  check(sc?.ok === true && sc.totals?.grossFrom === 2104 && sc.funding?.begGrant?.amountMax === 316 && sc.funding?.taxBonus35c?.totalMax === 421,
-    `calculate: Goldwert 2.104 € brutto / BEG 316 € / §35c 421 € (${JSON.stringify(sc?.totals)})`);
+  check(sc?.ok === true && sc.totals?.grossFrom === 2104 && sc.funding?.begGrant?.amountMax === 316 && sc.funding?.taxBonus35c?.totalMax === 316,
+    `calculate: Goldwert 2.104 € brutto / BEG 316 € / §35c 316 € (${JSON.stringify(sc?.totals)})`);
   check(sc?.calculatorUrl === "https://www.rex-bedachung.de/velux-preisrechner-bochum#rechner=1&p=GGU.MK08.ENERGIE.1&f=over_10.yes.yes.no",
     "calculate: calculatorUrl auf den Live-Rechner");
   check(est?.content?.[0]?.type === "text" && JSON.parse(est.content[0].text).totals?.grossFrom === 2104, "calculate: Textinhalt entspricht structuredContent");
