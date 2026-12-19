@@ -5,6 +5,7 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 
 const base = process.argv[2];
 if (!base) throw new Error('Aufruf: node scripts/velux-ui-smoke.mjs <lokale-preview-url>');
@@ -85,9 +86,42 @@ async function runWizard(page, calc) {
   await calc.getByRole('button', { name: /Weiter|Ergebnis|berechnen/i }).last().click();
 }
 
+/**
+ * Prüf-Stichtag wie scripts/velux-reference-date.ts (Förder-Wiedervorlage 12/2026, F5 a), hier aus
+ * funding.ts gelesen, weil das Skript kein TypeScript lädt. Liegt heute vor dem spätesten
+ * effectiveFrom oder nach dem frühesten validThrough, läuft die Browser-Uhr auf diesem Grenztag.
+ * Der §35c-Goldwert (Fall 1 GGU MK08 ENERGIE, Basis 2.104 €) folgt dem Satz aus TAX35C.
+ */
+function fundingReference() {
+  const src = readFileSync('client/src/lib/velux/funding.ts', 'utf8');
+  const rules = src.slice(src.indexOf('export const RULES'), src.indexOf('export const BEG'));
+  const from = [...rules.matchAll(/effectiveFrom: "(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1]).sort().at(-1);
+  const through = [...rules.matchAll(/validThrough: "(\d{4}-\d{2}-\d{2})"/g)].map(m => m[1]).sort()[0];
+  const rate = Number(/rate: ([\d.]+)/.exec(src.slice(src.indexOf('export const TAX35C')))?.[1]);
+  if (!from || !through || !(rate > 0) || from > through) throw new Error('Förder-Stichtag aus funding.ts nicht bestimmbar');
+  const today = new Date().toISOString().slice(0, 10);
+  const day = today < from ? from : today > through ? through : today;
+  if (day !== today) console.log(`::notice title=Prüf-Stichtag::Browser-Uhr auf ${day} statt ${today} (Förder-Regelwerke gelten ${from} bis ${through}).`);
+  return { day, pinned: day !== today, tax35cGolden: Math.round(2104 * rate) };
+}
+const FUNDING_REF = fundingReference();
+/** Stellt nur Date() ohne Argument und Date.now() auf den Stichtag (12:00 UTC); Timer laufen normal. */
+async function pinFundingClock(context) {
+  if (!FUNDING_REF.pinned) return;
+  await context.addInitScript(fixed => {
+    const RealDate = Date;
+    class PinnedDate extends RealDate {
+      constructor(...args) { if (args.length === 0) super(fixed); else super(...args); }
+      static now() { return fixed; }
+    }
+    globalThis.Date = PinnedDate;
+  }, Date.parse(`${FUNDING_REF.day}T12:00:00Z`));
+}
+
 const browser = await chromium.launch({ executablePath });
 try {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await pinFundingClock(ctx);
   let posts = 0;
   let lastPost = null;
   // 'fail' beantwortet den Versand mit 500, 'ok' mit 200 — kein Byte verlässt den Browser.
@@ -173,7 +207,7 @@ try {
   assert.equal(await popup.locator('img').count(), 0);
   assert.equal(await popup.evaluate(() => window.pdfInjected), undefined);
   const printed = await popup.locator('body').innerText();
-  for (const text of ['2.104', '316', '421', 'Entsorgung enthalten', 'SML-Steuereinheit', 'Innenrollos', '2026']) assert.ok(printed.includes(text), `Druckansicht enthält ${text}`);
+  for (const text of ['2.104', '316', String(FUNDING_REF.tax35cGolden), 'Entsorgung enthalten', 'SML-Steuereinheit', 'Innenrollos', '2026']) assert.ok(printed.includes(text), `Druckansicht enthält ${text}`);
   await popup.pdf({ path: `${output}/calculator-print.pdf`, format: 'A4', printBackground: true });
   await popup.close();
 
@@ -204,6 +238,7 @@ try {
   // Eigener Kontext mit stillgelegtem window.open: so verhält sich der Browser wie
   // mit aktivem Popup-Blocker, ohne von dessen Heuristik abzuhängen.
   const blockedCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await pinFundingClock(blockedCtx);
   await blockedCtx.addInitScript(() => { window.open = () => null; });
   await blockedCtx.route('**/*', route => {
     const request = route.request();
@@ -230,6 +265,7 @@ try {
   assert.match(forms, /name="quelle"/, 'Formulardefinition kennt das Herkunftsfeld');
 
   const photoCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await pinFundingClock(photoCtx);
   await photoCtx.addInitScript(() => { window.open = () => null; });
   let photoPost = null;
   let photoSubmitMode = 'ok';
@@ -341,6 +377,7 @@ try {
   /* ── W1: Rechner-Link im Fragment (ohne Kontaktdaten) ──────────────────────── */
   // Gleicher Goldwert wie die manuelle Eingabe oben, auf Handy- und Desktop-Breite.
   const linkCtx = await browser.newContext();
+  await pinFundingClock(linkCtx);
   let linkPosts = 0;
   await linkCtx.route('**/*', route => {
     if (route.request().method() !== 'GET') { linkPosts++; return route.abort(); }

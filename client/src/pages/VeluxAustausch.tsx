@@ -453,7 +453,7 @@ export default function VeluxAustausch() {
             Was kostet ein VELUX Dachfenster Austausch in Bochum?
           </h2>
           <p className="text-muted-foreground text-center mb-10 max-w-3xl mx-auto" data-testid="text-preise-intro">
-            Rex Bedachungs GmbH nennt realistische Preisrahmen – kein verbindlicher Preis ohne Aufmaß, aber echte Orientierung für Ihre Planung.
+            Für den Standard-Austausch nennen wir einen Einstiegspreis. Alle weiteren Varianten kalkulieren wir nach kostenlosem Aufmaß – eine erste Orientierung gibt unser VELUX-Preisrechner.
           </p>
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             {/* Standard */}
@@ -480,8 +480,8 @@ export default function VeluxAustausch() {
                   <CardTitle className="text-lg">GPU-Variante</CardTitle>
                   <Badge data-testid="badge-haeufigste">Häufigste Variante</Badge>
                 </div>
-                <p className="text-2xl font-bold text-foreground mt-2" data-testid="text-preis-anpassung">ab 1.500 &euro;</p>
-                <p className="text-sm text-muted-foreground">inkl. Lieferung und Einbau</p>
+                <p className="text-2xl font-bold text-foreground mt-2" data-testid="text-preis-anpassung">Preis nach Aufma&szlig;</p>
+                <p className="text-sm text-muted-foreground">Angebot nach kostenlosem Aufma&szlig; vor Ort</p>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
@@ -497,8 +497,8 @@ export default function VeluxAustausch() {
             <Card className="border-blue-800 dark:border-blue-700 bg-blue-900/10 dark:bg-blue-900/30" data-testid="card-preis-premium">
               <CardHeader>
                 <CardTitle className="text-lg">Premium / Integra</CardTitle>
-                <p className="text-2xl font-bold text-foreground mt-2" data-testid="text-preis-premium">ab 1.800 &euro;</p>
-                <p className="text-sm text-muted-foreground">inkl. Lieferung und Einbau</p>
+                <p className="text-2xl font-bold text-foreground mt-2" data-testid="text-preis-premium">Preis nach Aufma&szlig;</p>
+                <p className="text-sm text-muted-foreground">Angebot nach kostenlosem Aufma&szlig; vor Ort</p>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm text-muted-foreground">
