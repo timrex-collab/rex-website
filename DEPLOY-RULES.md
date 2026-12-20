@@ -922,6 +922,35 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > - **BEG-EM-Prüffrist 31.03.2027:** rechtzeitig vorher erneut an den Primärquellen prüfen.
 > - **P1-e KI-Bilder**, sobald die Ersatzfotos von Tim vorliegen.
 > - **Januar 2027:** #137 S5d-1, S5d-2, VELUX-Schreibweise (Restliste Stand 15.12.2026), übrige P2-Punkte des Audits.
+>
+> **Stand 20.12.2026 (nach PR #148, P2-a/b Datenschutz):**
+> - **#148:** `Datenschutz.tsx` mit eigenem Abschnitt Widerspruchsrecht (Art. 21 Abs. 4 DSGVO), Speicherdauer der
+>   Netlify-Zugriffsprotokolle laut Netlify-DPA (30 Tage, Archiv bis 13 Monate), Abschnitten „Kontakt per E-Mail, Telefon
+>   und WhatsApp“ (WhatsApp Business, WhatsApp Ireland Limited) und „Bewerbungen“, WebMCP-Satz, Widerruf nach Art. 7
+>   Abs. 3, LDI NRW mit Anschrift, „Stand: Dezember 2026“. `ContactForm.tsx`: Datenschutzhinweis mit Link auf
+>   `/datenschutz` am Absende-Button. `sitemap.xml`: `lastmod` `/kontakt` 2026-12-20; Pflichtpunkt aus #145 erledigt für
+>   `/dachreparatur-bochum`, `/bauklempnerei-bochum`, `/velux-dachfenster-austausch-bochum`, `/dachrinne-bochum`
+>   (2026-12-19 → 2026-12-17). Stufe A, 3 Dateien. Audit D-1 bis D-7, F-1a.
+> - **Deploy:** Merge durch Tim 20.12.2026 **14:12:56 MEZ** (Squash `ff1a09b`). Netlify `6b27d459…`, `commit_ref ff1a09b`,
+>   `context production`, `published_at` **20.12.2026 14:13:32 MEZ** (13:13:32.636 UTC), `state ready`, `plugin_state
+>   success`, Prerender-Function vorhanden, Secret-Scan 802/0, 66 neue Dateien, 31 Redirect-Regeln.
+>   **Gate eingehalten: 63 h 20 min** nach #145 (`published_at` 17.12.2026 22:53:08 MEZ). #151 (Doku) nicht gate-relevant.
+> - **CI auf `ff1a09b`:** Checks #209 grün, Prerender-Check #53 grün, IndexNow submit #116 grün (jeweils erster Versuch).
+>   IndexNow: `--changed-since 82ede03`, 5 URLs mit geändertem `lastmod`, HTTP 200 – laut Sitemap-Diff `/kontakt`,
+>   `/dachreparatur-bochum`, `/bauklempnerei-bochum`, `/velux-dachfenster-austausch-bochum`, `/dachrinne-bochum`.
+>   `/datenschutz` steht nicht in der Sitemap und wird daher nicht gemeldet (wie bisher).
+> - **Live-Stichprobe (20.12.2026 ca. 14:14 MEZ, Chromium, kein Formular abgesendet):** `/datenschutz` enthält Art.-21-Abschnitt,
+>   „Bewerbungen“, WhatsApp Business/WhatsApp Ireland Limited, Netlify-Protokollspeicherdauer, LDI NRW mit Anschrift,
+>   Art. 7 Abs. 3, WebMCP-Satz, „Stand: Dezember 2026“; Prerender (Googlebot-UA) liefert dieselben Abschnitte aus.
+>   `/kontakt`: Hinweis „Ihre Angaben verwenden wir zur Bearbeitung Ihrer Anfrage … Datenschutzhinweise“ unter „Nachricht
+>   senden“, Link auf `/datenschutz`. `/sitemap.xml`: `/kontakt` 2026-12-20; die vier korrigierten URLs 2026-12-17.
+> - **Offen:** `/dachfenster-bochum` trägt weiterhin `lastmod` **2026-12-19** (live seit 17.12.); Korrektur mit #147
+>   (§35c-Texte ändern die Seite; dann dessen Livedatum, sonst 2026-12-17).
+> **Nächstes 48-h-Fenster:** ab **Di 22.12.2026 14:13:33 MEZ** (48 h nach `published_at` von #148).
+> **Plan (Termine bei Tim, jeweils mit eigenem Gate ab tatsächlichem `published_at`):** #147 §35c-Texte frühestens
+> Di 22.12.2026 ab 14:13:33 MEZ, sofern das JStG 2026 im BGBl verkündet ist; danach #146 §35c-Logik, #150 Dachanimation,
+> jeweils ≥ 48 h nach dem tatsächlichen `published_at` des Vorgängers. Die Termine aus dem Plan vom 17.12. gelten nur
+> noch als Richtung, da das Fenster jetzt erst nachmittags öffnet.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -1007,6 +1036,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **P1-b Preiskorrektur** | Umsetzung W-1/W-2 aus `ABMAHN-AUDIT-2026-12.md`, Korrektur bestehender Preisangaben (keine neue Preisangabe). `VeluxAustausch.tsx`: „ab 1.000 €“ → „ab 1.323 € inkl. 19 % MwSt.“ in Einleitung, Preiskarte Standard, FAQ (inkl. FAQPage), Schema-`description`, OG/Twitter; `Offer.price` 1323 mit `PriceSpecification` `valueAddedTaxIncluded`, HowTo `estimatedCost` 1323. `DachfensterBochum.tsx`: FAQ und Teaser 1.323 € inkl. MwSt. `VeluxPreisrechnerBochum.tsx`: „ab ca. 1.800 € netto“ → „ab ca. 2.100 € (inkl. 19 % MwSt.)“ (Text + FAQ). Werte aus `client/src/lib/velux` (GGL CK02 THERMO 1.112/1.323 €, GGU MK08 ENERGIE 1.768/2.104 €). `sitemap.xml`: `lastmod` 2026-12-13 für die drei URLs. Offen (Januar 2027): Staffel „ab ca. 1.500/1.800 €“ ohne MwSt.-Angabe, Spannen Reparatur/Rinne/Rollladen netto → brutto | ✅ live (PR #140, gemergt 13.12.2026 09:52:51 MEZ per Squash, `3ff538a`; Stufe B, 4 Dateien; Gate eingehalten: **57 h 53 min** nach #139; Netlify `6b1e5ce5…`, `commit_ref 3ff538a`, `published_at` 13.12.2026 **09:53:28 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 794/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #109: 3 URLs, HTTP 200; Checks-Lauf #181 grün; Prerender-Check #49 grün im ersten Versuch; Live-Stichprobe bestanden, Rechner GGL CK02 THERMO = 1.323 € brutto. Doku #141 (`3648b1d`) danach als eigener Deploy `6b1e5d06…`, 09:54:12 MEZ, ohne geänderten Build-Inhalt, nicht gate-relevant) — **Merge durch Tim** |
 | **Folgepaket Schema** | `Foerderung.tsx`: `creator` im `#primaryimage` als `Organization` (Name, URL) wie #134. `OrganizationSchema.tsx`: `foundingYear` → `foundingDate` (1984). `VeluxAustausch.tsx`, `VeluxRolllaeden.tsx`: `dateModified` als `YYYY-MM-DDT00:00:00+02:00` (Werte unverändert); Markenschreibweise „Velux“ → „VELUX“ (Text, FAQ/FAQPage, HowTo, Breadcrumb, Service, OG/Twitter), außerdem 2× auf `/foerderung` (Schema-`description`, `og:description`). `sitemap.xml`: `lastmod` 2026-12-15 für die beiden VELUX-Seiten | ✅ live (PR #143, gemergt 15.12.2026 10:29:40 MEZ per Squash, `5658f4e`; Stufe B, 5 Dateien; Gate eingehalten: **48 h 36 min** nach #140 (#141, #142 waren reine Doku); Netlify `6b210886…`, `commit_ref 5658f4e`, `published_at` 15.12.2026 **10:32:43 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 797/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #111: 2 URLs, HTTP 200; Checks-Lauf #186 grün; Prerender-Check #50 grün im ersten Versuch; Live-Stichprobe: JSON-LD live = Preview) — **Merge durch Tim** |
 | **P2-c Preisspannen brutto und Rest P1-b** | Netto-Richtwerte mit 19 % MwSt. auf brutto, gekennzeichnet „inkl. 19 % MwSt.“: `Dachreparatur.tsx` (Rinne partiell 180–360 €, Flachdach Einzelstelle 240–600 €), `BauklempnereiBochum.tsx` (Liste, FAQ/FAQPage: Alu 35–70 €/m, Zink 60–105 €/m, Fallrohr 50–85 €/m), `DachrinnenBochum.tsx` (Alu/Zink wie oben), `DachfensterBochum.tsx` (Rollladen-Karte ab ca. 890 € inkl. MwSt.; FAQ/FAQPage ohne Staffel 1.500/1.800 €), `VeluxAustausch.tsx` (zwei Preiskarten „Preis nach Aufmaß“). `sitemap.xml`: `lastmod` der fünf Seiten **2026-12-19** statt Livedatum 17.12. (Korrektur im nächsten Paket mit `sitemap.xml`) | ✅ live (PR #145, gemergt 17.12.2026 22:51:55 MEZ per Squash, `b808ac9`; Commit-Titel „geplant 19.12., nach Dachanimation“ veraltet; Stufe B, 6 Dateien; Gate eingehalten: **60 h 20 min** nach #143 (#144 Doku, #149 Tooling); Netlify `6b24597c…`, `commit_ref b808ac9`, `published_at` 17.12.2026 **22:53:08 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 800/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #114: 5 URLs, HTTP 200; Checks-Lauf #202 grün; Prerender-Check #52 grün im ersten Versuch; Live-Stichprobe: Bruttowerte in Text/FAQ/FAQPage, keine Staffel mehr) — **Merge durch Tim** |
+| **P2-a/b Datenschutz** | `Datenschutz.tsx`: Art.-21-Abschnitt, Netlify-Protokolle (Speicherdauer laut DPA), WhatsApp Business, Bewerbungen, WebMCP-Satz, Art. 7 Abs. 3, LDI NRW, Stand Dezember 2026. `ContactForm.tsx`: Datenschutzhinweis am Absende-Button. `sitemap.xml`: `/kontakt` 2026-12-20; vier #145-URLs auf 2026-12-17 korrigiert (`/dachfenster-bochum` offen, mit #147) | ✅ live (PR #148, gemergt 20.12.2026 14:12:56 MEZ per Squash, `ff1a09b`; Stufe A, 3 Dateien; Gate eingehalten: **63 h 20 min** nach #145; Netlify `6b27d459…`, `commit_ref ff1a09b`, `published_at` 20.12.2026 **14:13:32 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 802/0; IndexNow #116: 5 URLs, HTTP 200; Checks #209 und Prerender-Check #53 grün; Live-Stichprobe ok) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
