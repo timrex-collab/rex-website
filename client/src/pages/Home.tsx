@@ -1,5 +1,6 @@
 import { Helmet } from "react-helmet";
 import OrganizationSchema from "@/components/OrganizationSchema";
+import Dachreise from "@/components/dachreise/Dachreise";
 import Hero from "@/components/Hero";
 import ServiceCard from "@/components/ServiceCard";
 import { Button } from "@/components/ui/button";
@@ -159,40 +160,42 @@ export default function Home() {
   })}</script>
 </Helmet>
       <OrganizationSchema />
-      <Hero
-        title="Dachdecker Bochum – Ihr Partner rund ums Dach"
-        subtitle="Rex Bedachungs GmbH"
-        description="Rex Bedachungs GmbH ist Ihr Dachdecker-Meisterbetrieb in Bochum – autorisierter VELUX-Partner, spezialisiert auf energetische Dachsanierung nach GModG, 15 % BAFA-Grundförderung möglich, Flachdachabdichtung, Steildach, Reparaturen und Bauklempnerei."
-        imageUrl={heroImage}
-        imageFallbackUrl={heroImageFallback}
-        imageAlt="Dachdecker Bochum – Rex Bedachungs GmbH Steildach"
-        showCTAs={true}
-      />
+      <Dachreise>
+        <Hero
+          title="Dachdecker Bochum – Ihr Partner rund ums Dach"
+          subtitle="Rex Bedachungs GmbH"
+          description="Rex Bedachungs GmbH ist Ihr Dachdecker-Meisterbetrieb in Bochum – autorisierter VELUX-Partner, spezialisiert auf energetische Dachsanierung nach GModG, 15 % BAFA-Grundförderung möglich, Flachdachabdichtung, Steildach, Reparaturen und Bauklempnerei."
+          imageUrl={heroImage}
+          imageFallbackUrl={heroImageFallback}
+          imageAlt="Dachdecker Bochum – Rex Bedachungs GmbH Steildach"
+          showCTAs={true}
+        />
 
-      {/* Kennzahlen-Banner */}
-      <section className="bg-primary text-primary-foreground py-6">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div>
-              <p className="text-2xl md:text-3xl font-bold">Seit 1984</p>
-              <p className="text-sm opacity-80 mt-1">Meisterbetrieb in Bochum</p>
-            </div>
-            <div>
-              <p className="text-2xl md:text-3xl font-bold">40+ Jahre</p>
-              <p className="text-sm opacity-80 mt-1">Erfahrung im Ruhrgebiet</p>
-            </div>
-            <div>
-              <p className="text-2xl md:text-3xl font-bold">VELUX</p>
-              <p className="text-sm opacity-80 mt-1">Autorisierter VELUX-Partner</p>
-            </div>
-            <div>
-              {/* Zahlen aus dem Google-Unternehmensprofil, von Hand gepflegt (Stand siehe Text); kein AggregateRating-Schema */}
-              <p className="text-2xl md:text-3xl font-bold">4,6 ★</p>
-              <p className="text-sm opacity-80 mt-1">18 Google-Bewertungen, Stand 11/2026</p>
+        {/* Kennzahlen-Banner */}
+        <section className="bg-primary text-primary-foreground py-6">
+          <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+              <div>
+                <p className="text-2xl md:text-3xl font-bold">Seit 1984</p>
+                <p className="text-sm opacity-80 mt-1">Meisterbetrieb in Bochum</p>
+              </div>
+              <div>
+                <p className="text-2xl md:text-3xl font-bold">40+ Jahre</p>
+                <p className="text-sm opacity-80 mt-1">Erfahrung im Ruhrgebiet</p>
+              </div>
+              <div>
+                <p className="text-2xl md:text-3xl font-bold">VELUX</p>
+                <p className="text-sm opacity-80 mt-1">Autorisierter VELUX-Partner</p>
+              </div>
+              <div>
+                {/* Zahlen aus dem Google-Unternehmensprofil, von Hand gepflegt (Stand siehe Text); kein AggregateRating-Schema */}
+                <p className="text-2xl md:text-3xl font-bold">4,6 ★</p>
+                <p className="text-sm opacity-80 mt-1">18 Google-Bewertungen, Stand 11/2026</p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Dachreise>
 
       <section className="py-16 md:py-20 lg:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
