@@ -951,6 +951,51 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > Di 22.12.2026 ab 14:13:33 MEZ, sofern das JStG 2026 im BGBl verkündet ist; danach #146 §35c-Logik, #150 Dachanimation,
 > jeweils ≥ 48 h nach dem tatsächlichen `published_at` des Vorgängers. Die Termine aus dem Plan vom 17.12. gelten nur
 > noch als Richtung, da das Fenster jetzt erst nachmittags öffnet.
+>
+> **Stand 22.12.2026 (nach PR #150, Startseite 3D-Dachanimation):**
+> - **#150:** Interaktiver Dachaufbau auf der Startseite (`Dachreise.tsx`, `dachreise.css`, `player.ts`, `Home.tsx`),
+>   Scroll-Medien adaptiv je Gerät (`mini`/`telefon`/`breit`/`uhd`.mp4, Standbilder WebP), Bauder-Detailfenster,
+>   sichtbarer Hinweis „KI-gestützte 3D-Visualisierung“ im Film und im Detailfenster (KI-VO Art. 50).
+>   Medien als `media/dachreise.tar`, beim Build über `vite.config.ts` nach `dist/public/dach/` entpackt;
+>   `client/public/dach/uhd.mp4` direkt. `sitemap.xml`: `/` 2026-12-22. Stufe B, 8 Dateien.
+>   Reihenfolge abweichend vom Plan vom 20.12.: #150 vor dem §35c-Paket (#147, #146).
+> - **Deploy:** Merge durch Tim 22.12.2026 **15:06:21 MEZ** (Squash `437b32c`). Netlify `6b2a83df…`, `commit_ref 437b32c`,
+>   `context production`, `published_at` **22.12.2026 15:07:17 MEZ** (14:07:17.078 UTC), `state ready`, `plugin_state
+>   success`, `deploy_time` 51 s, Prerender- und MCP-Function vorhanden, Secret-Scan 809/0, 66 neue Dateien
+>   (1 Seite, 65 Assets), 31 Redirect-Regeln. **Gate eingehalten: 48 h 53 min** nach #148 (`published_at` 20.12.2026
+>   14:13:32 MEZ). #152 (Doku) nicht gate-relevant.
+> - **Größe `dist/public`** (lokaler `vite build`, Netlify-API nennt keine Gesamtgröße): vorher (`cb1f38e`) 32,5 MB /
+>   164 Dateien, nachher (`437b32c`) **84,9 MB / 232 Dateien** (+52,4 MB, +68). Medien: `uhd.mp4` 26,8 MB (vorher 63,7 MB),
+>   `breit.mp4` 9,8 MB, `telefon.mp4` 6,0 MB, `mini.mp4` 3,5 MB.
+> - **CI auf `437b32c`:** Checks #215, Prerender-Check #54, IndexNow submit #118 grün (jeweils erster Versuch).
+>   IndexNow: 1 URL, HTTP 200 – laut Sitemap-Diff `/`.
+> - **Live-Stichprobe (22.12.2026 ab ca. 15:08 MEZ, Chromium/Playwright, kein Formular abgesendet):** Desktop 1440,
+>   Desktop 1920 @2x, iPhone 13 hoch und quer, Pixel 7.
+>   - Auf allen fünf Profilen keine Konsolenfehler, keine HTTP-Fehler. LCP ist überall das Hero-Bild
+>     `dachdecker-bochum-steildach-hero.webp` (Lab-Werte ohne Drosselung 388–932 ms); in den ersten 2,5 s nach `load`
+>     ohne Scrollen keine Anfrage an `/dach/`.
+>   - Medienwahl: 1920 @2x → `uhd.mp4` + `aufbau-3840.webp`; Desktop 1440 @1x, iPhone 13 und Pixel 7 → `telefon.mp4` +
+>     `aufbau-1680.webp`; jeweils `detail.webp`. Animation läuft beim Scrollen (9–10 verschiedene Canvas-Bilder in
+>     11 Scrollschritten). Hinweis „KI-gestützte 3D-Visualisierung“ in allen Schritten sichtbar, mobil nur im letzten
+>     Schritt (Abspann) ausgeblendet. Bauder-Detailfenster öffnet auf allen Profilen, KI-Hinweis darin sichtbar.
+>   - iPhone 13 quer: Bühne endet bei 268 px, Anrufleiste beginnt bei 269 px – nichts verdeckt (hoch 588/591, Pixel 7
+>     763/766).
+>   - `/dach/mini|telefon|breit|uhd.mp4`: HTTP 200 mit `content-length` exakt 3.515.215 / 5.964.144 / 9.849.964 /
+>     26.804.844 B (= Byte-Tabelle im Player), `accept-ranges: bytes`, Range-Anfrage HTTP 206.
+>   - Prerender (Googlebot-UA): `x-prerendered: true`, Zeitstempel nach dem Deploy; Title „Dachdecker Bochum – Rex
+>     Bedachungs GmbH“, H1 „Dachdecker Bochum – Ihr Partner rund ums Dach“, 2 JSON-LD-Blöcke, KI-Hinweis im HTML.
+>   - `/sitemap.xml`: `/` 2026-12-22. `/kontakt` und `/dachfenster-bochum` unverändert erreichbar (HTTP 200,
+>     Prerender mit Title/H1).
+> - **Offen:** `/dachfenster-bochum` trägt weiterhin `lastmod` **2026-12-19** (live seit 17.12.); Korrektur mit #147.
+> - **Folgepunkte Januar 2027 (Dachanimation):**
+>   1. Verhalten bei Netzwechsel und langsamem Netz (Medienprofil) nachschärfen.
+>   2. AV1-Varianten der Scroll-Videos prüfen (H.264 bleibt Rückfall).
+>   3. Bildgenerator-Stern im Titelbild und in den Frames, zusammen mit dem Paket P1-e KI-Bilder.
+>   4. Einzelbild-Rückfall lädt beim Zurückscrollen erneut nach.
+> **Nächstes 48-h-Fenster:** ab **Do 24.12.2026 15:07:18 MEZ** (48 h nach `published_at` von #150; Heiligabend,
+> Termin mit Tim abstimmen).
+> **Plan:** #147 §35c-Texte, sofern das JStG 2026 im BGBl verkündet ist (mit `lastmod`-Korrektur `/dachfenster-bochum`);
+> danach #146 §35c-Logik, jeweils ≥ 48 h nach dem tatsächlichen `published_at` des Vorgängers.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -1037,6 +1082,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **Folgepaket Schema** | `Foerderung.tsx`: `creator` im `#primaryimage` als `Organization` (Name, URL) wie #134. `OrganizationSchema.tsx`: `foundingYear` → `foundingDate` (1984). `VeluxAustausch.tsx`, `VeluxRolllaeden.tsx`: `dateModified` als `YYYY-MM-DDT00:00:00+02:00` (Werte unverändert); Markenschreibweise „Velux“ → „VELUX“ (Text, FAQ/FAQPage, HowTo, Breadcrumb, Service, OG/Twitter), außerdem 2× auf `/foerderung` (Schema-`description`, `og:description`). `sitemap.xml`: `lastmod` 2026-12-15 für die beiden VELUX-Seiten | ✅ live (PR #143, gemergt 15.12.2026 10:29:40 MEZ per Squash, `5658f4e`; Stufe B, 5 Dateien; Gate eingehalten: **48 h 36 min** nach #140 (#141, #142 waren reine Doku); Netlify `6b210886…`, `commit_ref 5658f4e`, `published_at` 15.12.2026 **10:32:43 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 797/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #111: 2 URLs, HTTP 200; Checks-Lauf #186 grün; Prerender-Check #50 grün im ersten Versuch; Live-Stichprobe: JSON-LD live = Preview) — **Merge durch Tim** |
 | **P2-c Preisspannen brutto und Rest P1-b** | Netto-Richtwerte mit 19 % MwSt. auf brutto, gekennzeichnet „inkl. 19 % MwSt.“: `Dachreparatur.tsx` (Rinne partiell 180–360 €, Flachdach Einzelstelle 240–600 €), `BauklempnereiBochum.tsx` (Liste, FAQ/FAQPage: Alu 35–70 €/m, Zink 60–105 €/m, Fallrohr 50–85 €/m), `DachrinnenBochum.tsx` (Alu/Zink wie oben), `DachfensterBochum.tsx` (Rollladen-Karte ab ca. 890 € inkl. MwSt.; FAQ/FAQPage ohne Staffel 1.500/1.800 €), `VeluxAustausch.tsx` (zwei Preiskarten „Preis nach Aufmaß“). `sitemap.xml`: `lastmod` der fünf Seiten **2026-12-19** statt Livedatum 17.12. (Korrektur im nächsten Paket mit `sitemap.xml`) | ✅ live (PR #145, gemergt 17.12.2026 22:51:55 MEZ per Squash, `b808ac9`; Commit-Titel „geplant 19.12., nach Dachanimation“ veraltet; Stufe B, 6 Dateien; Gate eingehalten: **60 h 20 min** nach #143 (#144 Doku, #149 Tooling); Netlify `6b24597c…`, `commit_ref b808ac9`, `published_at` 17.12.2026 **22:53:08 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 800/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #114: 5 URLs, HTTP 200; Checks-Lauf #202 grün; Prerender-Check #52 grün im ersten Versuch; Live-Stichprobe: Bruttowerte in Text/FAQ/FAQPage, keine Staffel mehr) — **Merge durch Tim** |
 | **P2-a/b Datenschutz** | `Datenschutz.tsx`: Art.-21-Abschnitt, Netlify-Protokolle (Speicherdauer laut DPA), WhatsApp Business, Bewerbungen, WebMCP-Satz, Art. 7 Abs. 3, LDI NRW, Stand Dezember 2026. `ContactForm.tsx`: Datenschutzhinweis am Absende-Button. `sitemap.xml`: `/kontakt` 2026-12-20; vier #145-URLs auf 2026-12-17 korrigiert (`/dachfenster-bochum` offen, mit #147) | ✅ live (PR #148, gemergt 20.12.2026 14:12:56 MEZ per Squash, `ff1a09b`; Stufe A, 3 Dateien; Gate eingehalten: **63 h 20 min** nach #145; Netlify `6b27d459…`, `commit_ref ff1a09b`, `published_at` 20.12.2026 **14:13:32 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 802/0; IndexNow #116: 5 URLs, HTTP 200; Checks #209 und Prerender-Check #53 grün; Live-Stichprobe ok) — **Merge durch Tim** |
+| **Startseite 3D-Dachanimation** | `Dachreise.tsx`, `dachreise.css`, `player.ts`, `Home.tsx`: interaktiver Dachaufbau mit adaptiven Scroll-Medien, Bauder-Detailfenster, KI-Hinweis „KI-gestützte 3D-Visualisierung“ (KI-VO Art. 50). `media/dachreise.tar` + `client/public/dach/uhd.mp4` (26,8 MB), Entpacken in `vite.config.ts`. `sitemap.xml`: `/` 2026-12-22 | ✅ live (PR #150, gemergt 22.12.2026 15:06:21 MEZ per Squash, `437b32c`; Stufe B, 8 Dateien; Gate eingehalten: **48 h 53 min** nach #148; Netlify `6b2a83df…`, `commit_ref 437b32c`, `published_at` 22.12.2026 **15:07:17 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 809/0; `dist/public` 32,5 → 84,9 MB, 164 → 232 Dateien; IndexNow #118: 1 URL (`/`), HTTP 200; Checks #215 und Prerender-Check #54 grün; Live-Stichprobe auf fünf Geräteprofilen ok) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
