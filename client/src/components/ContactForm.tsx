@@ -75,6 +75,14 @@ export default function ContactForm() {
         >
           Nachricht senden
         </button>
+        <p className="mt-3 text-sm text-muted-foreground" data-testid="text-privacy-hint">
+          Ihre Angaben verwenden wir zur Bearbeitung Ihrer Anfrage. Das Formular wird über unseren
+          Hosting- und Formulardienstleister Netlify verarbeitet. Empfänger, Datenübermittlung in die
+          USA, Speicherdauer und Ihre Rechte:{" "}
+          <a href="/datenschutz" className="text-primary underline hover:no-underline">
+            Datenschutzhinweise
+          </a>
+        </p>
       </div>
     </form>
   );

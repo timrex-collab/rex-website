@@ -104,7 +104,7 @@ export default function Datenschutz() {
 
             <section>
               <h2 className="text-2xl font-semibold mb-4">5. Datenerfassung auf dieser Website</h2>
-              <h3 className="text-xl font-semibold mb-3">Server-Log-Dateien</h3>
+              <h3 id="server-logs" className="text-xl font-semibold mb-3 scroll-mt-28">Server-Log-Dateien</h3>
               <p>
                 Der Provider der Seiten erhebt und speichert automatisch Informationen in so 
                 genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. 
@@ -123,6 +123,12 @@ export default function Datenschutz() {
                 Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt 
                 im sicheren und fehlerfreien Betrieb der Website.
               </p>
+              <p>
+                Wie lange die Server-Log-Dateien gespeichert werden, richtet sich nach den Vorgaben
+                unseres Hosters Netlify. Laut dem Auftragsverarbeitungsvertrag von Netlify (Stand:
+                4. Dezember 2026) werden die Zugriffsprotokolle derzeit 30 Tage lang direkt
+                vorgehalten und anschließend bis zu 13 Monate archiviert.
+              </p>
 
               <h3 className="text-xl font-semibold mb-3 mt-6">Kontaktformular</h3>
               <p>
@@ -133,6 +139,64 @@ export default function Datenschutz() {
                 Übrigen Art. 6 Abs. 1 lit. f DSGVO (Beantwortung Ihrer Anfrage). Die Eingaben werden 
                 über Netlify Forms verarbeitet (siehe Abschnitt 3) und uns per E-Mail zugestellt. 
                 Darüber hinaus geben wir Ihre Daten nicht ohne Ihre Einwilligung weiter.
+              </p>
+
+              <h3 id="kontakt-email-telefon-whatsapp" className="text-xl font-semibold mb-3 mt-6 scroll-mt-28">
+                Kontakt per E-Mail, Telefon und WhatsApp
+              </h3>
+              <p>
+                Wenn Sie uns per E-Mail, Telefon oder WhatsApp kontaktieren, verarbeiten wir Ihre
+                Anfrage einschließlich der dabei mitgeteilten Daten (etwa Name, Telefonnummer,
+                E-Mail-Adresse und Inhalt Ihrer Nachricht) zur Bearbeitung Ihres Anliegens und für
+                Anschlussfragen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit Ihre Anfrage
+                auf einen Vertrag oder vorvertragliche Maßnahmen zielt, im Übrigen Art. 6 Abs. 1
+                lit. f DSGVO; unser berechtigtes Interesse liegt in der Beantwortung Ihrer Anfrage.
+                Die Daten verbleiben bei uns, bis der Zweck der Speicherung entfällt; gesetzliche
+                Aufbewahrungspflichten bleiben unberührt.
+              </p>
+              <p>
+                Für die Kommunikation per WhatsApp nutzen wir WhatsApp Business. Anbieter ist für
+                Nutzer in Europa die WhatsApp Ireland Limited, Merrion Road, Dublin 4, D04 X2K5,
+                Irland. Der WhatsApp-Link auf unserer Website überträgt beim Seitenaufruf keine Daten;
+                erst wenn Sie ihn anklicken, öffnet sich WhatsApp. Schreiben Sie uns dort, verarbeitet
+                auch WhatsApp Ihre Daten, etwa Ihre Telefonnummer und Angaben zur Nutzung des Dienstes.
+                Dabei können Daten an Unternehmen der Meta-Gruppe, auch in den USA, übermittelt
+                werden. Nach eigenen Angaben stützt WhatsApp solche Übermittlungen unter anderem auf
+                den Angemessenheitsbeschluss zum EU-US Data Privacy Framework und auf
+                Standardvertragsklauseln der Europäischen Kommission. Einzelheiten finden Sie in der{" "}
+                <a
+                  href="https://www.whatsapp.com/legal/privacy-policy-eea?lang=de"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  Datenschutzrichtlinie von WhatsApp
+                </a>
+                .
+              </p>
+              <p>
+                Die Kontaktaufnahme per WhatsApp ist freiwillig. Sie erreichen uns ebenso per
+                Telefon, E-Mail oder Kontaktformular. Bitte senden Sie uns über WhatsApp keine
+                sensiblen Daten, etwa Gesundheits- oder Bankdaten.
+              </p>
+
+              <h3 id="bewerbungen" className="text-xl font-semibold mb-3 mt-6 scroll-mt-28">Bewerbungen</h3>
+              <p>
+                Sie können sich über unser Kontaktformular oder per E-Mail bei uns bewerben. Wir
+                verarbeiten Ihre Bewerbungsdaten (etwa Kontaktdaten, Angaben zu Qualifikation und
+                Werdegang sowie mitgesendete Unterlagen), um über die Begründung eines
+                Beschäftigungsverhältnisses zu entscheiden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b
+                DSGVO in Verbindung mit § 26 BDSG bzw. Art. 88 DSGVO.
+              </p>
+              <p>
+                Kommt ein Beschäftigungsverhältnis zustande, übernehmen wir die erforderlichen Daten
+                in die Personalakte. Andernfalls löschen wir Ihre Bewerbungsdaten spätestens sechs
+                Monate nach Abschluss des Bewerbungsverfahrens, sofern Sie nicht in eine längere
+                Speicherung eingewilligt haben. Bis dahin bewahren wir sie auf, um uns gegen mögliche
+                Ansprüche aus dem Bewerbungsverfahren verteidigen zu können (Art. 6 Abs. 1 lit. f
+                DSGVO). Bewerbungen über das Kontaktformular werden über Netlify Forms verarbeitet
+                (siehe Abschnitt 3); dort gilt zusätzlich die Löschfrist aus „Speicherdauer von
+                Anfragen“.
               </p>
 
               <h3 className="text-xl font-semibold mb-3 mt-6">VELUX-Preisrechner und Angebotsanfragen</h3>
@@ -175,6 +239,12 @@ export default function Datenschutz() {
                 Diese Angaben nutzen wir, um zu erkennen, über welche Wege uns Anfragen erreichen.
                 Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt
                 darin, unsere Anfragewege zu verbessern.
+              </p>
+              <p>
+                Der Preisrechner stellt KI-Anwendungen in Ihrem Browser außerdem Werkzeuge zur
+                Verfügung (WebMCP). Diese Werkzeuge rechnen lokal in Ihrem Browser, übermitteln keine
+                Kontaktdaten an uns und senden keine Anfrage ab; die aufrufende KI-Anwendung
+                unterliegt den Bedingungen und Datenschutzhinweisen ihres Anbieters.
               </p>
 
               <h3 id="chatgpt-plugin" className="text-xl font-semibold mb-3 mt-6 scroll-mt-28">Anfragen über ChatGPT (Rex-Plugin)</h3>
@@ -301,7 +371,8 @@ export default function Datenschutz() {
               <h3 className="text-xl font-semibold mb-3 mt-6">Links zu anderen Anbietern</h3>
               <p>
                 Unsere Website enthält einfache Links zu anderen Anbietern, etwa zu unserem Eintrag
-                bei Google Maps und zu unseren Seiten bei Facebook und Instagram. Beim Aufruf unserer Website werden über diese Links keine
+                bei Google Maps, zu unseren Seiten bei Facebook und Instagram sowie zu WhatsApp (siehe
+                „Kontakt per E-Mail, Telefon und WhatsApp“). Beim Aufruf unserer Website werden über diese Links keine
                 Daten an die Anbieter übertragen. Erst wenn Sie einen Link anklicken, öffnet sich die
                 Seite des Anbieters; dort gilt dessen Datenschutzerklärung.
               </p>
@@ -310,26 +381,83 @@ export default function Datenschutz() {
               </p>
             </section>
 
+            <section
+              id="widerspruchsrecht"
+              aria-labelledby="widerspruchsrecht-titel"
+              className="border-2 border-primary rounded-md p-6 scroll-mt-28"
+            >
+              <h2 id="widerspruchsrecht-titel" className="text-2xl font-semibold mb-4">
+                8. Widerspruchsrecht nach Art. 21 DSGVO
+              </h2>
+              <p className="font-semibold">
+                Soweit wir Ihre Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes
+                Interesse) verarbeiten, haben Sie das Recht, aus Gründen, die sich aus Ihrer
+                besonderen Situation ergeben, jederzeit Widerspruch gegen diese Verarbeitung
+                einzulegen.
+              </p>
+              <p className="mt-4">
+                Das betrifft in dieser Datenschutzerklärung insbesondere die Server-Log-Dateien, die
+                Beantwortung von Anfragen außerhalb vorvertraglicher Maßnahmen, die Angabe zur
+                Herkunft einer Konfiguration bzw. Anfrage, den Missbrauchsschutz beim ChatGPT-Plugin
+                und die Aufbewahrung von Bewerbungsunterlagen. Legen Sie Widerspruch ein, verarbeiten
+                wir Ihre Daten nicht mehr zu diesen Zwecken, es sei denn, wir können zwingende
+                schutzwürdige Gründe für die Verarbeitung nachweisen, die Ihre Interessen, Rechte und
+                Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder
+                Verteidigung von Rechtsansprüchen.
+              </p>
+              <p className="mt-4">
+                Ihren Widerspruch richten Sie formlos an: Rex Bedachungs GmbH, Paulinenstraße 22,
+                44799 Bochum, E-Mail: info@rex-bedachung.de
+              </p>
+            </section>
+
             <section>
-              <h2 className="text-2xl font-semibold mb-4">8. Ihre Rechte</h2>
+              <h2 className="text-2xl font-semibold mb-4">9. Ihre Rechte</h2>
               <p>Sie haben jederzeit das Recht:</p>
               <ul className="list-disc pl-6 space-y-2">
                 <li>Auskunft über Ihre bei uns gespeicherten personenbezogenen Daten zu erhalten</li>
                 <li>Die Berichtigung unrichtiger Daten zu verlangen</li>
                 <li>Die Löschung Ihrer Daten zu verlangen</li>
                 <li>Die Einschränkung der Verarbeitung zu verlangen</li>
-                <li>Widerspruch gegen die Verarbeitung einzulegen</li>
                 <li>Datenübertragbarkeit zu verlangen</li>
               </ul>
               <p className="mt-4">
-                Für diese Anliegen wenden Sie sich bitte an: info@rex-bedachung.de
+                Zu Ihrem Widerspruchsrecht siehe Abschnitt 8.
+              </p>
+              <h3 className="text-xl font-semibold mb-3 mt-6">Widerruf Ihrer Einwilligung</h3>
+              <p>
+                Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese jederzeit
+                mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3 DSGVO). Die Rechtmäßigkeit der
+                bis zum Widerruf erfolgten Verarbeitung bleibt davon unberührt.
               </p>
               <p className="mt-4">
-                Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu 
-                beschweren. Für uns zuständig ist die Landesbeauftragte für Datenschutz und 
-                Informationsfreiheit Nordrhein-Westfalen.
+                Für diese Anliegen wenden Sie sich bitte an: info@rex-bedachung.de
+              </p>
+              <h3 className="text-xl font-semibold mb-3 mt-6">Beschwerderecht bei der Aufsichtsbehörde</h3>
+              <p>
+                Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu
+                beschweren. Für uns zuständig ist:
+              </p>
+              <p>
+                Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br />
+                Kavalleriestraße 2–4<br />
+                40213 Düsseldorf<br />
+                Postanschrift: Postfach 20 04 44, 40102 Düsseldorf<br />
+                Telefon: 0211 / 38424-0<br />
+                E-Mail: poststelle@ldi.nrw.de<br />
+                Website:{" "}
+                <a
+                  href="https://www.ldi.nrw.de"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  www.ldi.nrw.de
+                </a>
               </p>
             </section>
+
+            <p className="text-sm text-muted-foreground">Stand: Dezember 2026</p>
           </div>
         </div>
       </div>
