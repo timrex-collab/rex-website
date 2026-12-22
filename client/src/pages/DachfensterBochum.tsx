@@ -5,6 +5,7 @@ import AuthorSchema from "@/components/AuthorSchema";
 import ExpertenBlock from "@/components/ExpertenBlock";
 
 import Breadcrumb from "@/components/Breadcrumb";
+import Fensterreise from "@/components/fensterreise/Fensterreise";
 import Picture from "@/components/Picture";
 import {
   CheckCircle,
@@ -199,65 +200,67 @@ export default function DachfensterBochum() {
       ]} />
 
       {/* ── Hero ── */}
-      <section
-        className="relative text-white py-24 px-4 overflow-hidden"
-        data-testid="section-hero"
-      >
-        <Picture
-          src={heroImage}
-          fallback={heroImageFallback}
-          alt="Einbau eines VELUX Dachfensters in ein Steildach in Bochum"
-          className="absolute inset-0 w-full h-full object-cover"
-          fetchpriority="high"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30" aria-hidden="true" />
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4 max-w-3xl" data-testid="heading-hero">
-            Dachfenster Bochum – Einbau &amp; Austausch vom Meisterbetrieb
-          </h1>
-          <p className="text-base md:text-lg text-slate-100 mb-4 max-w-2xl leading-relaxed" data-testid="text-direktantwort">
-            Rex Bedachungs GmbH baut, tauscht und repariert Dachfenster in Bochum und Umgebung. Als autorisierter VELUX-Partner prüfen wir Modell, Dämmwert, Abdichtung und Förderfähigkeit direkt am Dach. So erhalten Sie eine technisch passende Lösung für mehr Licht, bessere Wärmedämmung und dauerhaft dichte Anschlüsse.
-          </p>
-          <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-xl" data-testid="text-hero-subtitle">
-            Neueinbau, Austausch und Reparatur – schnell, sauber, mit Förderung
-          </p>
-          <div className="flex flex-wrap gap-3 mb-8">
-            <Button
-              asChild
-              size="lg"
-              className="pulse-ring cta-pulse"
-              data-testid="button-hero-angebot"
-            >
-              <a href="/kontakt">Jetzt Angebot anfragen</a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="bg-white/10 border-white/40 text-white"
-              data-testid="button-hero-anrufen"
-            >
-              <a href="tel:+49234583100" className="flex items-center gap-2">
-                <Phone className="w-4 h-4" />
-                Jetzt anrufen
+      <Fensterreise>
+        <section
+          className="relative text-white py-24 px-4 overflow-hidden"
+          data-testid="section-hero"
+        >
+          <Picture
+            src={heroImage}
+            fallback={heroImageFallback}
+            alt="Einbau eines VELUX Dachfensters in ein Steildach in Bochum"
+            className="absolute inset-0 w-full h-full object-cover"
+            fetchpriority="high"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30" aria-hidden="true" />
+          <div className="relative z-10 max-w-7xl mx-auto">
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4 max-w-3xl" data-testid="heading-hero">
+              Dachfenster Bochum – Einbau &amp; Austausch vom Meisterbetrieb
+            </h1>
+            <p className="text-base md:text-lg text-slate-100 mb-4 max-w-2xl leading-relaxed" data-testid="text-direktantwort">
+              Rex Bedachungs GmbH baut, tauscht und repariert Dachfenster in Bochum und Umgebung. Als autorisierter VELUX-Partner prüfen wir Modell, Dämmwert, Abdichtung und Förderfähigkeit direkt am Dach. So erhalten Sie eine technisch passende Lösung für mehr Licht, bessere Wärmedämmung und dauerhaft dichte Anschlüsse.
+            </p>
+            <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-xl" data-testid="text-hero-subtitle">
+              Neueinbau, Austausch und Reparatur – schnell, sauber, mit Förderung
+            </p>
+            <div className="flex flex-wrap gap-3 mb-8">
+              <Button
+                asChild
+                size="lg"
+                className="pulse-ring cta-pulse"
+                data-testid="button-hero-angebot"
+              >
+                <a href="/kontakt">Jetzt Angebot anfragen</a>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="bg-white/10 border-white/40 text-white"
+                data-testid="button-hero-anrufen"
+              >
+                <a href="tel:+49234583100" className="flex items-center gap-2">
+                  <Phone className="w-4 h-4" />
+                  Jetzt anrufen
+                </a>
+              </Button>
+            </div>
+            <p className="text-sm text-slate-300 font-medium" data-testid="text-trust-badge">
+              Autorisierter VELUX-Partner &bull; 40+ Jahre Erfahrung &bull; Ruhrgebiet
+            </p>
+            <p className="text-sm text-slate-200 mt-3" data-testid="text-preisrechner-hint">
+              Lieber selbst kalkulieren?{" "}
+              <a
+                href="/velux-preisrechner-bochum"
+                className="text-blue-300 underline underline-offset-2 hover:no-underline font-medium"
+                data-testid="link-hero-preisrechner"
+              >
+                Zum VELUX-Preisrechner &rarr;
               </a>
-            </Button>
+            </p>
           </div>
-          <p className="text-sm text-slate-300 font-medium" data-testid="text-trust-badge">
-            Autorisierter VELUX-Partner &bull; 40+ Jahre Erfahrung &bull; Ruhrgebiet
-          </p>
-          <p className="text-sm text-slate-200 mt-3" data-testid="text-preisrechner-hint">
-            Lieber selbst kalkulieren?{" "}
-            <a
-              href="/velux-preisrechner-bochum"
-              className="text-blue-300 underline underline-offset-2 hover:no-underline font-medium"
-              data-testid="link-hero-preisrechner"
-            >
-              Zum VELUX-Preisrechner &rarr;
-            </a>
-          </p>
-        </div>
-      </section>
+        </section>
+      </Fensterreise>
 
       <ExpertenBlock normen={["Autorisierter VELUX-Partner", "BEG EM Uw ≤ 1,0", "GModG 2026"]} />
 
