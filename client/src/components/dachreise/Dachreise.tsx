@@ -52,6 +52,7 @@ export default function Dachreise({ children }: { children: ReactNode }) {
           <div className="rd-film">
             <canvas
               className="rd-image"
+              role="img"
               aria-label="Auf den Sparren liegt die orange Dampfbremse BauderVAP DB, darüber die Aufsparrendämmung BauderPIR PLUS mit integrierter Unterdeckung, Lattung, Ziegel und Photovoltaik."
             ></canvas>
 
