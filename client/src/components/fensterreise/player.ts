@@ -42,17 +42,40 @@ const cues: [number, number, number, number, string, string][] = [
   [0.09, 0.14, 0.24, 0.29, "Dachfenster", "Fenster zu."],
   [0.3, 0.35, 0.41, 0.46, "Einbau", "Was darunter steckt."],
 ];
-/** Lage des Aufbaus im letzten Bild, als Anteil von Breite und Höhe. */
-const box = { left: 0.37, right: 0.89 };
+/** Seitenverhältnis der beiden Filme: quer für Desktop, hoch für Handys. */
+const wide = 16 / 9,
+  tall = 4 / 5;
+/** Anteil der Breite, der im letzten Bild sichtbar sein muss. */
+const span = 0.82;
+/** Unterkante des Aufbaus im letzten Bild als Anteil der Höhe: hoch, quer. */
+const foot = [0.69, 1];
 /** Hinweispunkte im letzten Bild, Reihenfolge wie in Fensterreise.tsx. */
-const points: [number, number][] = [
-  [0.612, 0.132],
-  [0.475, 0.305],
-  [0.468, 0.447],
-  [0.545, 0.537],
-  [0.43, 0.652],
-  [0.43, 0.75],
-  [0.41, 0.882],
+const points: Record<"quer" | "hoch", [number, number][]> = {
+  quer: [
+    [0.781, 0.435],
+    [0.2998, 0.2216],
+    [0.3024, 0.3529],
+    [0.2461, 0.3973],
+    [0.2797, 0.5079],
+    [0.2667, 0.5805],
+    [0.2497, 0.6826],
+  ],
+  hoch: [
+    [0.825, 0.45],
+    [0.2274, 0.1814],
+    [0.2371, 0.2851],
+    [0.2249, 0.3562],
+    [0.2303, 0.4204],
+    [0.2092, 0.4733],
+    [0.2139, 0.5447],
+  ],
+};
+/** Himmel des Films als Formel (je Farbe: 1, u, v, u*v, u*u, v*v). Füllt bei
+ *  sehr breiten oder schmalen Fenstern den Rand, ohne Bildteile zu wiederholen. */
+const sky = [
+  [168.5, -8.5, 22.4, -55.1, 23.5, 117.4],
+  [198.3, 2.8, 27.3, -29.7, 9.6, 38.4],
+  [253.9, -6.9, 8.4, -5.7, 7.3, -2.8],
 ];
 
 function map(table: [number, number][], v: number, from = 0) {
@@ -79,12 +102,16 @@ export function mount(root: HTMLElement) {
     film = get(".rd-film"),
     canvas = get<HTMLCanvasElement>(".rd-image"),
     shade = get(".rd-shade"),
+    label = get(".rd-ki"),
     copy = get(".rd-caption"),
     diagram = get(".fr-map"),
     control = get(".rd-control"),
     action = get(".rd-action-name"),
     skip = get(".rd-skip"),
     bar = get(".rd-progress > div");
+  const backdrop = document.createElement("canvas");
+  backdrop.width = backdrop.height = 40;
+  const air = backdrop.getContext("2d")!;
   const items = Array.from(diagram.querySelectorAll<HTMLElement>("li"));
   const marks = Array.from(diagram.querySelectorAll<SVGGElement>("g"));
   const ctx = canvas.getContext("2d", { alpha: false });
@@ -100,7 +127,8 @@ export function mount(root: HTMLElement) {
     navH = 64,
     start = 0,
     travel = 1,
-    upright = false;
+    upright = false,
+    listed = false;
   let progress = 0,
     target = 0,
     raf = 0,
@@ -137,12 +165,18 @@ export function mount(root: HTMLElement) {
     navH = document.querySelector("nav")?.getBoundingClientRect().height || 64;
     const callBar = innerWidth < 768 ? 76 : 0;
     endH = Math.max(260, innerHeight - navH - callBar);
-    upright = width / endH < 1.1;
-    root.classList.toggle("fr-upright", upright);
+    // Der Hochformat-Film zeigt den mittleren Streifen des Header-Fotos und
+    // reicht deshalb nur, solange der Header nicht breiter ist als dieser Streifen.
+    upright = width / Math.min(startH, endH) <= tall;
+    // Schmale Fenster bekommen statt langer Linien eine Liste unter dem Bild.
+    listed = width / endH < 1.1;
+    root.classList.toggle("fr-upright", listed);
     // Ein Header, der höher ist als der Bildschirm, wird erst zu Ende gelesen.
     const hidden = Math.max(0, startH - endH);
-    start =
-      root.getBoundingClientRect().top + window.scrollY - navH + hidden;
+    start = root.getBoundingClientRect().top + window.scrollY - navH + hidden;
+    // Von ihm bleibt der untere Teil stehen; was oben steht, rückt dorthin nach.
+    label.style.transform = diagram.style.transform = `translateY(${hidden}px)`;
+    diagram.style.height = endH + "px";
     travel = clamp(innerHeight / 1100) * 2100 + 2300;
     if (idle()) {
       sticky.style.top = "";
@@ -152,20 +186,26 @@ export function mount(root: HTMLElement) {
       root.style.height = startH + travel + "px";
       sticky.style.height = startH + "px";
     }
-    const tall = Math.max(startH, endH);
+    const full = Math.max(startH, endH);
     const pixel = Math.min(
       devicePixelRatio || 1,
-      Math.sqrt((callBar ? 3.2e6 : 8.3e6) / (width * tall)),
+      Math.sqrt((callBar ? 3.2e6 : 8.3e6) / (width * full)),
     );
     canvas.width = Math.round(width * pixel);
-    canvas.height = Math.round(tall * pixel);
+    canvas.height = Math.round(full * pixel);
     // Feste Höhe: der Header schrumpft beim Start, das Bild darf es nicht.
-    canvas.style.height = tall + "px";
+    canvas.style.height = full + "px";
     const wish = format(width, endH, pixel);
-    const key = wish === "uhd" ? "breit" : wish;
+    const key = upright
+      ? wish === "mini"
+        ? "hochmini"
+        : "hoch"
+      : wish === "uhd"
+        ? "breit"
+        : wish;
     if (!sequence || sequence.profile !== key) {
       sequence?.dispose();
-      sequence = new Sequence(key, queue, media);
+      sequence = new Sequence(key, queue, upright ? portrait : media);
       warmed = false;
     }
     shown = "";
@@ -179,45 +219,59 @@ export function mount(root: HTMLElement) {
     queue();
   }
 
+  /** Oberkante der Liste unter dem Bild, darunter liegen noch die Knöpfe. */
+  const listTop = (H: number) =>
+    H - (H < 600 ? 194 : width < 600 ? 226 : 290);
+
   /** Bildlage: am Anfang deckungsgleich mit dem Header-Foto, offen ganz im Blick. */
   function place(H: number, open: number) {
-    const ratio = 16 / 9;
-    const cover = Math.max(width, H * ratio);
-    let w = Math.min(width, H * ratio),
-      x = width - w,
-      y = (H - w / ratio) * 0.5;
-    if (upright) {
-      const top = innerHeight > 740 ? 70 : 24,
-        room = H - 226 - top;
-      w = Math.min((width * 0.95) / (box.right - box.left), room * ratio);
-      x = width * 0.5 - ((box.left + box.right) / 2) * w;
-      y = top + (room - w / ratio) * 0.4;
-    }
-    const cx = (width - cover) / 2,
-      cy = (H - cover / ratio) / 2;
+    const cover = Math.max(width, H * wide);
+    // Der Hochformat-Film ist der 864 von 1920 Pixel breite Mittelstreifen.
+    const w0 = upright ? (cover * 864) / 1920 : cover,
+      ratio = upright ? tall : wide;
+    const w1 = upright
+      ? Math.min(H * tall, width / span, (listTop(H) / foot[0]) * tall)
+      : listed
+        ? Math.min(width / span, H * wide)
+        : Math.min(width, H * wide);
+    const w = lerp(w0, w1, open),
+      h = w / ratio;
+    // Übrige Höhe über der Liste teilt sich oben und unten auf (Tablet).
+    const spare = listTop(H) - (w1 / ratio) * foot[+!upright];
+    // Mit Linien links rückt der Aufbau etwas nach rechts, weg von den Texten.
     return {
-      x: lerp(cx, x, open),
-      y: lerp(cy, y, open),
-      w: lerp(cover, w, open),
-      h: lerp(cover, w, open) / ratio,
+      x: (width - w) / 2 + (listed ? 0 : 0.03 * w * open),
+      y: lerp((H - h) / 2, listed ? Math.max(0, spare / 2) : (H - h) / 2, open),
+      w,
+      h,
     };
   }
   function layout() {
     const p = place(endH, 1);
-    if (upright) {
-      const list = Math.min(endH - 226, p.y + p.h + 12);
-      root.style.setProperty("--list", list + "px");
-    }
-    const top = endH * 0.1,
-      bottom = endH - (endH < 640 ? 40 : 128);
-    points.forEach(([u, v], i) => {
+    if (listed)
+      root.style.setProperty(
+        "--list",
+        Math.min(listTop(endH), p.y + p.h * foot[+!upright]) + "px",
+      );
+    const gap = endH < 420 ? 26 : endH < 640 ? 36 : 50;
+    let next = 0;
+    points[upright ? "hoch" : "quer"].forEach(([u, v], i) => {
       const px = p.x + u * p.w,
         py = p.y + v * p.h;
-      const ly = lerp(top, bottom, i / (points.length - 1));
-      items[i].style.top = upright ? "" : ly + "px";
-      if (!upright) {
-        const from = items[i].offsetLeft + items[i].offsetWidth + 14;
-        const bend = Math.max(from + 6, Math.min(px - 24, p.x + p.w * 0.35));
+      // Die Eindeckung steht rechts oben im Himmel, alle anderen links.
+      const right = i === 0;
+      const ly = right ? py - 0.14 * p.h : Math.max(py, next);
+      if (!right) next = ly + gap;
+      const { style } = items[i];
+      style.top = listed ? "" : ly + "px";
+      if (!listed) {
+        const box = items[i];
+        const from = right
+          ? box.offsetLeft - 12
+          : box.offsetLeft + box.offsetWidth + 12;
+        const bend = right
+          ? Math.min(from - 18, px + 0.06 * p.w)
+          : Math.max(from, px - 30);
         const d = `M${from} ${ly}H${bend}L${px} ${py}`;
         marks[i]
           .querySelectorAll("path")
@@ -230,33 +284,35 @@ export function mount(root: HTMLElement) {
     });
   }
 
+  /** Himmel für die Fläche außerhalb des Films, gerechnet statt kopiert. */
+  function fill(p: { x: number; y: number; w: number; h: number }, H: number) {
+    const n = backdrop.width,
+      data = air.createImageData(n, n);
+    for (let j = 0, k = 0; j < n; j++)
+      for (let i = 0; i < n; i++, k += 4) {
+        let u = (((i + 0.5) / n) * width - p.x) / p.w;
+        const v = 0.42 * Math.tanh((((j + 0.5) / n) * H - p.y) / p.h / 0.42);
+        if (upright) u = 0.5 + (u - 0.5) * 0.45;
+        const t = [1, u, v, u * v, u * u, v * v];
+        for (let c = 0; c < 3; c++)
+          data.data[k + c] = sky[c].reduce((sum, a, q) => sum + a * t[q], 0);
+        data.data[k + 3] = 255;
+      }
+    air.putImageData(data, 0, 0);
+    ctx!.drawImage(backdrop, 0, 0, width, H);
+  }
+
   function paint(near: Shot, other: Shot | undefined, mix: number, H: number) {
     const id = other ? lerp(near.id, other.id, mix) : near.id;
-    const { x, y, w, h } = place(H, fade(closed + 45, last - 12, id));
+    const p = place(H, fade(last - 34, last - 6, id));
     const c = ctx!;
     c.setTransform(canvas.width / width, 0, 0, canvas.width / width, 0, 0);
+    // Der Film steht immer genau einmal im Bild. Erst wenn ringsum nur noch
+    // Himmel zu sehen ist, darf er kleiner werden als die Fläche.
+    if (p.x > 0 || p.y > 0 || p.y + p.h < H) fill(p, H);
     const draw = ({ image }: Shot, alpha: number) => {
-      const iw =
-          (image as VideoFrame).displayWidth ||
-          (image as HTMLVideoElement).videoWidth ||
-          (image as HTMLImageElement).naturalWidth,
-        ih =
-          (image as VideoFrame).displayHeight ||
-          (image as HTMLVideoElement).videoHeight ||
-          (image as HTMLImageElement).naturalHeight;
       c.globalAlpha = alpha;
-      // Der Himmel am Bildrand wird weitergezogen, damit keine Balken entstehen:
-      // je [Quelle, Länge, Ziel, Länge] für davor, Bild, danach.
-      const spans = (from: number, size: number, src: number, full: number) => [
-        ...(from > 0 ? [[1, 2, -1, from + 2]] : []),
-        ...(from + size < full
-          ? [[src - 3, 2, from + size - 1, full - from - size + 2]]
-          : []),
-        [0, src, from, size],
-      ];
-      for (const [sy, sh, dy, dh] of spans(y, h, ih, H))
-        for (const [sx, sw, dx, dw] of spans(x, w, iw, width))
-          c.drawImage(image, sx, sy, sw, sh, dx, dy, dw, dh);
+      c.drawImage(image, p.x, p.y, p.w, p.h);
     };
     draw(near, 1);
     if (other && mix > 0) draw(other, mix);
@@ -282,12 +338,18 @@ export function mount(root: HTMLElement) {
   }
   function draw() {
     const p = progress;
-    const stage = fade(0.005, 0.07, p) * (1 - fade(0.93, 0.995, p));
+    // Höher als der Bildschirm: Der Header behält seine Höhe, damit beim Scrollen
+    // nichts springt. Nur das Bild passt sich an, während das Fenster zugeht.
+    const high = startH > endH;
+    const stage = high
+      ? fade(0.06, 0.2, p) * (1 - fade(0.87, 0.96, p))
+      : fade(0.005, 0.07, p) * (1 - fade(0.93, 0.995, p));
     const H = Math.round(lerp(startH, endH, stage));
     if (!idle()) {
-      hero.style.height = H + "px";
+      hero.style.height = (high ? startH : H) + "px";
       hero.style.minHeight = "0";
-      sticky.style.top = navH - Math.max(0, H - endH) + "px";
+      sticky.style.top = navH - Math.max(0, startH - endH) + "px";
+      canvas.style.transform = high ? `translateY(${startH - H}px)` : "";
     } else hero.style.minHeight = "";
 
     const use = p > 0.001 && p < 0.999;
@@ -325,7 +387,9 @@ export function mount(root: HTMLElement) {
       }
     }
     const visible =
-      frame >= 0 && use ? fade(0.008, 0.055, p) * (1 - fade(0.968, 0.996, p)) : 0;
+      frame >= 0 && use
+        ? fade(0.008, 0.055, p) * (1 - fade(0.968, 0.996, p))
+        : 0;
     film.style.opacity = fix(visible);
     const words = 1 - fade(0.003, 0.045, p) + fade(0.965, 0.996, p);
     text.style.opacity = fix(words);
@@ -440,6 +504,14 @@ export function mount(root: HTMLElement) {
     hero.style.minHeight = "";
     fit();
   };
+  // Unter Last kann das Gerät die Zeichenfläche samt entpackter Filmbilder kurz
+  // wegnehmen. Danach die Bilder aus den geladenen Daten neu holen und malen.
+  const onRestored = () => {
+    sequence.suspend(true);
+    warmed = false;
+    shown = "";
+    queue();
+  };
   const onMotion = () => {
     cancel();
     opted = false;
@@ -459,6 +531,7 @@ export function mount(root: HTMLElement) {
     }
   });
   observer.observe(text);
+  canvas.addEventListener("contextrestored", onRestored);
   control.addEventListener("click", toggle);
   control.addEventListener("pointerenter", warm);
   skip.addEventListener("click", finish);
@@ -479,6 +552,7 @@ export function mount(root: HTMLElement) {
     disposed = true;
     sequence.dispose();
     observer.disconnect();
+    canvas.removeEventListener("contextrestored", onRestored);
     cancelAnimationFrame(raf);
     clearTimeout(restTimer);
     window.removeEventListener("scroll", sync);
@@ -492,6 +566,8 @@ export function mount(root: HTMLElement) {
   };
 }
 
-// Erzeugte Bytetabelle der Filme (Stelle und Größe jedes Einzelbilds).
+// Erzeugte Bytetabellen der Filme (Stelle und Größe jedes Einzelbilds).
 // prettier-ignore
-const media: Media = { base: "/dach/fenster/", streams: {"mini":{"bytes":1842207,"config":"0164001fffe1001d6764001facb301e022fdcd40808050000003001000000303c0f183268001000668e970b2c8b0fdf8f800","first":1850,"sizes":[47240,303,3255,4996,7688,7171,6782,2531,2554,1976,53004,1909,1458,1465,1698,1893,1689,1559,2717,1684,50955,1359,1625,1383,1375,2492,1620,1696,1772,2121,49268,1911,3270,2108,2024,2248,2093,1993,2190,2747,52692,1893,1958,2020,1902,1963,2715,1985,2057,2380,55272,2041,2156,3459,2080,2361,2466,2317,2034,2041,56273,1910,2189,2172,2388,2556,2558,3393,1751,1508,56302,738,687,797,1426,1509,1995,1437,397,323,54288,664,318,890,441,107,784,6950,14813,11363,47247,2414,4385,5647,6753,7089,7325,8208,8608,8619,43400,7187,13262,7778,10337,9178,8262,8087,10070,9199,40735,5615,8342,8040,7466,7489,9328,9922,8820,8170,33127,10624,10187,8975,12149,12064,10117,8368,9207,7957,31493,6024,8450,8514,7691,7606,9493,11599,7156,10422,26035,6268,6684,10424,9297,8333,7692,9321,7805,6663,29164,5167,5631,5732,5412,6476,5686,5244,5614,6575,27949,3882,4645,5702,5255,5185,5040,5482,5271,4978,26657,4174,6375,4498,5316,5083,4521,4559,4857,4955,28247,3095,4050,4099,4092,4452,4427,4571,4613,4374,29178,2490,3271,3838,3464,3817,3716,4022,3475,3602,29866,2292,2955,3019,2950,3818,3165,3725,3062,3115,31134,1137,2242,2147,2501,2456,2407,2412,1690,1506,31115,838,472,927,160],"step":10,"codec":"avc1.64001f","width":960,"height":540},"telefon":{"bytes":3343953,"config":"0164001fffe1001c6764001facb300a00b74d40808050000030001000003003c0f18326801000668e9704cb22cfdf8f800","first":1881,"sizes":[81186,719,7510,12309,17338,16420,14349,5066,5308,3899,86889,4268,2909,2907,3797,3797,3176,2984,5326,3296,84549,2951,3237,3053,2754,4640,3096,3083,3527,3932,83045,3668,5897,3551,3774,4323,3988,3522,3792,5254,88836,3547,3584,3664,3601,3526,5118,3589,3851,4272,92548,3997,3963,6433,4073,4263,4498,4278,3711,3628,94941,3754,3876,4203,4340,4598,4586,6107,3251,2784,94091,1512,1305,1596,2687,2603,3506,2727,1033,1225,90016,1895,1100,3906,4186,325,2619,19229,32304,25863,77414,5312,8589,11000,12185,12323,12699,14884,14886,14672,71282,14274,23073,14067,18426,17208,14830,14168,18466,16682,67366,11311,16579,15773,14111,13612,17773,18488,15704,15733,54342,20216,18675,16354,22327,22149,18724,15664,17745,15293,51644,11609,16995,16449,14915,14513,18475,21665,13584,19665,44256,12055,12841,19793,17562,15260,14016,17990,14695,12455,48868,11365,11198,10902,10448,12475,11185,10552,10323,12455,47154,7935,8862,11228,10344,9730,9761,11172,9975,9086,44852,9168,12579,9123,10536,10171,8786,9227,9817,9388,48218,6552,8206,8487,7752,8571,8723,9108,9237,8278,50047,5564,7316,7679,7087,7652,7590,8560,7019,7512,51341,5748,6730,6799,6370,7214,6527,7357,6975,6240,54040,2656,5080,5030,5194,5150,5268,5656,4077,4476,54588,2148,1420,2401,711],"step":10,"codec":"avc1.64001f","width":1280,"height":720},"breit":{"bytes":6439560,"config":"01640028ffe1001c67640028acb280f0044fcb3502020140000003004000000f03c60c9601000668e9305cb22cfdf8f800","first":1929,"sizes":[147404,2838,21993,29928,39711,38013,36709,11516,12194,7924,144751,9217,5988,5987,7894,7774,6309,6224,11527,6820,143043,6388,6558,5717,5387,9523,5961,6208,8449,7899,141334,6729,11060,6701,6818,8236,7238,6751,7329,9874,150804,6726,7153,6773,6395,6214,9937,6696,7331,8444,157009,7407,7517,11689,8784,8368,8765,8283,7141,6721,162055,7252,7274,7969,8766,8454,8288,11422,6613,6243,161279,3858,3438,4021,6325,5531,7137,5311,2949,5088,155664,6620,11064,20492,16027,607,11825,46353,67298,58410,132216,13845,18765,22108,24328,24025,25259,28438,28927,28196,119864,29152,42447,29442,35075,32652,28463,29050,34756,32259,112422,25192,32318,31508,27333,28366,34877,35272,30682,31467,91618,37680,34111,32156,41611,41240,34033,31152,33569,30009,85233,24628,32908,32422,28342,28776,34892,41284,27547,37562,74726,24997,26475,37894,34097,28652,27391,32889,28707,23747,82150,23731,23420,21072,22580,24407,23543,20474,21593,24535,79288,17473,20432,23033,21550,19510,21360,21999,21104,17935,76594,19787,26193,20549,21684,21652,17731,19883,20367,20261,81578,16755,18492,19828,17372,19305,19664,20640,20222,19956,87093,15685,17415,18634,16548,18245,16617,21026,15999,17743,90675,16950,16571,18427,15488,19254,14847,19348,18268,14827,97679,9908,14668,13547,13860,12167,13900,13931,10279,12769,102634,9507,7501,12460,4693],"step":10,"codec":"avc1.640028","width":1920,"height":1080}} };
+const media: Media = { base: "/dach/fenster/", streams: {"breit":{"bytes":5961039,"config":"01640033ffe1001d67640033acb30050016b4d40808050000003001000000303c0f183268001000668e970b3c8f0fdf8f800","first":1918,"sizes":[166307,1946,3632,8778,14363,26303,25875,28966,23457,12097,225092,4056,4838,4533,4505,4591,4564,4922,5530,5901,220013,6369,7416,8056,8409,9121,9816,10009,10182,10401,204451,9308,10468,10047,10682,10473,10660,11797,12696,12176,193841,9971,10117,10728,10595,10363,10088,10356,10680,10071,203794,8682,9582,10093,9956,10600,10986,9823,9621,9475,199944,7515,9261,9666,10094,10747,10591,10532,9814,9235,171516,4539,10252,21441,26274,32713,36577,40869,42942,45466,140038,24256,37923,36557,31873,23018,12777,4940,7146,12216,151995,13193,14869,15298,14362,14111,15768,16982,16600,16260,132251,13535,16141,20455,26248,27493,26773,21969,19474,18493,101978,14807,16107,16422,15691,15105,15121,14386,14385,10892,96234,8904,11174,11097,11561,13295,14271,14153,14367,14185,90220,11831,13375,14184,16314,15198,14729,15559,16280,16243,88867,14573,15402,15085,15425,15708,16288,15979,15676,16141,89444,12291,15713,16225,16176,15978,16131,17352,17173,16932,99056,11971,14198,14875,15827,16170,16347,16307,16325,16225,112902,12145,13860,14329,14507,14372,15048,14748,14330,14403,120249,12392,13613,14063,13521,12702,12175,12028,11778,11485,125089,7920,8796,8835,8861,9105,8881,8809,8535,8477,126834,5964,6952,7166,7480,7413,7482,7284,7512,7168,138101,3947,4567,5047,4851,4749,3248,2431,1229,649,125293,873,579,765,421],"step":10,"codec":"avc1.640033","width":2560,"height":1440},"telefon":{"bytes":3313806,"config":"01640028ffe1001d67640028acb300c80e7f3cd40808050000030001000003003c0f18326801000668e970f3c8f0fdf8f800","first":1882,"sizes":[104344,795,2117,4016,6405,11413,11629,13505,10796,6158,135165,1656,2098,2210,2424,2632,2670,2719,2970,3209,131870,3332,3995,4315,4491,4757,4910,5073,5304,5330,121092,4745,5873,5373,5717,5756,5728,6557,7215,6945,114872,5603,5631,5506,5703,5830,5671,5525,5997,5679,122638,4809,5396,5494,5827,6292,6116,5398,5230,4785,120477,3860,4969,5161,5601,5638,5333,5265,5150,4725,104312,1939,4529,9930,13346,17026,19611,21394,22763,24444,79693,11024,19709,18585,16565,11059,6084,2806,3171,6858,83915,7543,8724,8763,7903,7683,9033,9694,9695,8959,74521,8029,8780,11305,15248,15310,15023,11740,10275,9871,56940,7911,9561,9321,8670,8357,8670,8159,7754,6083,52603,4138,5392,5649,5938,7247,7390,7636,7917,7958,49298,6223,7136,7845,8677,8312,8091,8807,8934,9054,49026,7646,8538,8304,8516,8656,8827,8560,8912,8810,50169,6053,7911,8153,8664,8579,8740,9203,9278,9224,55973,5818,7624,7882,8635,8661,9287,9073,8928,8768,64550,5688,7271,7135,7276,7500,7717,7532,7591,7187,68636,5550,7064,7332,6859,6663,6649,6532,6176,6477,71056,3218,4199,4134,4364,4748,4550,4642,4595,4639,70841,2437,3155,3216,3416,3668,3434,3468,3581,3430,76285,1806,2123,2360,2112,1754,1094,696,418,245,67281,434,308,225,166],"step":10,"codec":"avc1.640028","width":1600,"height":900},"mini":{"bytes":1534816,"config":"0164001fffe1001d6764001facb301e022fdcd40808050000003001000000303c0f183268001000668e970b3c8f0fdf8f800","first":1850,"sizes":[52098,272,906,1661,2412,3385,3824,4423,3794,1989,65755,652,916,1051,1077,1233,1353,1378,1401,1627,63834,1298,1753,1844,2001,2094,2154,2337,2381,2432,57504,1742,2412,2568,2536,2617,2582,3142,3457,3212,55009,2447,2661,2865,2978,3034,2801,2839,2915,2672,59317,2252,2724,2641,2750,2886,3051,2817,2597,2352,58825,1716,2198,2414,2556,2743,2416,2479,2247,2116,52354,860,1711,3672,5625,7651,8327,8843,10008,10245,38677,3386,7915,7724,6767,4428,2450,942,1177,3092,38236,3439,3980,4417,3884,3390,4070,4672,4670,4274,34654,3686,4118,5178,7182,7414,6978,4997,4364,4129,26434,3336,3546,3980,4091,3824,3758,3812,3413,2626,24256,1556,2238,2523,2635,3266,3641,3411,3653,3661,22998,2657,3115,3770,3880,3832,3798,4143,4270,4251,22379,3433,3968,3957,4127,4145,4222,4334,4217,4216,23702,2626,3643,3945,3857,4004,4173,4359,4338,4376,26669,2339,3259,3696,3995,4074,4044,4176,4123,4094,29933,2208,3151,3206,3483,3254,3542,3405,3460,3347,31506,2243,3059,2919,3030,3195,3123,3258,3171,3074,33079,1339,1976,2140,2088,2264,2161,2179,2240,2236,32659,886,1265,1424,1530,1585,1545,1784,1750,1474,35331,646,861,782,720,533,343,163,98,56,31053,104,80,73,77],"step":10,"codec":"avc1.64001f","width":960,"height":540}} };
+// prettier-ignore
+const portrait: Media = { base: "/dach/fenster/hoch/", streams: {"hoch":{"bytes":3423619,"config":"01640032ffe1001c67640032acb300b4071fcb3502020140000003004000000f03c60c9a01000668e971cf23c0fdf8f800","first":1869,"sizes":[87110,1553,2754,5609,7690,13367,14957,13801,12684,6886,114361,2546,2884,2990,3298,3632,3600,3726,4201,4656,110390,4642,6159,6765,7239,7988,8434,8991,9165,9356,98355,7908,9115,9174,9430,9464,9266,10426,10736,10327,93502,7590,8485,8188,8976,8928,8512,8275,8797,9108,105355,7012,7875,8477,8782,9161,9301,8381,7619,7347,103267,6080,7281,7426,8019,8209,8329,7972,7639,7180,88623,3075,6528,11414,14881,17811,20305,22127,23501,24221,72480,13170,20407,19685,17867,12499,6525,2969,4184,7952,77807,7101,8196,8749,8019,8086,9093,10172,9488,9285,69412,7593,8981,10544,13488,13160,11686,9973,8946,8213,45401,5459,7188,7414,8039,7666,7391,7976,8536,7241,43743,5588,7071,8361,9026,9095,9206,8734,9168,9490,41894,8718,9104,9826,11706,11026,11644,11505,11180,11248,45720,8581,9895,10265,10732,10844,11433,11846,11563,12516,49138,9557,11002,11473,11953,11964,12017,12075,12223,11403,56322,8164,9409,10116,10646,11034,10648,10665,10827,12110,66668,8546,9386,9934,9517,9129,9251,9417,9044,9168,69470,5969,6624,6831,7464,7716,7537,7411,7307,7049,70983,4855,5532,5715,5731,5597,5451,5620,5283,5784,71498,3446,4237,4531,4351,4597,4466,4266,4283,4222,76106,2250,2801,3130,3124,2967,2095,1408,831,464,70557,514,499,285,124],"step":10,"codec":"avc1.640032","width":1440,"height":1800},"hochmini":{"bytes":1492954,"config":"0164001fffe1001d6764001facb3016839fcf350202014000003000400000300f03c60c9a001000668e970b3c8f0fdf8f800","first":1850,"sizes":[44373,431,1108,2119,2851,4437,5119,4994,4388,2554,56509,878,1357,1375,1415,1438,1576,1605,1785,1954,53175,1802,2567,2677,2912,2979,3228,3257,3439,3561,47093,2764,3325,3426,3634,3858,3937,4373,4744,4399,44948,3374,3461,3495,3587,3631,3859,3569,3664,3773,51246,2787,3203,3667,3783,4050,4090,3523,3292,2977,50695,2405,3000,2923,3210,3104,3170,3093,2678,2588,44842,1041,2115,4196,5405,7088,8011,8805,9192,9632,33705,4023,7518,7434,6373,4281,2253,936,1792,3291,33292,2980,3529,3916,3593,3190,3979,4418,4194,3910,30743,3503,3888,4522,5899,5598,4941,3909,3552,3051,20968,2180,3056,2994,3397,3063,3024,3074,3525,2794,18906,2016,2769,3184,3543,3482,3662,3393,3779,3742,18708,3496,4044,4047,4555,4450,4698,4785,4774,4736,20796,3473,3963,4232,4425,4574,4929,4937,4969,5257,22323,3989,4728,4803,5132,5003,5120,5211,4995,5085,25581,3173,3850,4003,4556,4480,4517,4501,4457,5406,30258,3264,4187,4246,4145,4289,4105,3972,3926,4072,32040,2066,2927,3000,3237,3293,3195,3217,3083,3044,32043,1608,2341,2455,2347,2368,2243,2189,2281,2406,32117,1183,1580,1779,1679,1736,1685,1931,1643,1685,33818,738,907,1090,903,860,489,274,172,103,30453,68,41,128,82],"step":10,"codec":"avc1.64001f","width":720,"height":900}} };

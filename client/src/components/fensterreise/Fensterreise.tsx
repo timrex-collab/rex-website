@@ -4,23 +4,23 @@ import { Link } from "wouter";
 import "../dachreise/dachreise.css";
 import "./fensterreise.css";
 
-// Reihenfolge von oben nach unten, passend zu den Punkten in player.ts.
-const layers: { name: string; kind: string; href?: string; key?: boolean }[] = [
+// Reihenfolge und Nummern passen zu den Punkten in player.ts.
+const layers: { name: string; kind: string; href?: string }[] = [
   {
-    name: "VELUX Dachfenster",
-    kind: "mit Eindeckrahmen",
+    name: "Eindeckung",
+    kind: "Frankfurter Pfanne, Granit",
+    href: "/steildach-bochum",
+  },
+  {
+    name: "Flügel",
+    kind: "mit Verglasung",
     href: "/velux-preisrechner-bochum",
   },
-  { name: "Dachsteine", kind: "Eindeckung", href: "/steildach-bochum" },
-  { name: "Lattung", kind: "Trag- und Konterlatten" },
-  { name: "VELUX BGX", kind: "Dämm- und Montagerahmen", key: true },
-  {
-    name: "Aufsparrendämmung",
-    kind: "hartes Unterdach",
-    href: "/aufsparrendaemmung-bochum",
-  },
-  { name: "Dampfbremse", kind: "luftdichte Ebene" },
-  { name: "Sparren", kind: "mit Wechsel", href: "/dachsanierung-bochum" },
+  { name: "Rahmen", kind: "Blendrahmen" },
+  { name: "Eindeckrahmen", kind: "für profilierte Dachsteine" },
+  { name: "BDX 2000", kind: "Dämm- und Anschluss-Set" },
+  { name: "BGX", kind: "Dämm- und Montagerahmen" },
+  { name: "Dachlattung", kind: "Trag- und Konterlatten" },
 ];
 
 export default function Fensterreise({ children }: { children: ReactNode }) {
@@ -53,7 +53,7 @@ export default function Fensterreise({ children }: { children: ReactNode }) {
             <canvas
               className="rd-image"
               role="img"
-              aria-label="Einbau eines Dachfensters in Schichten: Auf den Sparren liegen Dampfbremse und Aufsparrendämmung, darauf der VELUX BGX Dämm- und Montagerahmen zwischen den Latten, darüber Dachsteine und das Dachfenster mit Eindeckrahmen."
+              aria-label="Ein offenes VELUX Dachfenster schließt sich. Danach heben sich die Bauteile nacheinander ab: Flügel, Rahmen, Eindeckrahmen, BDX 2000 und BGX, darunter die Dachlattung mit der Eindeckung aus Frankfurter Pfannen."
             />
             <div className="rd-shade" />
             <p className="rd-ki">KI-gestützte 3D-Visualisierung</p>
@@ -70,8 +70,8 @@ export default function Fensterreise({ children }: { children: ReactNode }) {
               aria-label="Die Schichten beim Dachfenster-Einbau"
             >
               <svg width="100%" height="100%" aria-hidden="true">
-                {layers.map(({ name, key }, i) => (
-                  <g key={name} className={key ? "fr-key" : undefined}>
+                {layers.map(({ name }, i) => (
+                  <g key={name}>
                     <path className="fr-under" />
                     <path />
                     <circle />
@@ -80,7 +80,7 @@ export default function Fensterreise({ children }: { children: ReactNode }) {
                 ))}
               </svg>
               <ol>
-                {layers.map(({ name, kind, href, key }, i) => {
+                {layers.map(({ name, kind, href }, i) => {
                   const text = (
                     <>
                       <span aria-hidden="true">{i + 1}</span>
@@ -91,15 +91,19 @@ export default function Fensterreise({ children }: { children: ReactNode }) {
                     </>
                   );
                   return (
-                    <li key={name} className={key ? "fr-key" : undefined}>
-                      {href ? <Link href={href}>{text}</Link> : <div>{text}</div>}
+                    <li key={name}>
+                      {href ? (
+                        <Link href={href}>{text}</Link>
+                      ) : (
+                        <div>{text}</div>
+                      )}
                     </li>
                   );
                 })}
               </ol>
               <p className="fr-note">
-                <b>BGX:</b> verbindet Fenster und Unterdach ohne Wärmebrücke,
-                regensicher und winddicht.
+                <b>BGX mit BDX 2000:</b> dämmt rundum und schließt das Fenster
+                regensicher und winddicht ans Unterdach an.
               </p>
             </div>
           </div>
