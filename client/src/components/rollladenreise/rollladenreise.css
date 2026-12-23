@@ -1,0 +1,80 @@
+/* Rollladen-Film: helle Beschriftung, weil hinter ihr das dunkle Dach steht. */
+.rr-shade {
+  position: absolute;
+  inset: 0;
+  opacity: var(--labels, 0);
+  background: linear-gradient(
+    90deg,
+    #070e19e0,
+    #070e19b8 20%,
+    #070e1938 38%,
+    transparent 50%
+  );
+}
+.rr-reise .fr-map {
+  color: #fff;
+}
+.rr-reise .fr-map path {
+  stroke: #ffffffe6;
+}
+.rr-reise .fr-map path.fr-under {
+  stroke: #07101c8c;
+}
+.rr-reise .fr-map li:first-child {
+  left: var(--margin);
+  right: auto;
+}
+.rr-reise .fr-map li span {
+  color: #b9c8ff;
+}
+.rr-reise .fr-map li small {
+  color: #d5deea;
+}
+.rr-reise .fr-note {
+  top: 34px;
+  bottom: auto;
+  max-width: min(38ch, 28vw);
+  color: #14263f;
+}
+.rr-reise.fr-upright .rr-shade {
+  background: linear-gradient(
+    0deg,
+    #070e19f2,
+    #070e19e0 30%,
+    #070e1966 42%,
+    transparent 52%
+  );
+}
+.rr-reise.fr-upright .fr-map li:first-child {
+  position: static;
+}
+.rr-reise.fr-upright .fr-map ol {
+  grid-template-rows: repeat(3, auto);
+}
+.rr-reise.fr-upright .fr-map li span {
+  color: #223fb4;
+}
+.rr-reise.fr-upright .fr-note {
+  display: block;
+  top: calc(var(--list) - 6px);
+  bottom: auto;
+  left: 14px;
+  right: 14px;
+  max-width: none;
+  padding: 0;
+  transform: translateY(-100%);
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 12px;
+}
+@media (max-width: 1100px) {
+  .rr-reise:not(.fr-upright) .fr-note {
+    max-width: 30ch;
+    font-size: 12px;
+  }
+}
+/* Auch auf hohen Bildschirmen bis zum unteren Rand, damit beim Start nichts springt. */
+.fr-reise.rr-reise .rd-hero {
+  min-height: min(calc(100svh - 101px), 1500px);
+}

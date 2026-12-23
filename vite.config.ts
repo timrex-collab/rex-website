@@ -12,8 +12,9 @@ import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
 function dachmedien(): Plugin {
   function extract(directory: string) {
     mkdirSync(directory, { recursive: true });
-    // dachreise: Startseite, dachfenster: Unterordner fenster/ für /dachfenster-bochum
-    for (const name of ["dachreise", "dachfenster"]) {
+    // dachreise: Startseite, dachfenster: Unterordner fenster/ für /dachfenster-bochum,
+    // rollladen: Unterordner rollladen/ für /velux-dachfenster-rolllaeden-bochum
+    for (const name of ["dachreise", "dachfenster", "rollladen"]) {
       const archive = path.resolve(import.meta.dirname, `media/${name}.tar`);
       execFileSync("tar", ["-xf", archive, "-C", directory]);
     }
