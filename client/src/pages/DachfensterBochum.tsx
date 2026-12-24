@@ -63,7 +63,7 @@ const faqItems = [
   {
     question: "Was kostet ein Dachfenster Einbau in Bochum?",
     answer:
-      "Die Kosten variieren je nach Modell und Aufwand. Ein einfacher Austausch beginnt ab 1.323 € inkl. 19 % MwSt. (ohne Anfahrt und Gerüst), ein Standard-Austausch (GGL/GGU/GPU) ab ca. 1.500 €, Premium-/Integra-Modelle ab ca. 1.800 €. Die genauen Kosten ermitteln wir nach kostenlosem Aufmaß vor Ort – kein verbindlicher Preis ohne Besichtigung, aber realistische Preisrahmen als Orientierung.",
+      "Die Kosten variieren je nach Modell und Aufwand. Ein einfacher Austausch beginnt ab 1.323 € inkl. 19 % MwSt. (ohne Anfahrt und Gerüst). Eine erste Orientierung für Ihr Fenster gibt unser VELUX-Preisrechner; die genauen Kosten ermitteln wir nach kostenlosem Aufmaß vor Ort. Einen verbindlichen Preis nennen wir erst nach der Besichtigung.",
   },
   {
     question: "Wie lange dauert der Einbau eines Dachfensters?",
@@ -88,7 +88,7 @@ const faqItems = [
   {
     question: "Gibt es Förderung für den Einbau von Dachfenstern?",
     answer:
-      "Ja — Dachfenster mit Uw ≤ 1,0 W/m²K werden über BAFA (BEG Einzelmaßnahme) mit 15 % Grundförderung bezuschusst. Mit einem individuellen Sanierungsfahrplan (iSFP) steigt die Obergrenze der förderrelevanten Kosten auf 60.000 € für die erste Wohneinheit; der Bonus von 5 Prozentpunkten greift allerdings nur oberhalb von 30.000 €. Alternativ zum BAFA-Zuschuss kommt die Steuerermäßigung nach § 35c EStG in Frage (20 % über drei Jahre, für selbstgenutztes Wohneigentum in Gebäuden älter als 10 Jahre) – für dieselbe Maßnahme nicht beides. Zusätzlich ist der KfW-Ergänzungskredit 358/359 kombinierbar. Rex Bedachungs GmbH berät kostenlos zu allen aktuellen Fördermöglichkeiten.",
+      "Ja — Dachfenster mit Uw ≤ 1,0 W/m²K werden über BAFA (BEG Einzelmaßnahme) mit 15 % Grundförderung bezuschusst. Mit einem individuellen Sanierungsfahrplan (iSFP) steigt die Obergrenze der förderrelevanten Kosten auf 60.000 € für die erste Wohneinheit; der Bonus von 5 Prozentpunkten greift allerdings nur oberhalb von 30.000 €. Alternativ zum BAFA-Zuschuss kommt die Steuerermäßigung nach § 35c EStG in Frage (für Maßnahmen mit Beginn ab 2027: 15 % über drei Jahre, höchstens 30.000 € je Objekt; für selbstgenutztes Wohneigentum in Gebäuden älter als 10 Jahre) – für dieselbe Maßnahme nicht beides. Zusätzlich ist der KfW-Ergänzungskredit 358/359 kombinierbar. Rex Bedachungs GmbH berät kostenlos zu allen aktuellen Fördermöglichkeiten.",
   },
   {
     question: "Kann ein altes VELUX-Fenster 1:1 ersetzt werden?",
@@ -557,7 +557,7 @@ export default function DachfensterBochum() {
               </div>
               <p className="text-slate-300 text-sm leading-relaxed mb-4">
                 Bis zu 94% Hitzeschutz durch Außenrollladen – SSL Solar kabellos nachrüsten, 
-                Vergleich SSL vs. SML, Montage von innen ab ca. 700 €.
+                Vergleich SSL vs. SML, SSL Solar inkl. Montage von innen ab ca. 890 € (inkl. 19 % MwSt.).
               </p>
               <div className="flex flex-wrap gap-3 text-xs text-blue-300 mb-4">
                 <span className="flex items-center gap-1"><BarChart3 className="w-3.5 h-3.5" aria-hidden="true" />Preisvergleich</span>
