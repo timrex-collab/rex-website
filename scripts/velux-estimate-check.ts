@@ -67,7 +67,9 @@ const answers = (buildingAge: FundingAnswers["buildingAge"], energyRenovation: F
   ({ buildingAge, energyRenovation, ownerOccupied, hasIsfp });
 
 // Quelle Preise: VELUX UVP 2026 (catalog.ts, Revision 2026-07-01), nachgerechnet 04.09.2026.
-// Quelle Förderung: funding.ts (beg-em-2026-07-21, estg-35c-2026), Freigabe Plan v3 vom 04.09.2026.
+// Quelle Förderung: funding.ts (beg-em-2026-07-21, estg-35c-2027), Freigabe Plan v3 vom 04.09.2026;
+// §35c-Goldwerte nach JStG 2026 (3 × 5 %, je höchstens 10.000 €), BGBl. 2026 I Nr. 408 (geprüft 23.12.2026).
+// Vorher (estg-35c-2026, 7/7/6 %): 421 € (147/147/126) bzw. 12.343 € (4.320/4.320/3.703).
 const GOLDENS: Golden[] = [
   {
     name: "1 · 1× GGU MK08 ENERGIE · >10 J. / Fenstertausch ja / Selbstnutzung ja / iSFP nein (FAQ-Fall 'ab ca. 1.800 € netto')",
@@ -77,7 +79,7 @@ const GOLDENS: Golden[] = [
     expectTotals: { totalMat: 1218, totalLab: 550, totalNetto: 1768, mwst: 336, totalBrutto: 2104, totalFenster: 1, hasIneligible: false, ineligibleCount: 0 },
     expectFunding: { eligibleCostsGross: 2104, ineligibleThermoPositions: 0, begReason: null, tax35cReason: null },
     expectBeg: { eligibleCostsGross: 2104, cap: 30000, capApplied: false, base: 2104, isfpBonus: 0, amountMax: 316, rateLabel: "15 %", missingAnswers: [] as string[] },
-    expectTax: { base: 2104, capApplied: false, totalMax: 421, year1: 147, year2: 147, year3: 126, missingAnswers: [] as string[] },
+    expectTax: { base: 2104, capApplied: false, totalMax: 316, year1: 105, year2: 105, year3: 105, missingAnswers: [] as string[] },
   },
   {
     name: "2 · 10× GPU UK08 ENERGIE PLUS + 10× GGL UK10 ENERGIE PLUS · >10 J. / ja / ja / iSFP ja (60.000-€-Cap, iSFP-Bonus)",
@@ -87,7 +89,7 @@ const GOLDENS: Golden[] = [
     expectTotals: { totalNetto: 51860, mwst: 9853, totalBrutto: 61713, totalFenster: 20 },
     expectFunding: { eligibleCostsGross: 61713 },
     expectBeg: { cap: 60000, capApplied: true, base: 60000, isfpBonus: 1500, amountMax: 10500, rateLabel: "17,5 % (15 % + 5 % iSFP-Bonus auf den Anteil über 30.000 €)" },
-    expectTax: { base: 61713, capApplied: false, totalMax: 12343, year1: 4320, year2: 4320, year3: 3703 },
+    expectTax: { base: 61713, capApplied: false, totalMax: 9257, year1: 3086, year2: 3086, year3: 3086 },
   },
   {
     name: "3 · 1× GGL CK02 THERMO + SSL + DKL · >10 J. / ja / ja / nein → keine förderrelevante Verglasung",
@@ -119,7 +121,7 @@ const GOLDENS: Golden[] = [
     expectTotals: { totalNetto: 3290, mwst: 625, totalBrutto: 3915, hasIneligible: true, ineligibleCount: 1 },
     expectFunding: { eligibleCostsGross: 2104, ineligibleThermoPositions: 1 },
     expectBeg: { amountMax: 316 },
-    expectTax: { base: 2104, totalMax: 421 },
+    expectTax: { base: 2104, totalMax: 316 },
   },
   {
     name: "6 · 1× GGU MK08 ENERGIE · 5–10 J. / ja / ja / nein → BEG möglich, §35c nicht (unter 10 Jahre)",
@@ -135,7 +137,7 @@ const GOLDENS: Golden[] = [
     funding: answers("unknown", "unknown", "unknown", "unknown"),
     expectTotals: { totalBrutto: 2104 },
     expectBeg: { amountMax: 316, isfpBonus: 0, missingAnswers: ["buildingAge", "energyRenovation", "hasIsfp"] },
-    expectTax: { totalMax: 421, missingAnswers: ["buildingAge", "ownerOccupied"] },
+    expectTax: { totalMax: 316, missingAnswers: ["buildingAge", "ownerOccupied"] },
   },
   {
     name: "8 · 1× GGU MK08 ENERGIE · >10 J. / ja / Selbstnutzung nein / nein → §35c nicht",
@@ -151,7 +153,7 @@ const GOLDENS: Golden[] = [
     funding: answers("over_10", "no", "yes", "no"),
     expectTotals: { totalBrutto: 2104 },
     expectBeg: null,
-    expectTax: { totalMax: 421 },
+    expectTax: { totalMax: 316 },
   },
 ];
 
@@ -260,8 +262,19 @@ console.log("Förder-Grenzwerte");
     const after = evaluateFunding(plain.details, known, nextDay(last))[k];
     if (!onLast || after) fail(`RULES.${k}: Betrag muss bis inklusive ${last} gelten und ab ${nextDay(last)} unterdrückt werden`);
   }
-  const beforeBeg = evaluateFunding(plain.details, known, "2026-07-20");
-  if (beforeBeg.beg || !beforeBeg.tax35c) fail("Regelversion darf vor ihrem Gültigkeitsbeginn nicht für BEG rechnen");
+  const prevDay = (iso: string) => {
+    const d = new Date(`${iso}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - 1);
+    return d.toISOString().slice(0, 10);
+  };
+  for (const k of ["beg", "tax35c"] as const) {
+    const first = RULES[k].effectiveFrom;
+    if (!evaluateFunding(plain.details, known, first)[k] || evaluateFunding(plain.details, known, prevDay(first))[k])
+      fail(`RULES.${k}: Betrag muss ab ${first} gelten und am ${prevDay(first)} unterdrückt werden`);
+  }
+  // §35c n. F. (JStG 2026): vor 01.01.2027 kein Betrag, Grund verweist Altfälle an den Steuerberater (Entscheidung Tim 17.12.2026).
+  const before35c = evaluateFunding(plain.details, known, "2026-12-31");
+  if (before35c.tax35c || !before35c.beg || !before35c.tax35cReason?.includes("Steuerberater"))
+    fail(`§35c am 31.12.2026: kein Betrag und Hinweis auf Steuerberater erwartet (${before35c.tax35cReason})`);
   const a = answers("over_10", "yes", "yes", "no");
   const ai = answers("over_10", "yes", "yes", "yes");
   const begAt = (gross: number, ans: FundingAnswers) => evaluateBeg(gross, ans).scenario!;
@@ -276,9 +289,9 @@ console.log("Förder-Grenzwerte");
   ];
   for (const [label, gross, ans, exp] of cases) compare(`BEG ${label}`, begAt(gross, ans) as unknown as Record<string, unknown>, exp);
   const t1 = evaluateTax35c(200000, a).scenario!;
-  compare("§35c 200.000 €", t1 as unknown as Record<string, unknown>, { base: 200000, capApplied: false, totalMax: 40000, year1: 14000, year2: 14000, year3: 12000 });
+  compare("§35c 200.000 €", t1 as unknown as Record<string, unknown>, { base: 200000, capApplied: false, totalMax: 30000, year1: 10000, year2: 10000, year3: 10000 });
   const t2 = evaluateTax35c(250000, a).scenario!;
-  compare("§35c 250.000 € → Cap", t2 as unknown as Record<string, unknown>, { base: 200000, capApplied: true, totalMax: 40000, year1: 14000, year2: 14000, year3: 12000 });
+  compare("§35c 250.000 € → Cap", t2 as unknown as Record<string, unknown>, { base: 200000, capApplied: true, totalMax: 30000, year1: 10000, year2: 10000, year3: 10000 });
   if (evaluateBeg(0, a).scenario !== null) fail("BEG bei 0 € förderrelevant muss null sein");
   if (evaluateTax35c(0, a).scenario !== null) fail("§35c bei 0 € förderrelevant muss null sein");
   for (const k of ["beg", "tax35c"] as const) {
@@ -298,8 +311,8 @@ console.log("Förder-Grenzwerte");
 // ── Zentrale Förder-Labels und Anfrage-Text (content.ts) ──────────────
 console.log("Förder-Labels und Anfrage-Text");
 {
-  if (FUNDING_LABELS.taxYears !== "Jahr 1 (7 %) / Jahr 2 (7 %) / Jahr 3 (6 %)") fail(`§35c-Jahreslabel: ${FUNDING_LABELS.taxYears}`);
-  if (FUNDING_LABELS.taxCapValue !== "40.000 €") fail(`§35c-Höchstbetrag: ${FUNDING_LABELS.taxCapValue}`);
+  if (FUNDING_LABELS.taxYears !== "Jahr 1 (5 %) / Jahr 2 (5 %) / Jahr 3 (5 %)") fail(`§35c-Jahreslabel: ${FUNDING_LABELS.taxYears}`);
+  if (FUNDING_LABELS.taxCapValue !== "30.000 €") fail(`§35c-Höchstbetrag: ${FUNDING_LABELS.taxCapValue}`);
   const g = GOLDENS[1];
   const { funding } = buildEstimate(g.positions, g.funding);
   const full = fundingSummaryLines(funding, g.funding).join("\n");
@@ -494,7 +507,7 @@ console.log("WebMCP-Presenter und Tools");
     const t = small.totals as { grossFrom: number };
     if (t.grossFrom !== 2104) fail(`calculate: Goldwert 2104 erwartet, ${t.grossFrom}`);
     const f = small.funding as { begGrant: { amountMax: number } | null; taxBonus35c: { totalMax: number } | null };
-    if (f.begGrant?.amountMax !== 316 || f.taxBonus35c?.totalMax !== 421) fail("calculate: Förderwerte weichen von den Goldwerten ab");
+    if (f.begGrant?.amountMax !== 316 || f.taxBonus35c?.totalMax !== 316) fail("calculate: Förderwerte weichen von den Goldwerten ab");
     if (!(small.summary as string).startsWith("1 VELUX Fenster: ab 2.104 € brutto")) fail(`Summary: ${small.summary}`);
     const smallLen = JSON.stringify(small).length;
     // Umfang inkl. belegter Annahmen, Leistungsabgrenzung und Förderbedingungen.
