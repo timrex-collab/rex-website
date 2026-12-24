@@ -68,7 +68,7 @@ const answers = (buildingAge: FundingAnswers["buildingAge"], energyRenovation: F
 
 // Quelle Preise: VELUX UVP 2026 (catalog.ts, Revision 2026-07-01), nachgerechnet 04.09.2026.
 // Quelle Förderung: funding.ts (beg-em-2026-07-21, estg-35c-2027), Freigabe Plan v3 vom 04.09.2026;
-// §35c-Goldwerte nach JStG 2026 (3 × 5 %, je höchstens 10.000 €), BR-Drs. 693/26, ENTWURF 15.12.2026.
+// §35c-Goldwerte nach JStG 2026 (3 × 5 %, je höchstens 10.000 €), BGBl. 2026 I Nr. 408 (geprüft 23.12.2026).
 // Vorher (estg-35c-2026, 7/7/6 %): 421 € (147/147/126) bzw. 12.343 € (4.320/4.320/3.703).
 const GOLDENS: Golden[] = [
   {

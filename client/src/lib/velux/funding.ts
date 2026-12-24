@@ -10,14 +10,15 @@
  * BEG EM zuletzt an den Primärquellen geprüft am 01.12.2026: Förderrichtlinie BEG EM vom
  * 17.08.2026 (BAnz AT 27.08.2026 B1, gültig ab 21.07.2026) und BAFA-Infoblatt förderfähige
  * Maßnahmen Version 11.1; Befund in FOERDER-WIEDERVORLAGE-2026-12.md, Abschnitt 9.
- * §35c EStG in der Fassung des Jahressteuergesetzes 2026 (Art. 4 Nr. 3, Inkrafttreten 01.01.2027,
+ * §35c EStG in der Fassung des Jahressteuergesetzes 2026 vom 21.12.2026, BGBl. 2026 I Nr. 408
+ * (Art. 4 Nr. 3, Inkrafttreten 01.01.2027,
  * Art. 35 Abs. 5): je 5 % im Abschlussjahr und in den zwei Folgejahren, höchstens je 10.000 €
  * (Basis bis 200.000 €); keine Ermäßigung, wenn der Vorzustand die Mindestanforderungen schon
  * erfüllte (Abs. 3 Satz 2 n. F.). ESanMV n. F. gilt für Maßnahmen mit Beginn nach dem 31.12.2026
  * (Art. 31 Nr. 2), Dachflächenfenster weiter Uw ≤ 1,0 (Anlage 4 Nr. 4.5).
- * Gelesen am 15.12.2026 im Gesetzesbeschluss des Bundestags, BR-Drs. 693/26 vom 27.11.2026
- * (= BT-Drs. 21/9139). ENTWURF: vor dem Merge mit dem im BGBl verkündeten Wortlaut abgleichen
- * und lastReviewedAt nachziehen. Entscheidungen Tim 17.12.2026: Vor 2027 begonnene Maßnahmen (auch
+ * Am 23.12.2026 am verkündeten Wortlaut geprüft (BGBl. 2026 I Nr. 408 vom 22.12.2026); er entspricht
+ * dem Gesetzesbeschluss BR-Drs. 693/26. § 52 EStG enthält keine eigene Anwendungsregel für §35c n. F.
+ * (nur § 52 Abs. 1 n. F.: erstmals VZ 2027). Entscheidungen Tim 17.12.2026: Vor 2027 begonnene Maßnahmen (auch
  * mit Abschluss ab 2027) und Folgejahre von Altfällen rechnet der Rechner nicht, er verweist auf den
  * Steuerberater; „Beginn“ wird nur als Hinweis genannt, nicht ausgelegt; der Ausschluss „Vorzustand
  * erfüllt Mindestanforderungen“ steht als Annahme, ohne zusätzliche Abfrage.
@@ -70,7 +71,7 @@ export const RULES: { beg: RuleSetMeta; tax35c: RuleSetMeta } = {
     label: "Steuerermäßigung §35c EStG",
     // Gilt für Maßnahmen mit Beginn ab 01.01.2027 (JStG 2026). Vorher kein Betrag, siehe evaluateFunding.
     effectiveFrom: "2027-01-01",
-    lastReviewedAt: "2026-12-15",
+    lastReviewedAt: "2026-12-23",
     validThrough: "2027-03-31",
   },
 };
