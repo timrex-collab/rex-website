@@ -13,7 +13,7 @@ const economy =
   (remote &&
     (/^(slow-)?[23]g$/.test(connection?.effectiveType || "") ||
       (connection?.downlink > 0 && connection.downlink <= 9)));
-function format(width: number, height: number, pixel: number) {
+export function format(width: number, height: number, pixel: number) {
   const phone = width < 768,
     physical = Math.max(width, height) * pixel;
   const low =
@@ -31,21 +31,32 @@ function format(width: number, height: number, pixel: number) {
   return "breit";
 }
 type Img = VideoFrame | HTMLImageElement | HTMLVideoElement;
-type Shot = { id: number; image: Img; square: boolean };
-type Profile = keyof typeof streams;
+export type Shot = { id: number; image: Img; square: boolean };
+export type Stream = {
+  bytes: number;
+  config: string;
+  first: number;
+  sizes: number[];
+  step: number;
+  codec: string;
+  width: number;
+  height: number;
+};
+// Other pages reuse the loader with their own film: 225 frames, 30 fps, key frame every 10.
+export type Media = { base: string; streams: Record<string, Stream> };
 // Encoded video kept in memory while the tour is off screen. Decoded frames are
 // always released, they are the expensive part.
 const retainLimit = 32e6;
 const grp = (n: number) => Math.floor(n / 10);
-const URLof = (key: Profile) => "/dach/" + key + ".mp4";
 function imageUrl(id: string) {
   return "/dach/" + id + ".webp";
 }
-class Sequence {
-  private key: Profile;
+export class Sequence {
+  private key: string;
+  private media: Media;
   private mode: "start" | "avc" | "movie" | "stills" = "start";
   private get index() {
-    return streams[this.key];
+    return this.media.streams[this.key];
   }
   private samples: Uint8Array[] = [];
   private offsets: number[] = [];
@@ -95,8 +106,13 @@ class Sequence {
   }
   private redraw: () => void;
 
-  constructor(key: Profile, redraw: () => void) {
+  constructor(
+    key: string,
+    redraw: () => void,
+    media: Media = { base: "/dach/", streams },
+  ) {
     this.key = key;
+    this.media = media;
     this.redraw = redraw;
     let sum = this.index.first;
     for (const size of this.index.sizes) {
@@ -126,7 +142,7 @@ class Sequence {
         this.redraw();
       }
     };
-    img.src = imageUrl("aufbau-" + variant);
+    img.src = this.media.base + "aufbau-" + variant + ".webp";
   }
   private start() {
     if (this.dead || this.mode !== "start") return;
@@ -223,7 +239,7 @@ class Sequence {
       stop = this.offsets[until];
     const consume = async () => {
       if (!this.transferStart) this.transferStart = performance.now();
-      const r = await fetch(URLof(this.key), {
+      const r = await fetch(this.media.base + this.key + ".mp4", {
         headers: { Range: "bytes=" + begin + "-" + (stop - 1) },
         signal: ac.signal,
       });
@@ -378,7 +394,7 @@ class Sequence {
       this.seeking = -1;
       this.redraw();
     };
-    v.src = URLof(this.key);
+    v.src = this.media.base + this.key + ".mp4";
   }
   private movieSeek() {
     const v = this.native;
@@ -437,7 +453,7 @@ class Sequence {
         if (!this.dead) this.redraw();
       };
       this.backup.set(i, img);
-      img.src = imageUrl("still/" + i);
+      img.src = this.media.base + "still/" + i + ".webp";
     }
     for (const [j, img] of Array.from(this.backup)) {
       if (Math.abs(j - k) > 16) {
@@ -534,12 +550,12 @@ class Sequence {
   }
 }
 
-const clamp = (n: number) => Math.min(1, Math.max(0, n));
-const fade = (lo: number, hi: number, t: number) => {
+export const clamp = (n: number) => Math.min(1, Math.max(0, n));
+export const fade = (lo: number, hi: number, t: number) => {
   const a = clamp((t - lo) / (hi - lo));
   return a * a * (3 - 2 * a);
 };
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const aspect = 16 / 9;
 const fmt = (n: number) => n.toFixed(5);
 const cue: [number, number, number, number, string, string][] = [
