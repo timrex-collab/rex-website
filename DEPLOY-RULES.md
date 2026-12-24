@@ -996,6 +996,44 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 > Termin mit Tim abstimmen).
 > **Plan:** #147 §35c-Texte, sofern das JStG 2026 im BGBl verkündet ist (mit `lastmod`-Korrektur `/dachfenster-bochum`);
 > danach #146 §35c-Logik, jeweils ≥ 48 h nach dem tatsächlichen `published_at` des Vorgängers.
+>
+> **Stand 24.12.2026 (nach PR #147, §35c-Texte JStG 2026):**
+> - **#147:** §35c-Texte nach dem verkündeten Wortlaut (JStG 2026, BGBl. 2026 I Nr. 408 vom 22.12.2026, geprüft am
+>   23.12.2026): Maßnahmenbeginn ab 01.01.2027 15 % über drei Jahre (je 5 %, höchstens je 10.000 €, also bis 30.000 € je
+>   Objekt, Bemessung bis 200.000 €), keine Ermäßigung bei Vorzustand gemäß Mindestanforderungen; bisherige Fassung (20 %,
+>   7/7/6 %, 40.000 €) nur mit Bezug auf vor 2027 begonnene Maßnahmen, Übergangsfälle an den Steuerberater. Dateien:
+>   `Foerderung.tsx`, `DachsanierungBochum.tsx`, `DachfensterBochum.tsx` (FAQ), `VeluxPreisrechnerBochum.tsx` (FAQ +
+>   Fließtext), `llms.txt`, `llms-full.txt` (Stand-Zeile), `scripts/foerder-check.mjs` (Regel `35c-altwerte`),
+>   `sitemap.xml` (vier `lastmod` 2026-12-24). Stufe B, 8 Dateien. Rechenlogik unverändert (folgt mit #146).
+> - **Deploy:** Merge durch Tim 24.12.2026 **17:28:48 MEZ** (Squash `336bc18`). Netlify `6b2d4842…`, `commit_ref 336bc18`,
+>   `context production`, `published_at` **24.12.2026 17:29:31 MEZ** (16:29:31.392 UTC), `state ready`, `plugin_state
+>   success`, `deploy_time` 39 s, Prerender- und MCP-Function vorhanden, Secret-Scan 811/0, 66 neue Dateien
+>   (1 Seite, 65 Assets), 31 Redirect-Regeln. **Gate eingehalten: 50 h 22 min** nach #150 (`published_at` 22.12.2026
+>   15:07:17 MEZ). #153 (Doku) nicht gate-relevant.
+> - **CI auf `336bc18`:** Checks #225, Prerender-Check #55 (erster Versuch), IndexNow submit #120 grün.
+>   IndexNow: 4 URLs, HTTP 200 – laut Sitemap-Diff `/dachfenster-bochum`, `/foerderung`, `/dachsanierung-bochum`,
+>   `/velux-preisrechner-bochum`.
+> - **Live-Stichprobe (24.12.2026 ab ca. 17:31 MEZ, nur lesend, kein Formular, kein Rechner-PDF):**
+>   - Vier Seiten im Browser (Chromium, Desktop 1440) ohne Konsolenfehler; Texte wie im Repo: „ab 2027“ auf allen vier,
+>     „je 5 %“ auf `/foerderung`, `/dachsanierung-bochum`, `/velux-preisrechner-bochum`; „200.000 €“ und „7 %/7 %/6 %“
+>     auf `/dachsanierung-bochum`; Steuerberater-Hinweis auf `/foerderung` (2×) und `/dachsanierung-bochum`
+>     (auf `/dachfenster-bochum` und `/velux-preisrechner-bochum` laut Quelltext nicht vorgesehen); „Uw ≤ 1,0“ auf allen vier.
+>     „je 10.000 €“ steht nur in `llms.txt`/`llms-full.txt`, nicht auf den Seiten.
+>   - Prerender (Googlebot-UA): alle vier `x-prerendered: true`, `x-prerender-timestamp` nach dem Deploy
+>     (16:29:42–16:31:14 UTC), Inhalte wie im Browser.
+>   - `llms.txt` und `llms-full.txt`: Stand-Zeile mit „BGBl. 2026 I Nr. 408 vom 22.12.2026, am 23.12.2026 am verkündeten
+>     Wortlaut geprüft“ und neue §35c-Zeile.
+>   - `/sitemap.xml`: die vier Seiten `lastmod` 2026-12-24, jüngstes Datum insgesamt 2026-12-24, kein `lastmod` in der Zukunft.
+>   - Startseite (Dachanimation): Desktop 1440 und iPhone 13 ohne Konsolen- und HTTP-Fehler, Canvas vorhanden,
+>     KI-Hinweis sichtbar.
+> - ✅ **Erledigt:** `lastmod` `/dachfenster-bochum` (seit 17.12. auf 2026-12-19) mit #147 auf 2026-12-24 korrigiert.
+> - **⚠ #146 §35c-Logik muss vor dem 01.01.2027 live sein.** Auf `main` steht `tax35c.validThrough` 2026-12-31; ab dem
+>   01.01.2027 zeigt der Rechner sonst keinen §35c-Betrag. Vor dem Merge: Branch auf `main` (mit `336bc18`) neu aufsetzen,
+>   damit der PR-Diff nur die 5 eigenen Dateien zeigt (Baumvergleich zu `main` heute: 5 Dateien; die GitHub-Liste zeigt
+>   wegen des Squash von #147 noch 12), und `lastmod` `/velux-preisrechner-bochum` auf den tatsächlichen Merge-Tag setzen
+>   (auf dem Branch derzeit 2026-12-30).
+> **Nächstes 48-h-Fenster:** ab **Sa 26.12.2026 17:29:32 MEZ** (48 h nach `published_at` von #147). Für #146 bleibt damit
+> das Fenster 26.12. 17:29:32 MEZ bis spätestens 31.12.2026; Termin mit Tim abstimmen.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -1083,6 +1121,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **P2-c Preisspannen brutto und Rest P1-b** | Netto-Richtwerte mit 19 % MwSt. auf brutto, gekennzeichnet „inkl. 19 % MwSt.“: `Dachreparatur.tsx` (Rinne partiell 180–360 €, Flachdach Einzelstelle 240–600 €), `BauklempnereiBochum.tsx` (Liste, FAQ/FAQPage: Alu 35–70 €/m, Zink 60–105 €/m, Fallrohr 50–85 €/m), `DachrinnenBochum.tsx` (Alu/Zink wie oben), `DachfensterBochum.tsx` (Rollladen-Karte ab ca. 890 € inkl. MwSt.; FAQ/FAQPage ohne Staffel 1.500/1.800 €), `VeluxAustausch.tsx` (zwei Preiskarten „Preis nach Aufmaß“). `sitemap.xml`: `lastmod` der fünf Seiten **2026-12-19** statt Livedatum 17.12. (Korrektur im nächsten Paket mit `sitemap.xml`) | ✅ live (PR #145, gemergt 17.12.2026 22:51:55 MEZ per Squash, `b808ac9`; Commit-Titel „geplant 19.12., nach Dachanimation“ veraltet; Stufe B, 6 Dateien; Gate eingehalten: **60 h 20 min** nach #143 (#144 Doku, #149 Tooling); Netlify `6b24597c…`, `commit_ref b808ac9`, `published_at` 17.12.2026 **22:53:08 MEZ**, `state ready`, `plugin_state success`, Prerender-Function vorhanden, Secret-Scan 800/0, 66 neue Dateien, 31 Redirect-Regeln; IndexNow #114: 5 URLs, HTTP 200; Checks-Lauf #202 grün; Prerender-Check #52 grün im ersten Versuch; Live-Stichprobe: Bruttowerte in Text/FAQ/FAQPage, keine Staffel mehr) — **Merge durch Tim** |
 | **P2-a/b Datenschutz** | `Datenschutz.tsx`: Art.-21-Abschnitt, Netlify-Protokolle (Speicherdauer laut DPA), WhatsApp Business, Bewerbungen, WebMCP-Satz, Art. 7 Abs. 3, LDI NRW, Stand Dezember 2026. `ContactForm.tsx`: Datenschutzhinweis am Absende-Button. `sitemap.xml`: `/kontakt` 2026-12-20; vier #145-URLs auf 2026-12-17 korrigiert (`/dachfenster-bochum` offen, mit #147) | ✅ live (PR #148, gemergt 20.12.2026 14:12:56 MEZ per Squash, `ff1a09b`; Stufe A, 3 Dateien; Gate eingehalten: **63 h 20 min** nach #145; Netlify `6b27d459…`, `commit_ref ff1a09b`, `published_at` 20.12.2026 **14:13:32 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 802/0; IndexNow #116: 5 URLs, HTTP 200; Checks #209 und Prerender-Check #53 grün; Live-Stichprobe ok) — **Merge durch Tim** |
 | **Startseite 3D-Dachanimation** | `Dachreise.tsx`, `dachreise.css`, `player.ts`, `Home.tsx`: interaktiver Dachaufbau mit adaptiven Scroll-Medien, Bauder-Detailfenster, KI-Hinweis „KI-gestützte 3D-Visualisierung“ (KI-VO Art. 50). `media/dachreise.tar` + `client/public/dach/uhd.mp4` (26,8 MB), Entpacken in `vite.config.ts`. `sitemap.xml`: `/` 2026-12-22 | ✅ live (PR #150, gemergt 22.12.2026 15:06:21 MEZ per Squash, `437b32c`; Stufe B, 8 Dateien; Gate eingehalten: **48 h 53 min** nach #148; Netlify `6b2a83df…`, `commit_ref 437b32c`, `published_at` 22.12.2026 **15:07:17 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 809/0; `dist/public` 32,5 → 84,9 MB, 164 → 232 Dateien; IndexNow #118: 1 URL (`/`), HTTP 200; Checks #215 und Prerender-Check #54 grün; Live-Stichprobe auf fünf Geräteprofilen ok) — **Merge durch Tim** |
+| **§35c-Texte JStG 2026** | `Foerderung.tsx`, `DachsanierungBochum.tsx`, `DachfensterBochum.tsx`, `VeluxPreisrechnerBochum.tsx`, `llms.txt`, `llms-full.txt`: §35c für Maßnahmenbeginn ab 2027 (15 %, je 5 %, max. 30.000 €; BGBl. 2026 I Nr. 408), bisherige Fassung nur für vor 2027 begonnene Maßnahmen, Übergangsfälle an den Steuerberater. `foerder-check.mjs`: Regel `35c-altwerte`. `sitemap.xml`: vier Seiten 2026-12-24 | ✅ live (PR #147, gemergt 24.12.2026 17:28:48 MEZ per Squash, `336bc18`; Stufe B, 8 Dateien; Gate eingehalten: **50 h 22 min** nach #150; Netlify `6b2d4842…`, `commit_ref 336bc18`, `published_at` 24.12.2026 **17:29:31 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 811/0; IndexNow #120: 4 URLs, HTTP 200; Checks #225 und Prerender-Check #55 grün; Live-Stichprobe ok) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
