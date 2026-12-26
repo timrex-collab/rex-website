@@ -123,7 +123,7 @@ const faqItems = [
 const PAGE_URL = "https://www.rex-bedachung.de/dachreparatur-bochum";
 const PAGE_IMAGE = "https://www.rex-bedachung.de/images/dachreparatur-bochum-rex-bedachung.webp";
 // Letzte inhaltliche Änderung laut freigegebener Datumstabelle (E2, SEO-Plan) – nie das Builddatum.
-const DATE_MODIFIED = "2026-09-01";
+const DATE_MODIFIED = "2026-09-01T00:00:00+02:00";
 
 const schemaJson = JSON.stringify({
   "@context": "https://schema.org",
