@@ -1071,8 +1071,9 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 >   „Dezember 2026“ auf „Januar 2027“ (rund 66 Dateien, wie #85/#113), auch bei einem reinen Doku-Merge. Diese Doku-PR
 >   ist der letzte nötige Merge im Dezember; danach im Dezember keine weiteren Doku-Merges. Der erste Januar-Merge
 >   zählt für das 48-h-Gate.
-> - **Offen:** Befund 9.3 in `FOERDER-WIEDERVORLAGE-2026-12.md` (Basis 200.000 €, nicht 150.000 €) noch korrigieren;
->   Prüffrist §35c/BEG `validThrough` 2027-03-31 rechtzeitig vor Ablauf mit Quellenprüfung erneuern.
+> - ✅ **Erledigt (mit dieser Doku-PR):** Befund 9.3 in `FOERDER-WIEDERVORLAGE-2026-12.md` korrigiert (S7 und P-35c: Basis
+>   rechnerisch 200.000 € statt 150.000 €, Fundstelle BGBl. 2026 I Nr. 408, Status „verkündet 22.12.2026, in Kraft 01.01.2027“).
+> - **Offen:** Prüffrist §35c/BEG `validThrough` 2027-03-31 rechtzeitig vor Ablauf mit Quellenprüfung erneuern.
 > - **Januar-Backlog 2027** (jeweils eigener Deploy, eigenes Gate, Termin bei Tim):
 >   1. #137 S5d-1, danach S5d-2.
 >   2. „Velux“ → „VELUX“ (Restliste Stand 15.12.2026).

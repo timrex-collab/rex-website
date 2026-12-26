@@ -304,7 +304,7 @@ Dieser Abschnitt **ersetzt die Snippet-Bewertungen aus 8.2**, soweit hier eine P
 | S1–S5 | **geltendes Recht bestätigt:** 7 % (max. 14.000 €), 7 % (max. 14.000 €), 6 % (max. 12.000 €); Gebäude älter als zehn Jahre (Beginn der Herstellung); zu eigenen Wohnzwecken | EStG § 35c Abs. 1 |
 | S4 neu | ESanMV Anlage 4 n. F. (Drs.): Dachflächenfenster **weiter 1,0** | Drs., Art. ESanMV, Anlage 4 Nr. 4.5 |
 | S6 | nicht erneut gelesen: § 52 war nicht abrufbar | – |
-| **S7** | **Änderung beschlossen, noch nicht in Kraft.** Nach dem Finanzausschuss (Drs. 21/9139) gilt in § 35c Abs. 1 n. F.: im Abschlussjahr und den zwei Folgejahren **je 5 %, höchstens je 10.000 €**, also 15 % und höchstens 30.000 €. Berücksichtigt werden Aufwendungen bis 150.000 €. Neu ist auch: keine Ermäßigung, wenn der Vorzustand die Mindestanforderungen schon erfüllte (Abs. 3 Satz 2 n. F.). Inkrafttreten am **01.01.2027**. Die ESanMV n. F. gilt für **Maßnahmen, die nach dem 31.12.2026 begonnen** wurden. Eine ausdrückliche Anwendungsregel für § 35c selbst habe ich in der Drucksache nicht gefunden. Offen: Bundesrat (laut Presse 18.12.2026), Verkündung im BGBl und die lektorierte Fassung | Drs. S. 102 f., Begründung S. 143 f., Art. 35 Abs. 5 |
+| **S7** | **Verkündet am 22.12.2026 (JStG 2026 vom 21.12.2026, BGBl. 2026 I Nr. 408), in Kraft ab 01.01.2027.** Nach dem Finanzausschuss (Drs. 21/9139), Wortlaut im BGBl unverändert gilt in § 35c Abs. 1 n. F.: im Abschlussjahr und den zwei Folgejahren **je 5 %, höchstens je 10.000 €**, also 15 % und höchstens 30.000 €. Berücksichtigt werden rechnerisch Aufwendungen bis **200.000 €** (10.000 € / 5 %; die Grenze steht nicht ausdrücklich im Gesetz). *Korrektur 26.12.2026: hier stand zuvor 150.000 €; eine solche Grenze enthält der verkündete Text nicht (Art. 4 Nr. 3 a) aa), § 35c Abs. 1 Satz 1 n. F.: „um je 5 Prozent der Aufwendungen, höchstens jedoch um je 10 000 Euro für das begünstigte Objekt“).* Neu ist auch: keine Ermäßigung, wenn der Vorzustand die Mindestanforderungen schon erfüllte (Abs. 3 Satz 2 n. F.). Inkrafttreten am **01.01.2027**. Die ESanMV n. F. gilt für **Maßnahmen, die nach dem 31.12.2026 begonnen** wurden. Eine ausdrückliche Anwendungsregel für § 35c selbst habe ich in der Drucksache nicht gefunden. Bundesrat, Verkündung und Abgleich mit dem verkündeten Wortlaut sind erledigt (Abgleich 23.12.2026, umgesetzt mit #147 und #146) | Drs. S. 102 f., Begründung S. 143 f., Art. 35 Abs. 5; **BGBl. 2026 I Nr. 408**, Art. 4 Nr. 3 |
 
 ### 9.4 Folgen und angepasste Paketvorschläge (nicht umgesetzt)
 
@@ -323,7 +323,7 @@ Dieser Abschnitt **ersetzt die Snippet-Bewertungen aus 8.2**, soweit hier eine P
 - **F2, §35c:** **Nicht verlängern.** Mit dem JStG 2026 sind 20 % und 40.000 € für ab 2027 begonnene
   Maßnahmen voraussichtlich falsch. Nach F5 a) unterdrückt der Rechner den Betrag ab 01.01.2027; die CI
   bleibt grün. **P-35c** erst nach Verkündung im BGBl:
-  - neue `TAX35C`-Werte (Sätze 0,05/0,05/0,05, Jahreshöchstbeträge 10.000 €, Basis 150.000 €)
+  - neue `TAX35C`-Werte (Sätze 0,05/0,05/0,05, Jahreshöchstbeträge 10.000 €, Basis rechnerisch 200.000 € aus 5 %/10.000 €, nicht ausdrücklich im Gesetz; korrigiert 26.12.2026, zuvor 150.000 €)
   - `rulesVersion` und `effectiveFrom` 2027-01-01
   - Texte zum neuen Ausschlussgrund „Vorzustand erfüllt bereits die Mindestanforderungen“
   - Goldwerte (421 € in `mcp-check` und `estimate:check`)
