@@ -4,6 +4,7 @@ import OrganizationSchema from "@/components/OrganizationSchema";
 import AuthorSchema from "@/components/AuthorSchema";
 import { useLocation } from "wouter";
 import Breadcrumb from "@/components/Breadcrumb";
+import Rollladenreise from "@/components/rollladenreise/Rollladenreise";
 import {
   CheckCircle, ChevronDown, ChevronUp, Phone,
   Sun, Zap, Wind, Thermometer, Volume2, Shield,
@@ -181,59 +182,61 @@ export default function VeluxRolllaeden() {
       ]} />
 
       {/* ── Hero ── */}
-      <section
-        className="relative text-white py-24 px-4 overflow-hidden"
-        data-testid="section-hero"
-      >
-        <picture aria-hidden="true">
-          <source
-            type="image/webp"
-            srcSet="/images/velux-dachfenster-einbau-bochum-fachbetrieb-480w.webp 480w, /images/velux-dachfenster-einbau-bochum-fachbetrieb-1024w.webp 1024w, /images/velux-dachfenster-einbau-bochum-fachbetrieb-1920w.webp 1920w"
-            sizes="100vw"
-          />
-          <img
-            src="/images/velux-dachfenster-einbau-bochum-fachbetrieb-1920w.webp"
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-            loading="eager"
-            decoding="async"
-          />
-        </picture>
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30" aria-hidden="true" />
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4 max-w-3xl" data-testid="heading-hero">
-            VELUX Au&szlig;enrollladen Bochum – SSL Solar nachr&uuml;sten
-          </h1>
-          <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-xl" data-testid="text-hero-subtitle">
-            Bis zu 94 % Hitzeschutz, kabellos solar betrieben, von innen in ca. 2 Std. montierbar – Ihr VELUX-Partner in Bochum
-          </p>
-          <div className="flex flex-wrap gap-3 mb-8">
-            <Button
-              size="lg"
-              className="pulse-ring cta-pulse"
-              onClick={() => setLocation("/kontakt")}
-              data-testid="button-hero-beratung"
-            >
-              Kostenlose Beratung
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="bg-white/10 border-white/40 text-white"
-              data-testid="button-hero-anrufen"
-            >
-              <a href="tel:+49234583100" className="flex items-center gap-2">
-                <Phone className="w-4 h-4" />
-                Jetzt anrufen: +49 234 583100
-              </a>
-            </Button>
+      <Rollladenreise>
+        <section
+          className="relative text-white py-24 px-4 overflow-hidden"
+          data-testid="section-hero"
+        >
+          <picture aria-hidden="true">
+            <source
+              type="image/webp"
+              srcSet="/images/velux-dachfenster-einbau-bochum-fachbetrieb-480w.webp 480w, /images/velux-dachfenster-einbau-bochum-fachbetrieb-1024w.webp 1024w, /images/velux-dachfenster-einbau-bochum-fachbetrieb-1920w.webp 1920w"
+              sizes="100vw"
+            />
+            <img
+              src="/images/velux-dachfenster-einbau-bochum-fachbetrieb-1920w.webp"
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/30" aria-hidden="true" />
+          <div className="relative z-10 max-w-7xl mx-auto">
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight mb-4 max-w-3xl" data-testid="heading-hero">
+              VELUX Au&szlig;enrollladen Bochum – SSL Solar nachr&uuml;sten
+            </h1>
+            <p className="text-lg md:text-xl text-slate-200 mb-8 max-w-xl" data-testid="text-hero-subtitle">
+              Bis zu 94 % Hitzeschutz, kabellos solar betrieben, von innen in ca. 2 Std. montierbar – Ihr VELUX-Partner in Bochum
+            </p>
+            <div className="flex flex-wrap gap-3 mb-8">
+              <Button
+                size="lg"
+                className="pulse-ring cta-pulse"
+                onClick={() => setLocation("/kontakt")}
+                data-testid="button-hero-beratung"
+              >
+                Kostenlose Beratung
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="bg-white/10 border-white/40 text-white"
+                data-testid="button-hero-anrufen"
+              >
+                <a href="tel:+49234583100" className="flex items-center gap-2">
+                  <Phone className="w-4 h-4" />
+                  Jetzt anrufen: +49 234 583100
+                </a>
+              </Button>
+            </div>
+            <p className="text-sm text-slate-300 font-medium" data-testid="text-trust-badge">
+              Autorisierter VELUX-Partner &bull; Kostenloser Aufma&szlig;-Service &bull; Von innen montiert
+            </p>
           </div>
-          <p className="text-sm text-slate-300 font-medium" data-testid="text-trust-badge">
-            Autorisierter VELUX-Partner &bull; Kostenloser Aufma&szlig;-Service &bull; Von innen montiert
-          </p>
-        </div>
-      </section>
+        </section>
+      </Rollladenreise>
 
       {/* ── Einleitungstext ── */}
       <section className="py-16 px-4 bg-muted/40" data-testid="section-einleitung">
