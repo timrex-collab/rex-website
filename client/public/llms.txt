@@ -178,7 +178,7 @@ unverbindliche Kostenschätzung zeigt der VELUX-Preisrechner.
 
 ## Förderinformationen
 
-Stand: Dezember 2026 (BEG EM und §35c in der geltenden Fassung am 01.12.2026 an den amtlichen Quellen geprüft). Diese Angaben sind keine Förderzusage.
+Stand: Dezember 2026 (BEG EM am 01.12.2026, §35c in der Fassung des Jahressteuergesetzes 2026, verkündet im BGBl. 2026 I Nr. 408 vom 22.12.2026, am 23.12.2026 am verkündeten Wortlaut geprüft). Diese Angaben sind keine Förderzusage.
 
 - BAFA BEG EM (Richtlinie vom 17.08.2026, gültig seit 21.07.2026): Einzelmaßnahmen
   wie Dämmung und förderrelevante Dachfenster (Uw ≤ 1,0) erhalten 15 %
@@ -196,7 +196,7 @@ Stand: Dezember 2026 (BEG EM und §35c in der geltenden Fassung am 01.12.2026 an
   ohne Mindestinvestitionsvolumen, maximal drei Anträge.
 - KfW-Ergänzungskredit 358/359: zinsgünstiger Ergänzungskredit, kombinierbar
   mit BAFA BEG EM.
-- §35c EStG: alternative Steuerermäßigung von 20 %, verteilt über drei Jahre (7/7/6 %, max. 40.000 € je Objekt); nur für selbstgenutztes Wohneigentum in Gebäuden, die älter als 10 Jahre sind. Für dieselbe Maßnahme nicht mit BEG EM kombinierbar. Welcher Weg günstiger ist, hängt vom Einzelfall ab.
+- §35c EStG: alternative Steuerermäßigung. Für Maßnahmen mit Beginn ab 01.01.2027 (Jahressteuergesetz 2026): 15 %, verteilt über drei Jahre (je 5 %, höchstens je 10.000 €, also bis 30.000 € je Objekt); keine Ermäßigung, wenn das alte Bauteil die Mindestanforderungen schon erfüllte. Bisherige Fassung: 20 %, 7/7/6 %, max. 40.000 € je Objekt. Welche Fassung für vor 2027 begonnene Maßnahmen gilt, auch bei Abschluss ab 2027, mit dem Steuerberater klären. Nur für selbstgenutztes Wohneigentum in Gebäuden, die älter als 10 Jahre sind. Für dieselbe Maßnahme nicht mit BEG EM kombinierbar. Welcher Weg günstiger ist, hängt vom Einzelfall ab.
 - NRW.BANK.Gebäudesanierung sowie städtische Förderprogramme der Stadt Bochum
   können ergänzend in Frage kommen.
 

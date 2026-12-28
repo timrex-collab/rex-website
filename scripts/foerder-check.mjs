@@ -44,6 +44,12 @@ const RULES = [
     test: (l) => /\b(mindestens|ab) 10 Jahren?\b/i.test(l) && /(35\s?c|Gebäudealter|Gebäude)/i.test(l),
   },
   {
+    id: "35c-altwerte",
+    why: "§35c n. F. (JStG 2026, ab 01.01.2027): 3 × 5 %, max. 30.000 €. 20 %/40.000 €/7-7-6 % nur mit Bezug auf vor 2027 begonnene Maßnahmen nennen",
+    test: (l) => /(35\s?c|Steuerermäßigung|Steuerbonus)/i.test(l) && /(\b20\s?%|40\.000\s?€|\b7\s?%\s?\/\s?7\s?%|7\/7\/6)/.test(l)
+      && !/(bisherige|vorher|vor 2027|bis 31\.12\.2026)/i.test(l),
+  },
+  {
     id: "beg-baujahr",
     why: "BEG EM setzt mindestens 5 Jahre seit Bauantrag/Bauanzeige voraus",
     test: (l) => /unabhängig vom Baujahr/i.test(l),
@@ -124,6 +130,10 @@ if (SELF_TEST) {
     ["35c-empfehlung", "Vorteil Aufdach: höhere Leistung und meist günstiger.", false],
     ["35c-alter", "§35c: Gebäude mindestens 10 Jahre alt", true],
     ["35c-alter", "§35c: Gebäude älter als 10 Jahre", false],
+    ["35c-altwerte", "§ 35c EStG ist eine Steuerermäßigung von 20 %, verteilt über drei Jahre, maximal 40.000 € je Objekt.", true],
+    ["35c-altwerte", "<p>20% der Kosten als Steuerermäßigung über 3 Jahre (7%/7%/6%)</p>", true],
+    ["35c-altwerte", "ab 2027 15 % über drei Jahre (je 5 %, höchstens 30.000 €; vorher 20 %)", false],
+    ["35c-altwerte", "Vor 2027 begonnene Maßnahmen: bisherige Fassung (20 %, 7 %/7 %/6 %, max. 40.000 €)", false],
     ["beg-baujahr", "gilt für Wohngebäude unabhängig vom Baujahr", true],
     ["vertrag-genehmigung", "Der Förderantrag muss vor der Auftragserteilung gestellt und genehmigt sein.", true],
     ["vertrag-genehmigung", "Vor dem Antrag nur einen Vertrag mit Förderbedingung unterschreiben.", false],
