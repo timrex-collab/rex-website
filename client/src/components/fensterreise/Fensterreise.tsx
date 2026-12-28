@@ -2,7 +2,9 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { ArrowDown, Pause, Play, RotateCcw } from "lucide-react";
 import { Link } from "wouter";
 import "../dachreise/dachreise.css";
-import "./fensterreise.css";
+// Inline statt eigener CSS-Datei: Der Prerender lädt keine Stylesheets, und Vite bricht
+// den Lazy-Import der Seite ab, sobald eine davon fehlt. Google sähe die Fehlerseite.
+import styles from "./fensterreise.css?inline";
 
 // Reihenfolge und Nummern passen zu den Punkten in player.ts.
 const layers: { name: string; kind: string; href?: string }[] = [
@@ -46,6 +48,7 @@ export default function Fensterreise({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref} className="rd-reise fr-reise">
+      <style>{styles}</style>
       <div className="rd-sticky">
         <div className="rd-hero">
           <div className="fr-foto">{children}</div>
