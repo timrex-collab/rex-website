@@ -164,7 +164,8 @@ export function mount(root: HTMLElement) {
     width = hero.clientWidth;
     navH = document.querySelector("nav")?.getBoundingClientRect().height || 64;
     const callBar = innerWidth < 768 ? 76 : 0;
-    endH = Math.max(260, innerHeight - navH - callBar);
+    // Handy quer: lieber ein flacheres Bild, als dass die Anrufleiste es verdeckt.
+    endH = Math.max(callBar ? 170 : 260, innerHeight - navH - callBar);
     // Der Hochformat-Film zeigt den mittleren Streifen des Header-Fotos und
     // reicht deshalb nur, solange der Header nicht breiter ist als dieser Streifen.
     upright = width / Math.min(startH, endH) <= tall;
@@ -232,7 +233,7 @@ export function mount(root: HTMLElement) {
     const w1 = upright
       ? Math.min(H * tall, width / span, (listTop(H) / foot[0]) * tall)
       : listed
-        ? Math.min(width / span, H * wide)
+        ? Math.min(width / span, (listTop(H) / foot[1]) * wide)
         : Math.min(width, H * wide);
     const w = lerp(w0, w1, open),
       h = w / ratio;
@@ -253,7 +254,7 @@ export function mount(root: HTMLElement) {
         "--list",
         Math.min(listTop(endH), p.y + p.h * foot[+!upright]) + "px",
       );
-    const gap = endH < 420 ? 26 : endH < 640 ? 36 : 50;
+    const gap = endH < 225 ? 23 : endH < 420 ? 26 : endH < 640 ? 36 : 50;
     let next = 0;
     points[upright ? "hoch" : "quer"].forEach(([u, v], i) => {
       const px = p.x + u * p.w,

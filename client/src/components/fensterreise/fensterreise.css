@@ -212,6 +212,22 @@
     min-height: 24px;
   }
 }
+@media (max-width: 374px) {
+  .fr-upright .fr-map ol {
+    left: 10px;
+    right: 8px;
+    column-gap: 4px;
+  }
+  .fr-upright .fr-map li > * {
+    gap: 5px;
+  }
+}
+/* Sehr schmale Handys: nur die Namen, sonst ragt die rechte Spalte hinaus. */
+@media (max-width: 350px) {
+  .fr-upright .fr-map li small {
+    display: none;
+  }
+}
 @media print {
   .fr-reise {
     height: auto !important;
