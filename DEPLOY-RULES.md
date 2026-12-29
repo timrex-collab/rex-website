@@ -1084,6 +1084,64 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 >   7. Folgepunkte Dachanimation (Netzwechsel/Medienprofil, AV1, Bildgenerator-Stern mit P1-e, Einzelbild-Rückfall).
 > **Nächstes 48-h-Fenster:** ab **Mo 28.12.2026 18:16:21 MEZ** (48 h nach `published_at` von #146). Inhaltlich ist im
 > Dezember kein Deploy mehr vorgesehen; erstes Januar-Paket frühestens ab 01.01.2027, Termin mit Tim abstimmen.
+>
+> **Stand 29.12.2026 (nach PR #154, Dachfenster-Seite Scroll-Animation Einbau):**
+> - **#154:** Scroll-Animation „Einbau“ im Header von `/dachfenster-bochum` (Fenster schließt sich, sieben beschriftete
+>   Schichten: Eindeckung, Flügel, Rahmen, Eindeckrahmen, BDX 2000, BGX, Dachlattung), eigener Player und Medienordner
+>   `/dach/fenster/` (Quer: `mini`/`telefon`/`breit`, Hochformat: `hoch`/`hochmini`), KI-Hinweis „KI-gestützte
+>   3D-Visualisierung“. Dateien: `Fensterreise.tsx`, `fensterreise.css`, `fensterreise/player.ts`, `dachreise/player.ts`,
+>   `DachfensterBochum.tsx`, `media/dachfenster.tar`, `vite.config.ts`, `client/public/sitemap.xml` (`lastmod`
+>   `/dachfenster-bochum` 2026-12-29). Stufe B, 8 Dateien. In der Vorbereitung behoben: Prerender-Fehler durch die
+>   seiteneigene CSS-Datei (Styles jetzt per `?inline` im Chunk), Anrufleiste im Handy-Querformat, Liste auf schmalen Handys.
+> - **Deploy:** Merge durch Tim 29.12.2026 **11:20:11 MEZ** (Squash `952acca`). Netlify `6b33895d…`, `commit_ref 952acca`,
+>   `context production`, `published_at` **29.12.2026 11:21:02 MEZ** (10:21:02.927 UTC), `state ready`, `plugin_state
+>   success`, Deploy-Zeit 45 s, Secret-Scan 819/0, „66 new files uploaded“, 31 Redirect-Regeln, Prerender-Function vorhanden.
+>   **Gate eingehalten: 65 h 4 min** nach `published_at` von #146 (26.12.2026 18:16:20 MEZ).
+> - **CI auf `952acca`:** Checks #238 grün, Prerender-Check #57 grün, IndexNow #124 grün: 1 URL, HTTP 200 (einzige
+>   `lastmod`-Änderung im Diff: `/dachfenster-bochum`).
+> - **Live-Stichprobe 29.12.2026 ab 10:22 UTC** (Playwright/Chromium, nur Ansicht, kein Formular, keine Anfrage), `/dachfenster-bochum`:
+>
+>   | Gerät | LCP (Hero-Foto) | Medien vor Scroll | Stream | MB gesamt | Fehler |
+>   |---|---|---|---|---|---|
+>   | iPhone SE | 1,5 s | 0 | `hoch` | 3,8 | 0 |
+>   | iPhone 13 hoch | 1,3 s | 0 | `hoch` | 3,8 | 0 |
+>   | iPhone 13 quer | 1,3 s | 0 | `telefon` | 3,9 | 0 |
+>   | Pixel 7 hoch | 1,3 s | 0 | `hoch` | 3,9 | 0 |
+>   | Pixel 7 quer | 0,7 s | 0 | `breit` | 6,7 | 0 |
+>   | Desktop 1440 | 1,4 s | 0 | `telefon` | 4,1 | 0 |
+>   | Desktop 1920 @2x | 0,9 s | 0 | `breit` | 6,7 | 0 |
+>
+>   Auf allen Geräten: keine Konsolen- und HTTP-Fehler, LCP-Element `velux-dachfenster-einbau-bochum-fachbetrieb.webp`,
+>   Animation läuft bis `rd-ended` (12–21 verschiedene Bilder beim Scrollen), KI-Hinweis sichtbar, alle 7 Listenpunkte
+>   sichtbar, Anrufleiste (73 px, nur unter `md`) verdeckt im angehefteten Zustand nichts, erneutes Scrollen lädt keine
+>   Medien nach. §35c-Texte und Link `/velux-preisrechner-bochum` vorhanden. Prerender (Googlebot-UA): `x-prerendered: true`,
+>   `x-prerender-timestamp` 10:22:22 UTC (nach dem Deploy), Title „Dachfenster Bochum – Einbau & Austausch“, 1 H1,
+>   3 JSON-LD-Blöcke (`WebPage`, `BreadcrumbList`, `Service`, `Article`, `FAQPage`; Organisation; Personen).
+>   Startseite gegengeprüft (iPhone 13 hoch, Desktop 1440): 0 Medien vor Scroll, Animation läuft, keine Fehler, 6,6 bzw. 7,0 MB.
+>   `/sitemap.xml`: `/dachfenster-bochum` `lastmod` 2026-12-29, jüngstes Datum insgesamt 2026-12-29, nichts in der Zukunft.
+>   Nicht geprüft: Größe von `dist/public` auf Netlify (erwartet laut Vorbereitung rund 104,3 MB / 355 Dateien).
+> - **Befund Rollladen-Route:** Die echte Route laut `App.tsx` ist `/velux-dachfenster-rolllaeden-bochum`. Prerender mit
+>   Googlebot-UA zweimal gemessen: `x-prerendered: true`, 3 JSON-LD-Blöcke, 1 H1, Title „VELUX Rollladen nachrüsten – ohne
+>   Gerüst | Bochum“. Die frühere Messung „0 JSON-LD“ passt zu `/velux-rolladen-bochum`: Diese URL gibt es nicht, sie liefert
+>   HTTP 200 mit „Seite nicht gefunden“ und 0 JSON-LD (Soft-404, siehe Januar-Backlog). Kein Handlungsbedarf an der Seite selbst.
+> - **Hinweise für #155 (Rollladen-Scroll-Animation):** Der Branch steht noch auf einem alten #154-Stand (Diff gegen `main`
+>   zeigt 12 Dateien). Vor dem Merge: `main` einholen, CSS-Importe in `Rollladenreise.tsx` (und ggf. `Fensterreise.tsx`)
+>   auf `?inline` umstellen wie in #154, danach Prerender mit Googlebot-UA auf `/velux-dachfenster-rolllaeden-bochum`
+>   prüfen (`x-prerendered`, Title, 1 H1, JSON-LD). **Merge frühestens im Januar 2027**, eigenes Gate, Termin bei Tim.
+> - **⚠ Diese Doku-PR muss bis 31.12.2026 gemergt sein.** Ab 01.01.2027 ändert jeder Build `__BUILD_DATE__` und zählt
+>   als Produktionsdeploy (siehe Abschnitt 4). Danach im Dezember keine weiteren Merges.
+> - **Januar-Backlog 2027** (ersetzt die Liste vom 26.12.; jeweils eigener Deploy, eigenes Gate, Termin bei Tim):
+>   - **J1:** P2-d Werbeaussagen und „Versicherungsabwicklung“ aus `ABMAHN-AUDIT-2026-12.md`, einschließlich Dachwartung
+>     und Lebensdauerangabe Dachrinne; Widerspruch „verbindliche“ / „unverbindliche Kostenschätzung“
+>     (`VeluxPreisrechnerBochum.tsx:320`); „Autorisierter VELUX-Partner seit 1984“ auf `/dachfenster-bochum`
+>     (Meta-Description, Service-Schema) prüfen: Ist die Partnerschaft seit 1984 belegt oder nur das Gründungsjahr?
+>   - **J2:** Ausbau Dachwartung und Dachrinne, ohne Preise, mit internen Links.
+>   - Danach: #155 Rollladen-Animation (Hinweise oben), #137 S5d-1 Datumsformat (danach S5d-2), „Velux“ → „VELUX“
+>     (Restliste 15.12.2026), Soft-404 (`/dachreparatur-bochum`, nicht vorhandene URLs mit HTTP 200), WebMCP-Antwortlänge
+>     (3 Positionen 4.943 von höchstens 5.000 Zeichen), P1-e KI-Bilder (sobald Ersatzfotos von Tim vorliegen), Folgepunkte
+>     Animationen (Netzwechsel/Medienprofil, AV1, Bildgenerator-Stern mit P1-e, Einzelbild-Rückfall).
+> **Nächstes 48-h-Fenster:** ab **Do 31.12.2026 11:21:03 MEZ** (48 h nach `published_at` von #154). Inhaltlich ist im
+> Dezember kein Deploy mehr vorgesehen; erstes Januar-Paket frühestens ab 01.01.2027, Termin mit Tim abstimmen.
 
 | Deploy | Inhalt | Status |
 |---|---|---|
@@ -1173,6 +1231,7 @@ VELUX D1–D8 · Förder-Bereinigung R1–R4 · Doku/llms nach R1–R4.
 | **Startseite 3D-Dachanimation** | `Dachreise.tsx`, `dachreise.css`, `player.ts`, `Home.tsx`: interaktiver Dachaufbau mit adaptiven Scroll-Medien, Bauder-Detailfenster, KI-Hinweis „KI-gestützte 3D-Visualisierung“ (KI-VO Art. 50). `media/dachreise.tar` + `client/public/dach/uhd.mp4` (26,8 MB), Entpacken in `vite.config.ts`. `sitemap.xml`: `/` 2026-12-22 | ✅ live (PR #150, gemergt 22.12.2026 15:06:21 MEZ per Squash, `437b32c`; Stufe B, 8 Dateien; Gate eingehalten: **48 h 53 min** nach #148; Netlify `6b2a83df…`, `commit_ref 437b32c`, `published_at` 22.12.2026 **15:07:17 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 809/0; `dist/public` 32,5 → 84,9 MB, 164 → 232 Dateien; IndexNow #118: 1 URL (`/`), HTTP 200; Checks #215 und Prerender-Check #54 grün; Live-Stichprobe auf fünf Geräteprofilen ok) — **Merge durch Tim** |
 | **§35c-Texte JStG 2026** | `Foerderung.tsx`, `DachsanierungBochum.tsx`, `DachfensterBochum.tsx`, `VeluxPreisrechnerBochum.tsx`, `llms.txt`, `llms-full.txt`: §35c für Maßnahmenbeginn ab 2027 (15 %, je 5 %, max. 30.000 €; BGBl. 2026 I Nr. 408), bisherige Fassung nur für vor 2027 begonnene Maßnahmen, Übergangsfälle an den Steuerberater. `foerder-check.mjs`: Regel `35c-altwerte`. `sitemap.xml`: vier Seiten 2026-12-24 | ✅ live (PR #147, gemergt 24.12.2026 17:28:48 MEZ per Squash, `336bc18`; Stufe B, 8 Dateien; Gate eingehalten: **50 h 22 min** nach #150; Netlify `6b2d4842…`, `commit_ref 336bc18`, `published_at` 24.12.2026 **17:29:31 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 811/0; IndexNow #120: 4 URLs, HTTP 200; Checks #225 und Prerender-Check #55 grün; Live-Stichprobe ok) — **Merge durch Tim** |
 | **§35c-Logik JStG 2026** | `client/src/lib/velux/funding.ts`: Regelwerk `estg-35c-2027` (ab 01.01.2027, 3 × 5 %, je höchstens 10.000 €, Basis bis 200.000 €, max. 30.000 €), vorher kein §35c-Betrag mit Steuerberater-Hinweis. `velux-reference-date.ts`, `velux-estimate-check.ts`, `mcp-check.ts`: Goldwerte 316 € (105/105/105), Grenzwerte 30.000 €. `sitemap.xml`: `/velux-preisrechner-bochum` 2026-12-26 | ✅ live (PR #146, gemergt 26.12.2026 18:15:29 MEZ per Squash, `6dce919`; Stufe C, 5 Dateien; Gate eingehalten: **48 h 46 min** nach #147; Netlify `6b2ff633…`, `commit_ref 6dce919`, `published_at` 26.12.2026 **18:16:20 MEZ**, `state ready`, `plugin_state success`, Secret-Scan 813/0; IndexNow #122: 1 URL, HTTP 200; Checks #230 und Prerender-Check #56 grün; Live-Stichprobe ok, Stichtagstest 01.01.2027 §35c 316 €) — **Merge durch Tim** |
+| **Dachfenster-Animation Einbau** | `Fensterreise.tsx`, `fensterreise.css` (per `?inline`), `fensterreise/player.ts`, `dachreise/player.ts`, `DachfensterBochum.tsx`: Scroll-Animation „Einbau“ mit sieben beschrifteten Schichten (VELUX BGX, BDX 2000), eigener Medienordner `/dach/fenster/` mit Hochformat fürs Handy, KI-Hinweis. `media/dachfenster.tar`, Entpacken in `vite.config.ts`. `sitemap.xml`: `/dachfenster-bochum` 2026-12-29 | ✅ live (PR #154, gemergt 29.12.2026 11:20:11 MEZ per Squash, `952acca`; Stufe B, 8 Dateien; Gate eingehalten: **65 h 4 min** nach #146; Netlify `6b33895d…`, `commit_ref 952acca`, `published_at` 29.12.2026 **11:21:02 MEZ**, `state ready`, `plugin_state success`, Deploy-Zeit 45 s, Secret-Scan 819/0; IndexNow #124: 1 URL, HTTP 200; Checks #238 und Prerender-Check #57 grün; Live-Stichprobe auf 7 Geräten ok) — **Merge durch Tim** |
 
 > **👤 Abweichung von §5.5 (28. und 30.08.2026) — PR #56 und #61 von Claude gemergt:**
 > Abschnitt 5, Punkt 5 lautet „Merge ausschließlich durch Tim. Kein Direct-Push auf `main`,
